@@ -542,7 +542,7 @@ export default function AIEngineeringPage() {
               <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
               AI engineering · RAG assistants
             </span>
-            <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]">
               Chatbots that answer with your knowledge—and know when to hand
               off.
             </h1>

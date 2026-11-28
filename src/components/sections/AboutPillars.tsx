@@ -85,7 +85,7 @@ export default function AboutPillars() {
                     aria-hidden
                     className="absolute inset-0 bg-linear-to-t from-background/70 via-transparent to-transparent"
                   />
-                  <span className="text-gradient absolute bottom-6 left-6 text-6xl font-extrabold tracking-tight sm:text-7xl">
+                  <span className="text-gradient absolute bottom-6 left-6 text-6xl font-extrabold tracking-tight sm:text-[3.5rem]">
                     {pillar.index}
                   </span>
                 </div>

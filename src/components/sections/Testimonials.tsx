@@ -96,9 +96,9 @@ export default function Testimonials() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-0 bg-dots opacity-[0.12] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
-        <div className="absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary/[0.12] blur-[110px]" />
-        <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-accent-2/[0.1] blur-[110px]" />
+        <div className="absolute inset-0 bg-dots opacity-[0.12] mask-[radial-gradient(ellipse_at_center,black,transparent_78%)]" />
+        <div className="absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary/12 blur-[110px]" />
+        <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-accent-2/10 blur-[110px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -196,7 +196,7 @@ export default function Testimonials() {
                           `${event.clientY - bounds.top}px`,
                         );
                       }}
-                      className="group relative flex h-[22rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/[0.075] hover:shadow-[0_30px_60px_-30px_var(--primary-glow)] sm:h-[23rem] sm:p-7"
+                      className="group relative flex h-88 flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/4.5 p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/7.5 hover:shadow-[0_30px_60px_-30px_var(--primary-glow)] sm:h-92 sm:p-7"
                     >
                       <span
                         aria-hidden="true"
@@ -208,7 +208,7 @@ export default function Testimonials() {
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -right-5 -top-10 z-0 font-display text-8xl font-black leading-none text-white/[0.045]"
+                        className="pointer-events-none absolute -right-5 -top-10 z-0 font-display text-8xl font-black leading-none text-white/4.5"
                       >
                         “
                       </span>

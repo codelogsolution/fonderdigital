@@ -8,14 +8,21 @@ import CallToAction from "@/components/sections/CallToAction";
 import ServiceJourney from "@/components/sections/ServiceJourney";
 import WorkFaq from "@/components/sections/WorkFaq";
 
-export default function ServiceDetail({ slug, children }: { slug: string; children?: ReactNode }) {
+export default function ServiceDetail({
+  slug,
+  children,
+}: {
+  slug: string;
+  children?: ReactNode;
+}) {
   const service = getServicePage(slug);
   if (!service) return null;
   const faqItems = [
     ...(service.slug === "app-dev"
       ? [
           {
-            question: "How do you choose React Native, Flutter, or native development?",
+            question:
+              "How do you choose React Native, Flutter, or native development?",
             answer:
               "We compare the product requirements, existing code, platform-specific features, performance needs, team skills, and long-term maintenance. React Native with TypeScript or JavaScript is a common shared-code option; Flutter uses Dart; native Android uses Kotlin and native iOS uses Swift. The recommendation depends on the project, not a default rule.",
           },
@@ -51,7 +58,8 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
         : service.slug === "seo"
           ? [
               {
-                question: "Can you guarantee a first-page or number-one ranking?",
+                question:
+                  "Can you guarantee a first-page or number-one ranking?",
                 answer:
                   "No. Search engines control crawling, indexing, and ranking, and no agency can guarantee a specific position. We can make the site easier to crawl and understand, improve useful content, and report on observed search data and agreed business actions.",
               },
@@ -145,7 +153,6 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
 
   return (
     <>
-
       <section className="relative isolate overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <Image
@@ -156,9 +163,9 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
             priority
             className="object-cover object-center opacity-[0.16] grayscale mix-blend-soft-light"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/72" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/25 via-transparent to-background" />
-          <div className="absolute inset-0 bg-grid opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+          <div className="absolute inset-0 bg-linear-to-r from-background via-background/90 to-background/72" />
+          <div className="absolute inset-0 bg-linear-to-b from-background/25 via-transparent to-background" />
+          <div className="absolute inset-0 bg-grid opacity-25 mask-[linear-gradient(to_bottom,black,transparent_90%)]" />
           <div className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
         </div>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:px-8">
@@ -167,9 +174,11 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
               <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/25 bg-background/70 text-primary backdrop-blur-sm">
                 <service.icon aria-hidden className="h-5 w-5" />
               </span>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Our services</span>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                Our services
+              </span>
             </div>
-            <h1 className="mt-7 max-w-2xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-7 max-w-2xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[3.5rem]">
               {service.title}
             </h1>
             <p className="mt-6 max-w-xl text-xl font-semibold leading-snug text-foreground/85 sm:text-2xl">
@@ -178,28 +187,43 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               {service.description}
             </p>
-            <Link href="/contact" className="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_35px_-14px_var(--primary-glow-strong)]">
+            <Link
+              href="/contact"
+              className="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_35px_-14px_var(--primary-glow-strong)]"
+            >
               Plan your project
-              <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight
+                aria-hidden
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </Link>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="relative mx-auto w-full max-w-lg border-l border-primary/30 pl-6 sm:pl-8 lg:ml-auto">
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">A clear path forward</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
+                A clear path forward
+              </p>
               <ol className="mt-6 space-y-6">
                 {service.process.slice(0, 3).map((step, index) => (
                   <li key={step.step} className="group flex items-start gap-4">
-                    <span className="font-mono text-xs text-primary">0{index + 1}</span>
+                    <span className="font-mono text-xs text-primary">
+                      0{index + 1}
+                    </span>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">{step.step}</p>
-                      <p className="mt-1 text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">{step.title}</p>
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
+                        {step.step}
+                      </p>
+                      <p className="mt-1 text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                        {step.title}
+                      </p>
                     </div>
                   </li>
                 ))}
               </ol>
               <p className="mt-8 border-t border-border-subtle pt-4 text-xs font-medium uppercase tracking-[0.18em] text-muted">
-                Build <span className="px-2 text-primary">·</span> Grow <span className="px-2 text-primary">·</span> Convert
+                Build <span className="px-2 text-primary">·</span> Grow{" "}
+                <span className="px-2 text-primary">·</span> Convert
               </p>
             </div>
           </Reveal>
@@ -222,7 +246,9 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
                       <Check aria-hidden className="h-3.5 w-3.5" />
                     </span>
-                    <span className="text-sm text-foreground/90">{feature}</span>
+                    <span className="text-sm text-foreground/90">
+                      {feature}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -252,23 +278,42 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
         </div>
       </section>
 
-      <section aria-labelledby="service-fit" className="band-dark relative isolate overflow-hidden py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-35 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
+      <section
+        aria-labelledby="service-fit"
+        className="band-dark relative isolate overflow-hidden py-16 sm:py-20"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-35 mask-[radial-gradient(ellipse_at_center,black,transparent_78%)]"
+        />
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">A good fit if</p>
-            <h2 id="service-fit" className="mt-4 max-w-md text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              A good fit if
+            </p>
+            <h2
+              id="service-fit"
+              className="mt-4 max-w-md text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+            >
               Is this the right next step?
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-              Start with the challenge you need to solve. We&apos;ll help shape the right scope around it.
+              Start with the challenge you need to solve. We&apos;ll help shape
+              the right scope around it.
             </p>
           </Reveal>
           <ul className="divide-y divide-white/10 border-y border-white/10">
             {service.fitFor.map((item, index) => (
               <li key={item} className="flex items-start gap-4 py-5 sm:py-6">
-                <span aria-hidden className="mt-0.5 font-mono text-sm text-primary">0{index + 1}</span>
-                <p className="max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg">{item}</p>
+                <span
+                  aria-hidden
+                  className="mt-0.5 font-mono text-sm text-primary"
+                >
+                  0{index + 1}
+                </span>
+                <p className="max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg">
+                  {item}
+                </p>
               </li>
             ))}
           </ul>
@@ -282,14 +327,24 @@ export default function ServiceDetail({ slug, children }: { slug: string; childr
       <section aria-labelledby="service-faq" className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-8">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Before we begin</p>
-            <h2 id="service-faq" className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Before we begin
+            </p>
+            <h2
+              id="service-faq"
+              className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl"
+            >
               A few useful answers.
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-              Have a question specific to your project? Share what you&apos;re trying to achieve and we&apos;ll help you find a practical next step.
+              Have a question specific to your project? Share what you&apos;re
+              trying to achieve and we&apos;ll help you find a practical next
+              step.
             </p>
-            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+            >
               Talk through your project
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </Link>

@@ -1,8 +1,11 @@
+import dynamic from "next/dynamic";
 import PageHeader from "@/components/sections/PageHeader";
 import WorkPortfolio from "@/components/sections/WorkPortfolio";
 import CallToAction from "@/components/sections/CallToAction";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+
+const ClearWayToWork = dynamic(() => import("@/components/sections/ClearWayToWork"));
 
 export const metadata = createPageMetadata({
   title: "Selected Work & Studio Explorations",
@@ -25,6 +28,7 @@ export default function WorkPage() {
         title="Useful digital work, made with intent."
         description="A look at our in-house digital experience, original product concepts, and the capabilities we bring to client projects. Work is labeled clearly, with outcomes shared only when verified and approved."
       />
+      <ClearWayToWork />
       <WorkPortfolio />
       <CallToAction />
     </>

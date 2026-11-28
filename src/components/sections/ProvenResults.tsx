@@ -180,7 +180,7 @@ export default function ProvenResults() {
       onPointerMove={handlePointerMove}
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
-      className="band-dark relative isolate overflow-hidden pb-12 lg:pb-12 py-12 lg:py-20"
+      className="band-dark relative isolate overflow-hidden pb-12 lg:pb-12 py-8 lg:py-15"
     >
       {/* Background decor */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -213,11 +213,8 @@ export default function ProvenResults() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, ease: SECTION_EASE }}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-                </span>
+              <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
+                <span aria-hidden="true" className="h-px w-7 bg-primary/60" />
                 Proven Results
               </span>
             </motion.div>
@@ -226,10 +223,10 @@ export default function ProvenResults() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1, ease: SECTION_EASE }}
-              className="mt-4 max-w-lg text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+              className="mt-4 max-w-lg text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
             >
               Trusted by growing businesses
-              <span className="block bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
+              <span className="block bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent md:pt-2">
                 across four countries
               </span>
             </motion.h2>

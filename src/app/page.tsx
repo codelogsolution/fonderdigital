@@ -42,12 +42,14 @@ const AIHomeStory = dynamic(() => import("@/components/sections/AIHomeStory"));
 const DeliveryShowcase = dynamic(() => import("@/components/sections/DeliveryShowcase"));
 const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
 const ProvenResults = dynamic(() => import("@/components/sections/ProvenResults"));
+const WhyFonder = dynamic(() => import("@/components/sections/WhyFonder"));
 
 export default function Home() {
   return (
     <>
       <Hero />
       <ProvenResults />
+      <WhyFonder />
       <AIHomeStory />
       <MarqueeStrip />
       <HomeShowcase />

@@ -22,7 +22,7 @@ import {
 import Reveal from "@/components/motion/Reveal";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 
-type Phase = {
+export type Phase = {
   name: string;
   title: string;
   description: string;
@@ -31,7 +31,7 @@ type Phase = {
   checkpoints: string[];
 };
 
-const phases: Phase[] = [
+export const phases: Phase[] = [
   {
     name: "Discover",
     title: "Start with the right question.",
@@ -105,7 +105,7 @@ function PhasePanel({ phase, index }: { phase: Phase; index: number }) {
             </p>
           </div>
         </div>
-        <span className="font-mono text-5xl font-semibold leading-none tracking-[-0.08em] text-white/10 sm:text-6xl">
+        <span className="font-mono text-5xl font-semibold leading-none tracking-[-0.08em] text-white/10 sm:text-[3.5rem]">
           0{index + 1}
         </span>
       </div>
@@ -153,7 +153,7 @@ function PhasePanel({ phase, index }: { phase: Phase; index: number }) {
   );
 }
 
-function ScrollJourney() {
+export function ScrollJourney() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [panelHovered, setPanelHovered] = useState(false);
@@ -378,8 +378,8 @@ export default function StickyProcess() {
           <div className="flex flex-col gap-6 border-border-subtle pb-1 sm:flex-row sm:items-end sm:justify-between sm:pb-4">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />A
-                clear way to work
+                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
+                Our process
               </span>
               <h2
                 id="process-heading"
