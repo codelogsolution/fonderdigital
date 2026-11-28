@@ -283,7 +283,6 @@ export default function Header() {
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
-              key="mobile-nav"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -296,6 +295,7 @@ export default function Header() {
                 variants={mobileList}
                 initial="hidden"
                 animate="show"
+                exit="exit"
                 className="flex flex-col gap-1 px-4 py-4"
               >
                 {siteConfig.nav.map((item) => {
