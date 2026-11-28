@@ -876,6 +876,14 @@ h6 {
   .site-section {
     padding-block: 3.25rem;
   }
+
+  .process-scroll-story {
+    display: none !important;
+  }
+
+  .process-flow {
+    display: block !important;
+  }
 }
 
 @media (min-width: 1536px) {
