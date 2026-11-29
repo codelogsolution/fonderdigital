@@ -45,8 +45,8 @@ function normalizeSlide(slide: number, length: number): number {
 function HeroPreviewLoading() {
   return (
     <div aria-hidden="true" className="flex flex-col motion-safe:animate-pulse">
-      <div className="mx-auto h-[76px] w-44 rounded-xl bg-surface" />
-      <div className="mt-3 rounded-[2rem] bg-surface" style={{ height: FRAME_HEIGHT }} />
+      <div className="mx-auto h-19 w-44 rounded-xl bg-surface" />
+      <div className="mt-3 rounded-4xl bg-surface" style={{ height: FRAME_HEIGHT }} />
     </div>
   );
 }

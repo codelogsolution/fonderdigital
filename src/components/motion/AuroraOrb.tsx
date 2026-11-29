@@ -31,7 +31,7 @@ export default function AuroraOrb({
 
       {glow && (
         <div
-          className="absolute -inset-[38%] rounded-full opacity-45"
+          className="absolute inset-[-38%] rounded-full opacity-45"
           style={{
             background:
               "radial-gradient(circle at 50% 50%, var(--primary-glow-strong), var(--accent-2-soft) 46%, transparent 70%)",
@@ -54,7 +54,7 @@ export default function AuroraOrb({
       {rings && (
         <>
           <div
-            className="absolute -inset-[14%]"
+            className="absolute inset-[-14%]"
             style={{ transform: "rotateX(74deg)" }}
           >
             <div
@@ -66,7 +66,7 @@ export default function AuroraOrb({
             />
           </div>
           <div
-            className="absolute -inset-[30%]"
+            className="absolute inset-[-30%]"
             style={{ transform: "rotateX(66deg) rotateZ(38deg)" }}
           >
             <div

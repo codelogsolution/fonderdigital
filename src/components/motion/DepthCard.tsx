@@ -37,7 +37,7 @@ export default function DepthCard({
   return (
     <div
       className={cn(
-        "pointer-events-none absolute z-20 w-[13rem] sm:w-[15rem]",
+        "pointer-events-none absolute z-20 w-52 sm:w-60",
         compact && "hidden lg:block",
         className,
       )}

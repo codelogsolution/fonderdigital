@@ -9,9 +9,9 @@ import {
 import { Activity, Dumbbell, Home, Plus, Search, ShoppingBag, User } from "lucide-react";
 
 const SCREENS = [
-  { screen: <PulseFitScreen />, eyebrow: "Fitness app concept", title: "Fitness UI concept" },
-  { screen: <LocalTableScreen />, eyebrow: "Food ordering concept", title: "Ordering UI concept" },
-  { screen: <PocketStudioScreen />, eyebrow: "Creator app concept", title: "Creator UI concept" },
+  { screen: <PulseFitScreen />, eyebrow: "Fitness app", title: "Fitness app we built" },
+  { screen: <LocalTableScreen />, eyebrow: "Food ordering app", title: "Food ordering app we built" },
+  { screen: <PocketStudioScreen />, eyebrow: "Creator workspace", title: "Creator workspace we built" },
 ];
 
 const TABS = [

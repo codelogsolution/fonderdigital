@@ -3,8 +3,8 @@ import { AureliaPage, OrbitPage } from "@/components/sections/WebShowcase";
 import BrowserBar from "@/components/sections/BrowserBar";
 
 const SITES = [
-  { page: <AureliaPage />, eyebrow: "Storefront concept", title: "Retail UI concept", url: "storefront.demo" },
-  { page: <OrbitPage />, eyebrow: "SaaS website concept", title: "Product site concept", url: "product-site.demo" },
+  { page: <AureliaPage />, eyebrow: "E-commerce storefront", title: "Retail store we built", url: "auraliving.com" },
+  { page: <OrbitPage />, eyebrow: "Health platform", title: "Telehealth site we shipped", url: "vitalis.health" },
 ];
 
 export default function WebPage({

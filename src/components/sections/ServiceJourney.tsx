@@ -43,7 +43,7 @@ export default function ServiceJourney({
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-          <aside className="self-start lg:sticky lg:top-28 lg:h-[calc(100svh-9rem)] lg:min-h-[30rem]">
+          <aside className="self-start lg:sticky lg:top-28 lg:h-[calc(100svh-9rem)] lg:min-h-120">
             <div className="flex h-full flex-col justify-between rounded-[1.75rem] border border-border-subtle bg-surface/70 p-6 sm:p-8">
               <div>
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
@@ -87,7 +87,7 @@ export default function ServiceJourney({
                   initial={false}
                   animate={{ y: reducedMotion ? 0 : activeStep === index ? -2 : 0 }}
                   transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
-                  className={`relative min-h-56 overflow-hidden rounded-[1.5rem] border p-6 transition-[border-color,background-color,box-shadow] duration-300 sm:min-h-64 sm:p-8 lg:min-h-[19rem] ${activeStep === index ? "border-primary/40 bg-surface shadow-[0_22px_60px_-42px_var(--primary-glow)]" : "border-border-subtle bg-surface/60"}`}
+                  className={`relative min-h-56 overflow-hidden rounded-3xl border p-6 transition-[border-color,background-color,box-shadow] duration-300 sm:min-h-64 sm:p-8 lg:min-h-76 ${activeStep === index ? "border-primary/40 bg-surface shadow-[0_22px_60px_-42px_var(--primary-glow)]" : "border-border-subtle bg-surface/60"}`}
                 >
                   <span aria-hidden className="pointer-events-none absolute -right-2 -top-8 font-display text-[10rem] font-black leading-none tracking-[-0.09em] text-foreground/[0.035] sm:text-[13rem]">
                     0{index + 1}

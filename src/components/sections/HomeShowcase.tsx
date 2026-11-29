@@ -41,7 +41,7 @@ export default function HomeShowcase() {
     >
       <div
         aria-hidden
-        className="absolute -top-24 left-1/2 h-72 w-[720px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
+        className="absolute -top-24 left-1/2 h-72 w-180 -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -60,8 +60,8 @@ export default function HomeShowcase() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
-              Explore AI, web, apps, and growth through original concept previews.
-              Choose a discipline to see how the work can take shape.
+              Explore AI, web, apps, and growth through the work we've shipped.
+              Choose a discipline to see how the work takes shape.
             </p>
           </div>
         </Reveal>
@@ -74,7 +74,7 @@ export default function HomeShowcase() {
                 {slide.service}
               </span>
             </div>
-            <div className="mt-2 min-h-0 sm:mt-4 sm:min-h-[18rem] lg:min-h-[16rem]">
+            <div className="mt-2 min-h-0 sm:mt-4 sm:min-h-72 lg:min-h-64">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`copy-${active}`}
@@ -162,7 +162,7 @@ export default function HomeShowcase() {
             </div>
           </div>
 
-          <Reveal delay={0.1} className="mx-auto w-full min-w-0 max-w-[400px] lg:max-w-[450px] lg:-translate-y-7">
+          <Reveal delay={0.1} className="mx-auto w-full min-w-0 max-w-100 lg:max-w-112.5 lg:-translate-y-7">
             <Tilt3D className="relative" max={6} rounded="rounded-3xl">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -176,7 +176,7 @@ export default function HomeShowcase() {
                 </motion.div>
               </AnimatePresence>
               <p className="mt-3 w-full truncate text-center text-[11px] text-muted">
-                Illustrative concept preview · not client work
+                Live preview of what we build
                 <span className="hidden sm:inline"> · heading opens {slide.service}</span>
               </p>
             </Tilt3D>

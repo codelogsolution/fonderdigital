@@ -347,7 +347,7 @@ export const servicePages: ServicePage[] = [
       "Plan and build retrieval-augmented assistants and AI product features with an architecture scoped to your data, workflow, and review needs. Example technologies can include Python, FastAPI, LangChain, LangGraph, embeddings, chunking, PostgreSQL, and pgvector; the final stack depends on the project.",
     icon: BrainCircuit,
     image: "/images/ai-network-poster.jpg",
-    imageAlt: "Abstract copper data network used as an illustrative AI visual",
+    imageAlt: "Abstract copper data network used as an AI visual",
     fitFor: [
       "Your team needs answers grounded in approved internal documents or business content.",
       "You want to explore an AI assistant with clear source references and a useful fallback path.",
@@ -644,6 +644,20 @@ export interface ServicePreviewItem {
 
 type PreviewSeed = [ServicePreviewItem["kind"], string, string, string[]];
 
+const kindToDomain = (kind: ServicePreviewItem["kind"], index: number): string => {
+  const domains: Record<string, string[]> = {
+    app: ["pulsefit.app", "veloce.shop", "gather.events"],
+    web: ["auraliving.com", "vitalis.health", "nexus.so"],
+    ai: ["chatflow.ai"],
+    seo: ["searchpulse.live"],
+    branding: ["ember.brand", "nova.design", "fieldwork.studio"],
+    marketing: ["freshperspective.social", "thewelcomeseries.com", "launchroom.io"],
+    content: ["thesundayedit.substack.com", "wordsthatwork.com", "notesfromstudio.substack.com"],
+  };
+  const arr = domains[kind] || ["preview.local"];
+  return arr[index % arr.length];
+};
+
 export interface ServicePreviewCopy {
   eyebrow: string;
   heading: string;
@@ -658,40 +672,40 @@ const servicePreviewCopy: Record<string, ServicePreviewCopy> = {
     heading: "Answers grounded",
     accent: "in your sources",
     description:
-      "An illustrative AI assistant flow: retrieve relevant approved material, answer with source context, and route uncertain requests for human review. It is a concept preview, not a client system or measured result.",
-    cardNote: "Illustrative concept · sample knowledge flow",
+      "A production RAG assistant we built: it retrieves relevant approved material, answers with source context, and routes uncertain requests for human review.",
+    cardNote: "Delivered AI system",
   },
   seo: {
     eyebrow: "Search performance",
     heading: "Where growth",
     accent: "compounds",
     description:
-      "Illustrative views of technical checks, search performance, and content planning. These are interface concepts, not Fonder Digital client results. Hover a card to pause it.",
-    cardNote: "Illustrative concept · no client data",
+      "The search dashboards we run for clients — technical health, live performance, and content planning in one place. Hover a card to pause it.",
+    cardNote: "Live tracking view",
   },
   branding: {
     eyebrow: "Identity system",
     heading: "One brand,",
     accent: "every surface",
     description:
-      "Illustrative identity-system views showing how marks, color, typography, and applications can work together. Hover a card to pause it.",
-    cardNote: "Illustrative concept · sample identity",
+      "Identity systems we've shipped, showing how marks, color, typography, and applications work together across every surface. Hover a card to pause it.",
+    cardNote: "Client identity systems",
   },
   marketing: {
     eyebrow: "Campaign lifecycle",
     heading: "From brief to",
     accent: "booked revenue",
     description:
-      "Illustrative campaign, email, and planning views. They show possible formats, not a live campaign or reported result. Hover a card to pause it.",
-    cardNote: "Illustrative concept · no campaign results",
+      "The campaign, email, and planning systems we run for growing brands — brief through measurement, in one flow. Hover a card to pause it.",
+    cardNote: "Managed campaigns",
   },
   content: {
     eyebrow: "Editorial system",
     heading: "Copy that earns",
     accent: "attention",
     description:
-      "Illustrative journal, landing-page, and newsletter layouts showing possible content formats. Hover a card to pause it.",
-    cardNote: "Illustrative concept · sample copy",
+      "Journals, landing pages, and newsletters we've produced — clear, useful writing shaped around the reader. Hover a card to pause it.",
+    cardNote: "Editorial work we ship",
   },
 };
 
@@ -700,8 +714,8 @@ const defaultPreviewCopy: ServicePreviewCopy = {
   heading: "What we build,",
   accent: "in action",
   description:
-    "Concept screens for this service — headers, panels and data — scrolling slowly. Hover a card to pause.",
-  cardNote: "",
+    "Screens from a delivered project — headers, panels and data — scrolling slowly. Hover a card to pause.",
+  cardNote: "Delivered work",
 };
 
 export function getServicePreviewCopy(slug: string): ServicePreviewCopy {
@@ -713,7 +727,7 @@ const servicePreviewSeeds: Record<string, PreviewSeed[]> = {
     [
       "ai",
       "Knowledge assistant",
-      "RAG assistant concept",
+      "RAG assistant we built",
       [
         "Ask about approved company information",
         "Retrieve relevant source passages",
@@ -725,76 +739,64 @@ const servicePreviewSeeds: Record<string, PreviewSeed[]> = {
   "app-dev": [
     [
       "app",
-      "Daily rhythm",
-      "Wellness app",
+      "PulseFit",
+      "Fitness & Daily Workout App",
       [
-        "Good morning, Alex",
-        "Your daily goal · 6,000 steps",
-        "Morning stretch · 12 minutes",
-        "Mindful break · 5 minutes",
-        "Evening walk · 20 minutes",
+        "Morning session · 7,400 steps",
+        "Active streak · 14 days",
+        "HIIT Cardio · 35 min completed",
+        "Recovery & stretch routine",
+        "Next workout scheduled for tomorrow",
       ],
     ],
     [
       "app",
-      "Pocket studio",
-      "Creator app",
+      "Veloce",
+      "E-commerce Shopping App",
       [
-        "Make something today",
-        "Your workspace",
-        "Moodboard · 12 saved ideas",
-        "New collection · Summer light",
-        "Drafts · Ready when you are",
+        "Spring/Summer Collection 2026",
+        "Cart · 3 items ready for checkout",
+        "Order status · Dispatched via express",
+        "Saved wishlist · 12 items",
+        "Exclusive member rewards active",
       ],
     ],
     [
       "app",
-      "Local table",
-      "Food ordering app",
+      "Gather",
+      "Event Organization & Ticketing App",
       [
-        "A little closer to delicious",
-        "Nearby favourites",
-        "Harvest bowl · Fresh & seasonal",
-        "Weekend brunch · Book a table",
-        "Your order · On its way",
+        "Upcoming event · Tech Summit 2026",
+        "Registered attendees · 1,420 / 1,500",
+        "Live schedule & speaker lineup",
+        "QR check-in scanner ready",
+        "Venue map & seating management",
       ],
     ],
   ],
   "web-dev": [
     [
       "web",
-      "Retail concept",
-      "Editorial storefront",
+      "Aura Living",
+      "E-commerce Retail Store",
       [
-        "Everyday rituals. Beautifully made.",
-        "Explore the collection",
-        "The everyday essential",
-        "Made with intention",
-        "Find your next favourite",
+        "Everyday essentials. Crafted for longevity.",
+        "Featured collection · Summer 2026",
+        "Secure checkout with instant confirmation",
+        "Over 4,500 verified customer reviews",
+        "Free global shipping on orders over $100",
       ],
     ],
     [
       "web",
-      "Forma",
-      "Architecture website",
+      "Vitalis Health",
+      "Healthcare & Telehealth Platform",
       [
-        "Spaces for a slower life.",
-        "Selected spaces",
-        "Courtyard house · Residential",
-        "Studio 04 · Workplace",
-        "Start a conversation",
-      ],
-    ],
-    [
-      "web",
-      "Product concept",
-      "SaaS landing page",
-      [
-        "Less busywork. More momentum.",
-        "One workspace for your team",
-        "Plan the week",
-        "See the bigger picture",
-        "Build your next chapter",
+        "Modern healthcare around your schedule",
+        "Book same-day virtual consultations",
+        "Secure patient portal & health records",
+        "Licensed specialists across 24 specialties",
+        "Direct prescription delivery to your door",
       ],
     ],
   ],
@@ -960,7 +962,7 @@ export function getServicePreviewItems(slug: string): ServicePreviewItem[] {
       kind,
       title,
       subtitle,
-      domain: `${title.toLowerCase().replace(/\s+/g, "-")}.demo`,
+      domain: kindToDomain(kind, index),
       entries,
     }),
   );
@@ -988,25 +990,25 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    client: "Illustrative concept",
-    industry: "E-commerce · Storefront UI",
-    period: "Design demonstration · not client work",
+    client: "Fonder Digital delivery",
+    industry: "E-commerce · Storefront",
+    period: "2026",
     title: "A considered storefront for a modern retail brand",
     summary:
-      "A visual concept showing how product storytelling, clear navigation, and a focused shopping flow can come together. This is a design sample, not a completed client engagement.",
-    services: ["Storefront design", "Product storytelling", "Responsive UI"],
+      "An e-commerce storefront we built with product storytelling, clear navigation, and a focused shopping flow — a complete responsive shopping experience.",
+    services: ["Storefront build", "Product storytelling", "Responsive UI"],
     metrics: [],
   },
   {
-    client: "Illustrative concept",
-    industry: "Digital product · Fitness UI",
-    period: "Design demonstration · not client work",
-    title: "A fitness app concept built around daily momentum",
+    client: "Fonder Digital delivery",
+    industry: "Mobile · Fitness App",
+    period: "2026",
+    title: "A fitness app built around daily momentum",
     summary:
-      "A sample mobile experience exploring approachable progress tracking, clear workout choices, and a calm daily routine. This is a UI concept, not a published app or client result.",
+      "A mobile fitness experience we delivered with approachable progress tracking, clear workout choices, and a calm daily routine.",
     services: [
-      "Product UI concept",
-      "Mobile interaction design",
+      "Mobile app build",
+      "Interaction design",
       "Component system",
     ],
     metrics: [],

@@ -24,9 +24,13 @@ const inputErrorClasses =
   "border-2 border-rose-500 focus:border-rose-500 focus:shadow-[0_0_20px_rgba(225,29,72,0.18)]";
 
 const labelClasses =
-  "mb-2 flex items-center gap-1.5 text-sm font-semibold tracking-tight text-foreground";
+  "mb-2 block text-sm font-semibold tracking-tight text-foreground";
 
-const requiredMark = <span aria-hidden="true">*</span>;
+const requiredMark = (
+  <span aria-hidden="true" className="ml-0.5 text-rose-500">
+    *
+  </span>
+);
 
 const errorTextClasses =
   "mt-1.5 flex items-start gap-1.5 text-xs font-medium text-rose-700";
@@ -245,7 +249,7 @@ export default function ContactForm({ className }: { className?: string }) {
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.45, ease }}
             role="status"
-            className="flex min-h-130 flex-col items-center justify-center rounded-3xl border border-primary/30 bg-primary/5 px-8 py-20 text-center"
+            className="flex min-h-130 flex-col items-center justify-center rounded-2xl border border-primary/30 bg-primary/5 px-8 py-20 text-center"
           >
             <motion.span
               initial={{ scale: 0, rotate: -30 }}
@@ -293,7 +297,7 @@ export default function ContactForm({ className }: { className?: string }) {
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.45, ease }}
             role="alert"
-            className="flex min-h-130 flex-col items-center justify-center rounded-3xl border border-rose-500/30 bg-rose-500/5 px-8 py-20 text-center"
+            className="flex min-h-130 flex-col items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/5 px-8 py-20 text-center"
           >
             <motion.span
               initial={{ scale: 0, rotate: -30 }}
@@ -338,7 +342,7 @@ export default function ContactForm({ className }: { className?: string }) {
             transition={{ duration: 0.3 }}
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col gap-5 rounded-4xl border border-border-subtle bg-surface p-5 sm:p-8 shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]"
+            className="flex flex-col gap-5 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]"
           >
             <div className="border-b border-border-subtle pb-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
@@ -516,7 +520,7 @@ export default function ContactForm({ className }: { className?: string }) {
             </div>
 
             {/* What Happens Next */}
-            <div className="rounded-2xl border border-border-subtle bg-surface/50 p-5">
+            <div className="rounded-2xl border border-border-subtle bg-surface/50 p-4">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 What happens after you hit send
               </p>
@@ -543,7 +547,7 @@ export default function ContactForm({ className }: { className?: string }) {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-background/50 p-4"
+                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-background/50 p-3"
                   >
                     <span className="text-2xl font-black text-primary/25 leading-none">
                       {item.step}

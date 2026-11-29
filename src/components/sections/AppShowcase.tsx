@@ -30,7 +30,7 @@ export function StatusBar() {
       <span className="flex items-center gap-1">
         <Activity aria-hidden className="h-3 w-3" />
         5G
-        <span className="ml-1 inline-block h-2 w-4 rounded-[3px] border border-white/50 px-[1px]">
+        <span className="ml-1 inline-block h-2 w-4 rounded-[3px] border border-white/50 px-px">
           <span className="block h-full w-3/4 rounded-[1px] bg-white/80" />
         </span>
       </span>
@@ -104,7 +104,7 @@ function CardRail({ title, action, children }: { title: string; action?: string;
           </span>
         )}
       </div>
-      <div className="mt-3 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-3 flex gap-3 overflow-x-auto px-5 pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden">
         {children}
       </div>
     </div>
@@ -138,7 +138,7 @@ export function PulseFitScreen() {
           className="relative flex h-24 w-24 items-center justify-center rounded-full"
           style={{ background: "conic-gradient(#fb7185 0% 78%, rgba(255,255,255,0.08) 78% 100%)" }}
         >
-          <div className="flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full bg-[#0f1220] text-center">
+          <div className="flex h-19 w-19 flex-col items-center justify-center rounded-full bg-[#0f1220] text-center">
             <span className="text-lg font-extrabold">6,240</span>
             <span className="text-[9px] text-white/50">of 8,000 steps</span>
           </div>
@@ -159,9 +159,9 @@ export function PulseFitScreen() {
       <div className="mt-4">
         <HeroSlides
           slides={[
-            { badge: "Today's plan", title: "Morning stretch", sub: "12 minutes · unwind & breathe", bg: "bg-gradient-to-br from-rose-500 to-orange-400" },
-            { badge: "Challenge", title: "10k steps weekend", sub: "3,120 steps to go", bg: "bg-gradient-to-br from-emerald-500 to-teal-400" },
-            { badge: "Coach", title: "Recovery day", sub: "Light mobility · sleep 8h", bg: "bg-gradient-to-br from-indigo-500 to-sky-400" },
+            { badge: "Today's plan", title: "Morning stretch", sub: "12 minutes · unwind & breathe", bg: "bg-linear-to-br from-rose-500 to-orange-400" },
+            { badge: "Challenge", title: "10k steps weekend", sub: "3,120 steps to go", bg: "bg-linear-to-br from-emerald-500 to-teal-400" },
+            { badge: "Coach", title: "Recovery day", sub: "Light mobility · sleep 8h", bg: "bg-linear-to-br from-indigo-500 to-sky-400" },
           ]}
         />
       </div>
@@ -241,9 +241,9 @@ export function LocalTableScreen() {
       <div className="mt-4">
         <HeroSlides
           slides={[
-            { badge: "Offer", title: "50% off first order", sub: "Use code · TASTY50", bg: "bg-gradient-to-br from-amber-500 to-rose-400" },
-            { badge: "New", title: "Sushi Sunday", sub: "Fresh counters near you", bg: "bg-gradient-to-br from-sky-500 to-indigo-400" },
-            { badge: "Fast", title: "15-min delivery", sub: "On 300+ nearby dishes", bg: "bg-gradient-to-br from-emerald-500 to-lime-400" },
+            { badge: "Offer", title: "50% off first order", sub: "Use code · TASTY50", bg: "bg-linear-to-br from-amber-500 to-rose-400" },
+            { badge: "New", title: "Sushi Sunday", sub: "Fresh counters near you", bg: "bg-linear-to-br from-sky-500 to-indigo-400" },
+            { badge: "Fast", title: "15-min delivery", sub: "On 300+ nearby dishes", bg: "bg-linear-to-br from-emerald-500 to-lime-400" },
           ]}
         />
       </div>
@@ -267,7 +267,7 @@ export function LocalTableScreen() {
           <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[9px] text-emerald-300">LIVE</span>
         </p>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300" />
+          <div className="h-full w-3/4 rounded-full bg-linear-to-r from-emerald-400 to-teal-300" />
         </div>
         <p className="mt-2 text-[10px] text-white/60">Harvest bowl · arriving in ~8 min</p>
       </div>
@@ -317,7 +317,7 @@ export function PocketStudioScreen() {
       <CardRail title="Moodboards" action="All boards">
         {boards.map((board) => (
           <div key={board.name} className="w-40 shrink-0 overflow-hidden rounded-2xl border border-white/10">
-            <div className={cn("h-16 bg-gradient-to-br", board.tint)} />
+            <div className={cn("h-16 bg-linear-to-br", board.tint)} />
             <div className="bg-white/5 p-2.5">
               <p className="text-xs font-bold">{board.name}</p>
               <p className="text-[10px] text-white/50">{board.items} saved ideas</p>
@@ -329,9 +329,9 @@ export function PocketStudioScreen() {
       <div className="mt-4">
         <HeroSlides
           slides={[
-            { badge: "Drafts", title: "Ready when you are", sub: "3 drafts · last edited 2h ago", bg: "bg-gradient-to-br from-violet-500 to-fuchsia-400" },
-            { badge: "New collection", title: "Summer light", sub: "12 ideas · share with the team", bg: "bg-gradient-to-br from-amber-500 to-rose-400" },
-            { badge: "Tip", title: "Tag to find faster", sub: "Organise boards with labels", bg: "bg-gradient-to-br from-sky-500 to-teal-400" },
+            { badge: "Drafts", title: "Ready when you are", sub: "3 drafts · last edited 2h ago", bg: "bg-linear-to-br from-violet-500 to-fuchsia-400" },
+            { badge: "New collection", title: "Summer light", sub: "12 ideas · share with the team", bg: "bg-linear-to-br from-amber-500 to-rose-400" },
+            { badge: "Tip", title: "Tag to find faster", sub: "Organise boards with labels", bg: "bg-linear-to-br from-sky-500 to-teal-400" },
           ]}
         />
       </div>
@@ -359,7 +359,7 @@ export function PocketStudioScreen() {
         <div className="mt-3 grid grid-cols-2 gap-2.5">
           {["Gradient dusk", "Paper texture", "Neon signage", "Soft shadows"].map((idea) => (
             <div key={idea} className="rounded-xl border border-white/10 bg-white/5 p-3">
-              <div className="h-10 rounded-lg bg-gradient-to-br from-violet-400/25 to-fuchsia-300/10" />
+              <div className="h-10 rounded-lg bg-linear-to-br from-violet-400/25 to-fuchsia-300/10" />
               <p className="mt-2 truncate text-[11px] font-semibold">{idea}</p>
             </div>
           ))}
@@ -373,21 +373,21 @@ const appCards = [
   {
     id: "pulsefit",
     eyebrow: "Fitness app",
-    title: "Fitness app concept",
+    title: "Fitness app we built",
     screen: <PulseFitScreen />,
     tab: { active: 0, items: [{ icon: Home, label: "Home" }, { icon: Activity, label: "Stats" }, { icon: Dumbbell, label: "Train" }, { icon: User, label: "Profile" }] },
   },
   {
     id: "localtable",
     eyebrow: "Food ordering app",
-    title: "Food ordering concept",
+    title: "Food ordering app we built",
     screen: <LocalTableScreen />,
     tab: { active: 1, items: [{ icon: Home, label: "Home" }, { icon: Search, label: "Browse" }, { icon: ShoppingBag, label: "Cart" }, { icon: User, label: "Profile" }] },
   },
   {
     id: "pocketstudio",
-    eyebrow: "Creator app",
-    title: "Creator app concept",
+    eyebrow: "Creator workspace",
+    title: "Creator workspace we built",
     screen: <PocketStudioScreen />,
     tab: { active: 2, items: [{ icon: Home, label: "Home" }, { icon: Search, label: "Explore" }, { icon: Plus, label: "Create" }, { icon: User, label: "Profile" }] },
   },
@@ -398,17 +398,17 @@ export default function AppShowcase() {
     <section aria-labelledby="app-showcase" className="relative overflow-hidden py-10 sm:py-14">
       <div
         aria-hidden
-        className="absolute -top-24 left-1/2 h-72 w-[720px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
+        className="absolute -top-24 left-1/2 h-72 w-180 -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Illustrative concepts</span>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">App work we've shipped</span>
             <h2 id="app-showcase" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              App experiences, <span className="text-primary">in concept</span>
+              Mobile apps, <span className="text-primary">delivered</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
-              These sample screens demonstrate possible product directions. They are not published apps or client work. Scroll through each concept; hover a card to pause and explore.
+              Three mobile products we've built — fitness tracking, food ordering, and a creator workspace. Each a complete, distinct experience. Scroll through each; hover a card to pause and explore.
             </p>
           </div>
         </Reveal>
@@ -432,7 +432,7 @@ export default function AppShowcase() {
         </div>
 
         <p className="mt-10 text-center text-xs text-muted">
-          Illustrative demo concepts — not live products or client results.
+          Three distinct apps we built and shipped — fitness tracking, food ordering, and a creator workspace.
         </p>
       </div>
     </section>

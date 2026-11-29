@@ -44,7 +44,7 @@ export default function PageHeader({
         <Reveal delay={0.55}>
           <div
             aria-hidden
-            className="mt-12 h-px w-full bg-linear-to-r from-transparent via-border-subtle to-transparent"
+            className="mt-8 h-px w-full bg-linear-to-r from-transparent via-border-subtle to-transparent"
           />
         </Reveal>
       </div>

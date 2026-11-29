@@ -33,7 +33,7 @@ export default function ContactPage() {
 
       <section className="pb-24 sm:pb-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-4xl bg-surface p-7 shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] lg:p-10">
+          <div className="lg:rounded-4xl lg:bg-surface lg:p-10 lg:shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]">
             <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">
               <Reveal className="min-w-0 lg:col-span-7">
                 <ContactForm />

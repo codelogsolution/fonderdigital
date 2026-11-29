@@ -44,7 +44,7 @@ function SplitText({
           return (
             <span
               key={`${word}-${wordIdx}`}
-              className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom"
+              className="inline-block overflow-hidden pb-[0.12em] mb-[-0.12em] align-bottom"
             >
               {units.map((unit, unitIdx) => {
                 const current = unitIndex++;

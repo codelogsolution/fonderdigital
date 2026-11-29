@@ -8,7 +8,6 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  type Variants,
 } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import BrandMark from "@/components/ui/BrandMark";
@@ -19,21 +18,6 @@ import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
 import HeaderBookingButton from "@/components/layout/HeaderBookingButton";
 import { useLenis } from "@/components/motion/SmoothScroll";
 
-const mobileList: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
-  exit: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
-};
-
-const mobileItem: Variants = {
-  hidden: { opacity: 0, x: -18 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] },
-  },
-  exit: { opacity: 0, x: -12, transition: { duration: 0.2 } },
-};
 
 function NavLink({
   label,
@@ -290,12 +274,7 @@ export default function Header() {
               className="max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain border-t-[0.5px] border-border-subtle bg-background shadow-[0_16px_32px_rgba(2,6,23,0.08)] lg:hidden"
               aria-label="Mobile"
             >
-              <motion.div
-                key={pathname}
-                variants={mobileList}
-                initial="hidden"
-                animate="show"
-                exit="exit"
+              <div
                 className="flex flex-col gap-1 px-4 py-4"
               >
                 {siteConfig.nav.map((item) => {
@@ -303,7 +282,7 @@ export default function Header() {
 
                   if (item.label === "Services") {
                     return (
-                      <motion.div key={item.href} variants={mobileItem}>
+                      <div key={item.href}>
                         <button
                           type="button"
                           onClick={() => setServicesOpen((open) => !open)}
@@ -333,19 +312,28 @@ export default function Header() {
                               className="overflow-hidden"
                             >
                               <div className="mt-1 space-y-0.5 pl-3">
-                                {servicePages.map((service) => (
-                                  <Link
-                                    key={service.slug}
-                                    href={`/services/${service.slug}`}
-                                    onClick={() => {
-                                      setServicesOpen(false);
-                                      setMenuOpen(false);
-                                    }}
-                                    className="block rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-primary"
-                                  >
-                                    {service.title}
-                                  </Link>
-                                ))}
+                                {servicePages.map((service) => {
+                                  const serviceHref = `/services/${service.slug}`;
+                                  const active = isActive(serviceHref);
+                                  return (
+                                    <Link
+                                      key={service.slug}
+                                      href={serviceHref}
+                                      onClick={() => {
+                                        setServicesOpen(false);
+                                        setMenuOpen(false);
+                                      }}
+                                      className={cn(
+                                        "block rounded-lg px-3 py-2 text-sm transition-colors",
+                                        active
+                                          ? "bg-primary/5 text-primary font-semibold"
+                                          : "text-muted hover:bg-surface-2 hover:text-primary",
+                                      )}
+                                    >
+                                      {service.title}
+                                    </Link>
+                                  );
+                                })}
                                 <Link
                                   href="/services"
                                   onClick={() => {
@@ -360,12 +348,12 @@ export default function Header() {
                             </motion.div>
                           )}
                         </AnimatePresence>
-                      </motion.div>
+                      </div>
                     );
                   }
 
                   return (
-                    <motion.div key={item.href} variants={mobileItem}>
+                    <div key={item.href}>
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
@@ -379,11 +367,10 @@ export default function Header() {
                       >
                         {item.label}
                       </Link>
-                    </motion.div>
+                    </div>
                   );
                 })}
-                <motion.div
-                  variants={mobileItem}
+                <div
                   className="mt-3 flex items-center gap-3"
                 >
                   <div className="lg:hidden">
@@ -392,8 +379,8 @@ export default function Header() {
                   <div className="flex-1">
                     <HeaderBookingButton />
                   </div>
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             </motion.nav>
           )}
         </AnimatePresence>

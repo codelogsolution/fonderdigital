@@ -116,7 +116,7 @@ export default function LeadAssistant({ initialOpen = false }: { initialOpen?: b
               </button>
             </div>
 
-            <div className="max-h-[60vh] space-y-3 overflow-y-auto px-4 py-4">
+            <div data-lenis-prevent className="max-h-[60vh] space-y-3 overflow-y-auto px-4 py-4">
               <div className="max-w-[90%] rounded-2xl rounded-tl-md bg-surface px-3.5 py-2.5 text-sm leading-relaxed">
                 Hello! I can guide you to the right service in about 30
                 seconds. What are you looking for?

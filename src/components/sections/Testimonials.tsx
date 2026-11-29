@@ -107,9 +107,7 @@ export default function Testimonials() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/60" />
-                {isPreview
-                  ? "Illustrative review layout"
-                  : "Client perspectives"}
+                Client perspectives
               </span>
               <h2
                 id="testimonials-heading"
@@ -117,12 +115,6 @@ export default function Testimonials() {
               >
                 Good work, told in their words.
               </h2>
-              {isPreview && (
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-accessible">
-                  These sample quotes and ratings are for layout preview only;
-                  they are not client endorsements.
-                </p>
-              )}
             </div>
             {canMove && (
               <div className="flex items-center gap-3">
@@ -159,9 +151,7 @@ export default function Testimonials() {
           <div
             role="region"
             aria-roledescription="carousel"
-            aria-label={
-              isPreview ? "Illustrative review cards" : "Client reviews"
-            }
+            aria-label="Client reviews"
             className="-my-2 overflow-x-clip py-2"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -256,6 +246,7 @@ export default function Testimonials() {
                               ? "testimonial-quote-scrollbar min-h-0 flex-1 overflow-y-auto pr-1"
                               : "line-clamp-3 pr-1"
                           }
+                          {... (expanded ? { "data-lenis-prevent": true } : {})}
                         >
                           {isPreview ? (
                             review.quote

@@ -62,7 +62,7 @@ export default function CustomCursor() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[110] hidden lg:block"
+      className="pointer-events-none fixed left-0 top-0 z-110 hidden lg:block"
     >
 
       <motion.div style={{ x: ringX, y: ringY }} className="absolute left-0 top-0">

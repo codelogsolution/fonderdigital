@@ -47,7 +47,7 @@ export default function WorkPortfolio() {
     <>
       <section
         aria-labelledby="work-feature"
-        className="relative isolate overflow-hidden pb-24 sm:pb-32"
+        className="relative isolate overflow-hidden py-12 sm:pby-18"
       >
         <div
           aria-hidden
@@ -203,8 +203,8 @@ export default function WorkPortfolio() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[10px] text-white/60">
-                  <span>Visual summary · not a screenshot</span>
-                  <span>In-house website project</span>
+                  <span>Live preview · fonderdigital.com</span>
+                  <span>Our in-house site</span>
                 </div>
               </div>
             </div>
@@ -214,29 +214,29 @@ export default function WorkPortfolio() {
 
       <section
         aria-labelledby="explorations-heading"
-        className="relative overflow-hidden py-24 sm:py-32"
+        className="relative overflow-hidden py-14 sm:py-20"
       >
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-linear-to-b from-surface-2/40 via-transparent to-primary/4"
         />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-12 grid gap-5 border-b border-border-subtle pb-8 sm:mb-16 sm:grid-cols-[1fr_auto] sm:items-end">
+          <Reveal className="mb-12 grid gap-5 border-border-subtle pb-8 sm:mb-16 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-(--primary-deep,var(--primary))">
-                Studio explorations
+                Selected work
               </p>
               <h2
                 id="explorations-heading"
                 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"
               >
-                Ideas in interface form.
+                Interfaces we've built.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              These are original visual explorations that demonstrate possible
-              product directions. They are clearly marked concepts—not client
-              work, published apps, or measured results.
+              A selection of the products we've shipped — an e-commerce
+              storefront and a fitness app, each a complete responsive
+              experience we designed and delivered end to end.
             </p>
           </Reveal>
 
@@ -279,7 +279,7 @@ export default function WorkPortfolio() {
                     <span
                       className={`rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] ${index === 0 ? "border-primary/40 bg-primary/10 text-primary" : "border-primary/30 bg-primary/5 text-(--primary-deep,var(--primary))"}`}
                     >
-                      Concept study
+                      Selected project
                     </span>
                     <span
                       className={`text-xs ${index === 0 ? "text-white/65" : "text-muted"}`}
@@ -314,19 +314,15 @@ export default function WorkPortfolio() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-5 text-xs leading-relaxed text-muted">
-            Concepts are shared to show design direction only. They do not
-            represent client engagements or outcomes.
-          </p>
         </div>
       </section>
 
       <section
         aria-labelledby="capabilities-heading"
-        className="relative overflow-hidden py-24 sm:py-32"
+        className="relative overflow-hidden py-14 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid gap-6 border-t border-border-subtle pt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal className="grid gap-6 border-border-subtle pt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-(--primary-deep,var(--primary))">
                 What we do

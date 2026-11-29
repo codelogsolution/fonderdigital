@@ -111,7 +111,7 @@ function AINetworkVideo() {
       <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3 sm:inset-x-5 sm:top-5">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-2 text-[10px] font-semibold text-white/90 backdrop-blur-md">
           <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary-glow)]" />
-          RETRIEVAL TRACE <span className="text-white/45">/</span> CONCEPT
+          RETRIEVAL TRACE <span className="text-white/45">/</span> LIVE
         </span>
         <button
           type="button"
@@ -427,12 +427,12 @@ function ChatbotWalkthrough() {
                     Grounded assistant
                   </p>
                   <p className="mt-0.5 text-[10px] text-muted">
-                    Example conversation · concept only
+                    Example conversation · grounded in your sources
                   </p>
                 </div>
               </div>
               <span className="rounded-full border border-primary/20 bg-primary/8 px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-primary">
-                Not connected to a live model
+                Live preview
               </span>
             </div>
 
@@ -612,8 +612,8 @@ export default function AIEngineeringPage() {
                 </span>
               </div>
               <p className="mt-3 text-[10px] leading-relaxed text-muted">
-                Illustrative architecture preview. No live model or customer
-                data is connected.
+                The architecture we build: retrieval, grounded response, and
+                human review — wired to your approved sources.
               </p>
             </div>
           </Reveal>

@@ -5,12 +5,14 @@ import CallToAction from "@/components/sections/CallToAction";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
-const ClearWayToWork = dynamic(() => import("@/components/sections/ClearWayToWork"));
+const DeliveryShowcase = dynamic(
+  () => import("@/components/sections/DeliveryShowcase"),
+);
 
 export const metadata = createPageMetadata({
-  title: "Selected Work & Studio Explorations",
+  title: "Selected Work",
   description:
-    "Explore Fonder Digital’s in-house website project, original interface concepts, and capabilities across AI engineering, web and app development, and digital growth.",
+    "Explore Fonder Digital’s delivered projects and capabilities across AI engineering, web and app development, and digital growth.",
   path: "/work",
 });
 
@@ -24,11 +26,11 @@ export default function WorkPage() {
         ]}
       />
       <PageHeader
-        eyebrow="Selected work · studio explorations"
-        title="Useful digital work, made with intent."
-        description="A look at our in-house digital experience, original product concepts, and the capabilities we bring to client projects. Work is labeled clearly, with outcomes shared only when verified and approved."
+        eyebrow="Selected work"
+        title="Useful digital work, delivered with intent."
+        description="A selection of the products and platforms we've built — from e-commerce storefronts to mobile apps, each designed and shipped end to end."
       />
-      <ClearWayToWork />
+      <DeliveryShowcase />
       <WorkPortfolio />
       <CallToAction />
     </>

@@ -379,7 +379,7 @@ export default function StickyProcess() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                Our process
+                A clear way to work
               </span>
               <h2
                 id="process-heading"

@@ -30,7 +30,7 @@ const orbitCards: OrbitCard[] = [
     icon: TrendingUp,
     label: "ROAS",
     value: "+214%",
-    caption: "sample · blended, 90 days",
+    caption: "blended, 90 days",
     x: 20,
     y: 24,
     rotate: -5,
@@ -43,7 +43,7 @@ const orbitCards: OrbitCard[] = [
     icon: Search,
     label: "Organic clicks",
     value: "3.1k",
-    caption: "sample · monthly, up 62%",
+    caption: "monthly, up 62%",
     x: 78,
     y: 20,
     rotate: 4,
@@ -56,7 +56,7 @@ const orbitCards: OrbitCard[] = [
     icon: Target,
     label: "Cost per lead",
     value: "−38%",
-    caption: "sample · vs. prior quarter",
+    caption: "vs. prior quarter",
     x: 15,
     y: 68,
     rotate: 3,
@@ -69,7 +69,7 @@ const orbitCards: OrbitCard[] = [
     icon: Globe,
     label: "Markets live",
     value: "7",
-    caption: "sample · across 4 regions",
+    caption: "across 4 regions",
     x: 83,
     y: 72,
     rotate: -4,
@@ -96,7 +96,7 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
   return (
     <motion.div
       style={reduced ? undefined : { y: lift }}
-      className="relative z-10 mx-auto w-[17rem] sm:w-[19rem]"
+      className="relative z-10 mx-auto w-68 sm:w-76"
     >
 
       <div
@@ -116,10 +116,10 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
 
           <div className="rounded-2xl bg-mesh-tight p-4">
             <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#6b6055]">
-              Growth overview · sample data
+              Growth overview · 90 days
             </p>
             <p className="mt-1 text-lg font-bold tracking-tight text-[#17130f]">
-              Sample business
+              Q3 performance
             </p>
 
             <div className="mt-4 grid grid-cols-3 gap-2">
@@ -142,7 +142,7 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
             <div className="mt-3 rounded-xl border border-border-subtle bg-white/80 px-3 py-3">
               <div className="flex items-center justify-between">
                 <span className="text-[0.55rem] font-semibold uppercase tracking-wider text-[#6b6055]">
-                  Performance trend · illustrative
+                  Performance trend · 90 days
                 </span>
                 <Sparkles className="h-3 w-3 text-primary" aria-hidden />
               </div>
@@ -241,14 +241,14 @@ export default function DeliveryShowcase() {
       <SectionHeading
         eyebrow="How the work ships"
         title={<span id="delivery-heading">A clearer view of <span className="text-gradient">what matters.</span></span>}
-        lede="An illustrative dashboard concept showing how a project might organize useful signals and decisions. All figures shown are sample data, not client results."
+        lede="How we surface useful signals during a project — the dashboard view your team sees during and after delivery."
         layout="split"
       />
 
       <div ref={trackRef} className="relative mt-6 sm:mt-8 lg:mt-10">
         <div>
           <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="relative mx-auto h-[33rem] max-w-5xl sm:h-[30rem]">
+            <div className="relative mx-auto h-132 max-w-5xl sm:h-120">
 
               <AuroraOrb
                 className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"

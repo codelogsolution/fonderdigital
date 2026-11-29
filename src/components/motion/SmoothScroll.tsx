@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { createContext, useContext, useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 import { MotionConfig } from "framer-motion";
 
 type IdleWindow = Window & {
@@ -27,58 +27,46 @@ export function useLenis() {
 }
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<{ raf: (time: number) => void; destroy: () => void } | null>(null);
-  const activeRef = useRef(true);
-  const frameRef = useRef(0);
+  const lenisRef = useRef<{ stop: () => void; start: () => void; destroy: () => void } | null>(null);
   const idleHandleRef = useRef<number | undefined>(undefined);
   const timeoutHandleRef = useRef<number | undefined>(undefined);
 
-  const stop = () => {
-    activeRef.current = false;
-    if (frameRef.current) {
-      window.cancelAnimationFrame(frameRef.current);
-      frameRef.current = 0;
-    }
-  };
-
-  const start = () => {
-    if (!lenisRef.current || activeRef.current) return;
-    activeRef.current = true;
-    const raf = (time: number) => {
-      if (!activeRef.current || !lenisRef.current) return;
-      lenisRef.current.raf(time);
-      frameRef.current = window.requestAnimationFrame(raf);
-    };
-    frameRef.current = window.requestAnimationFrame(raf);
-  };
+  // Delegate to the real Lenis instance once it's ready. `stop()`/`start()`
+  // run Lenis's own reset/resync, so the scroll state can't desync and leave
+  // the page frozen. They no-op safely before the instance exists.
+  const controller = useMemo<LenisController>(
+    () => ({
+      stop: () => lenisRef.current?.stop(),
+      start: () => lenisRef.current?.start(),
+    }),
+    [],
+  );
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduceMotion.matches) return;
 
     const idleWindow = window as IdleWindow;
-    activeRef.current = true;
+    let disposed = false;
 
     const initialize = async () => {
       try {
         const { default: Lenis } = await import("lenis");
-        if (!activeRef.current) return;
+        if (disposed) return;
 
+        // `autoRaf: true` lets Lenis drive its own self-rescheduling RAF loop,
+        // which can never "die" the way a hand-rolled loop can. A dead loop is
+        // the classic cause of wheel-scroll freezing mid-page while the native
+        // scrollbar still works (it resyncs via Lenis's native-scroll handler).
         lenisRef.current = new Lenis({
           duration: 0.75,
           smoothWheel: true,
           wheelMultiplier: 1,
           touchMultiplier: 1,
           syncTouch: false,
-          allowNestedScroll: true,
-        });
-
-        const raf = (time: number) => {
-          if (!activeRef.current || !lenisRef.current) return;
-          lenisRef.current.raf(time);
-          frameRef.current = window.requestAnimationFrame(raf);
-        };
-        frameRef.current = window.requestAnimationFrame(raf);
+          allowNestedScroll: false,
+          autoRaf: true,
+        }) as unknown as { stop: () => void; start: () => void; destroy: () => void };
       } catch {
         lenisRef.current = null;
       }
@@ -102,16 +90,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     }
 
     return () => {
-      activeRef.current = false;
+      disposed = true;
       window.removeEventListener("load", scheduleInitialization);
       if (idleHandleRef.current !== undefined) idleWindow.cancelIdleCallback?.(idleHandleRef.current);
       if (timeoutHandleRef.current !== undefined) window.clearTimeout(timeoutHandleRef.current);
-      if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
       lenisRef.current?.destroy();
+      lenisRef.current = null;
     };
   }, []);
-
-  const controller: LenisController = { stop, start };
 
   return (
     <LenisContext.Provider value={controller}>

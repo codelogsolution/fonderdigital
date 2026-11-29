@@ -47,7 +47,7 @@ export default function CallToAction() {
               onPointerMove={trackPointer}
               onPointerLeave={resetPointer}
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative isolate overflow-hidden rounded-[2rem] border border-border-subtle bg-surface px-6 py-16 text-center sm:px-16 sm:py-24"
+              className="relative isolate overflow-hidden rounded-4xl border border-border-subtle bg-surface px-6 py-16 text-center sm:px-16 sm:py-24"
             >
               <div className="absolute inset-0 -z-10 bg-grid opacity-50" />
               <motion.div
@@ -57,12 +57,12 @@ export default function CallToAction() {
               />
               <div
                 aria-hidden
-                className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+                className="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary/60 to-transparent"
               />
               <motion.div
                 aria-hidden
                 style={{ left: beam }}
-                className="absolute inset-y-0 -z-10 w-px bg-gradient-to-b from-transparent via-primary/25 to-transparent"
+                className="absolute inset-y-0 -z-10 w-px bg-linear-to-b from-transparent via-primary/25 to-transparent"
               />
               <motion.div
                 style={{ transform: "translateZ(70px)" }}

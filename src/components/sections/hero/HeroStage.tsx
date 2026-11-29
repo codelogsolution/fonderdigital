@@ -45,7 +45,7 @@ function DashboardScreen() {
           </span>
           <div>
             <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
-              AI workflow concept
+              AI workflow
             </p>
             <p className="text-[13px] font-extrabold tracking-tight text-white">
               Product intelligence
@@ -213,7 +213,7 @@ export default function HeroStage({
                 transform: "rotateY(15deg) rotateX(3deg) translateZ(-70px)",
               }}
             >
-              <BrowserBar url="ai-workspace.demo" />
+              <BrowserBar url="fonderdigital.com/dashboard" />
               <div className="aspect-16/10">
                 <DashboardScreen />
               </div>

@@ -60,7 +60,7 @@ export default function Story() {
                 <li className="relative">
                   <span
                     aria-hidden
-                    className="absolute -left-[2.45rem] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background shadow-[0_0_12px_var(--primary-glow)]"
+                    className="absolute left-[-2.45rem] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background shadow-[0_0_12px_var(--primary-glow)]"
                   />
                   <p className="text-sm font-bold uppercase tracking-widest text-primary">
                     {entry.year}

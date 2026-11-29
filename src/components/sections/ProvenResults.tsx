@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState, useEffect, type CSSProperties } from "react";
 import { motion, useInView } from "framer-motion";
 import {
@@ -8,7 +7,6 @@ import {
   FolderKanban,
   Layers,
   MapPin,
-  ArrowUpRight,
 } from "lucide-react";
 
 const SECTION_EASE = [0.16, 1, 0.3, 1] as const;
@@ -268,22 +266,6 @@ export default function ProvenResults() {
                   </motion.span>
                 ))}
               </div>
-            </motion.div>
-
-            {/* Conversion row */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.5, ease: SECTION_EASE }}
-              className="mt-9"
-            >
-              <Link
-                href="/work"
-                className="group/link inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
-              >
-                View our work
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-              </Link>
             </motion.div>
           </div>
 

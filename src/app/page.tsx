@@ -39,7 +39,6 @@ export const metadata: Metadata = {
 const HomeShowcase = dynamic(() => import("@/components/sections/HomeShowcase"));
 const StickyProcess = dynamic(() => import("@/components/sections/StickyProcess"));
 const AIHomeStory = dynamic(() => import("@/components/sections/AIHomeStory"));
-const DeliveryShowcase = dynamic(() => import("@/components/sections/DeliveryShowcase"));
 const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
 const ProvenResults = dynamic(() => import("@/components/sections/ProvenResults"));
 const WhyFonder = dynamic(() => import("@/components/sections/WhyFonder"));
@@ -54,7 +53,6 @@ export default function Home() {
       <MarqueeStrip />
       <HomeShowcase />
       <StickyProcess />
-      <DeliveryShowcase />
       <Testimonials />
       <CallToAction />
     </>

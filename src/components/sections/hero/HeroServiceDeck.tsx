@@ -146,7 +146,7 @@ return (
         })}
       </ul>
 
-      <div className="mt-auto hidden rounded-lg bg-white/[0.06] p-1.5 @min-[157px]:block @min-[157px]:p-2">
+      <div className="mt-auto hidden rounded-lg bg-white/6 p-1.5 @min-[157px]:block @min-[157px]:p-2">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={serviceIndex}

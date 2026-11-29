@@ -54,7 +54,7 @@ export default function Section({
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-background/80 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-background/80 to-transparent"
       />
 
       <motion.div
