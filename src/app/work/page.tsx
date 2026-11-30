@@ -30,8 +30,8 @@ export default function WorkPage() {
         title="Useful digital work, delivered with intent."
         description="A selection of the products and platforms we've built — from e-commerce storefronts to mobile apps, each designed and shipped end to end."
       />
-      <DeliveryShowcase />
       <WorkPortfolio />
+      <DeliveryShowcase />
       <CallToAction />
     </>
   );

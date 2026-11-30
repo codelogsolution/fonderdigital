@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { testimonials, type Testimonial } from "@/config/site";
@@ -52,9 +58,161 @@ function getVisibleCount() {
   return 1;
 }
 
+// Short reviews (up to 6 lines) render in full. "Read more" only appears when
+// 2+ full lines are actually hidden past the clamp — measured on the live
+// element, so a half-line overflow never triggers the button.
+const HIDDEN_THRESHOLD_PX = 36;
+
+function StarPill({
+  rating,
+  size = "sm",
+}: {
+  rating?: number;
+  size?: "sm" | "md";
+}) {
+  const starSize = size === "md" ? "h-4 w-4" : "h-3.5 w-3.5";
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1.5"
+      role="img"
+      aria-label={
+        rating !== undefined
+          ? `${rating} out of 5 stars`
+          : "Rating not provided"
+      }
+    >
+      {Array.from({ length: 5 }, (_, index) => {
+        const fill = rating !== undefined ? rating - index : 0;
+        return (
+          <span key={index} className={`relative ${starSize}`}>
+            <Star
+              aria-hidden="true"
+              className={`absolute inset-0 ${starSize} text-white/15`}
+            />
+            {fill > 0 && (
+              <Star
+                aria-hidden="true"
+                className={`absolute inset-0 ${starSize} fill-primary text-primary`}
+                style={{
+                  clipPath: `inset(0 ${100 - Math.min(1, fill) * 100}% 0 0)`,
+                }}
+              />
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+function ReviewCard({
+  review,
+  reviewKey,
+  showQuotes,
+  expanded,
+  onToggle,
+}: {
+  review: Testimonial;
+  reviewKey: string;
+  showQuotes: boolean;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+  const [hasMore, setHasMore] = useState(false);
+
+  useLayoutEffect(() => {
+    const element = quoteRef.current;
+    if (!element) return;
+    const check = () => {
+      if (expanded) {
+        setHasMore(false);
+        return;
+      }
+      const hidden = element.scrollHeight - element.clientHeight;
+      setHasMore(hidden > HIDDEN_THRESHOLD_PX);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [expanded, reviewKey]);
+
+  const quoteText: ReactNode = showQuotes ? (
+    <>&ldquo;{review.quote}&rdquo;</>
+  ) : (
+    review.quote
+  );
+
+  return (
+    <figure className="group relative flex h-88 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/4.5 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/7.5 hover:shadow-[0_30px_60px_-30px_var(--primary-glow)] sm:h-92 sm:p-6">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-5 -top-10 z-0 font-display text-8xl font-black leading-none text-white/4.5"
+      >
+        “
+      </span>
+      <div className="relative z-10">
+        <StarPill rating={review.rating} />
+      </div>
+      <blockquote className="relative z-10 mt-5 flex min-h-0 flex-1 flex-col text-[15px] leading-7 text-foreground sm:text-base">
+        <p
+          ref={quoteRef}
+          id={`review-quote-${reviewKey}`}
+          tabIndex={expanded ? 0 : undefined}
+          className={
+            expanded
+              ? "testimonial-quote-scrollbar min-h-0 flex-1 overflow-y-auto pr-1"
+              : "line-clamp-6 pr-1"
+          }
+          {...(expanded ? { "data-lenis-prevent": true } : {})}
+        >
+          {quoteText}
+        </p>
+        {hasMore && !expanded && (
+          <button
+            type="button"
+            aria-expanded={false}
+            aria-controls={`review-quote-${reviewKey}`}
+            onClick={onToggle}
+            className="mt-0.5 w-fit rounded-sm text-xs font-medium text-primary-accessible decoration-transparent underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            Read more <span aria-hidden="true">→</span>
+          </button>
+        )}
+      </blockquote>
+      <figcaption className="relative z-10 mt-4 flex shrink-0 items-center gap-1 border-t border-white/10 pt-1">
+        <div className="flex items-center gap-2 pt-2">
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-linear-to-br from-primary/25 to-primary/5 text-xs font-bold text-primary-accessible shadow-[0_0_20px_-6px_var(--primary-glow)]"
+          >
+            {review.name
+              .split(/\s+/)
+              .map((part) => part[0])
+              .join("")
+              .slice(0, 2)
+              .toUpperCase()}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold text-foreground">
+              {review.name}
+            </span>
+            <span className="mt-0.5 block truncate text-xs text-muted-accessible">
+              {[review.role, review.company].filter(Boolean).join(" · ") ||
+                "Client"}
+            </span>
+          </span>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function Testimonials() {
   const [visibleCount, setVisibleCount] = useState(1);
   const [firstVisible, setFirstVisible] = useState(0);
+  const [isSpotlit, setIsSpotlit] = useState(false);
   const [expandedReviews, setExpandedReviews] = useState<
     Record<string, boolean>
   >({});
@@ -62,6 +220,9 @@ export default function Testimonials() {
   const isPreview = testimonials.length === 0;
   const reviews = isPreview ? previewReviews : testimonials;
   const total = reviews.length;
+  const average =
+    reviews.reduce((sum, review) => sum + (review.rating ?? 0), 0) /
+    Math.max(total, 1);
 
   useEffect(() => {
     const updateVisibleCount = () => {
@@ -83,13 +244,29 @@ export default function Testimonials() {
     { length: Math.min(visibleCount, total) },
     (_, index) => reviews[(firstVisible + index) % total],
   );
-  const endVisible = ((firstVisible + visibleReviews.length - 1) % total) + 1;
   const canMove = total > visibleCount;
+
+  const arrowClasses =
+    "flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-foreground backdrop-blur-xl transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 hover:text-primary-accessible focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
   return (
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
+      onPointerMove={(event) => {
+        const section = event.currentTarget;
+        const bounds = section.getBoundingClientRect();
+        section.style.setProperty(
+          "--spotlight-x",
+          `${event.clientX - bounds.left}px`,
+        );
+        section.style.setProperty(
+          "--spotlight-y",
+          `${event.clientY - bounds.top}px`,
+        );
+        setIsSpotlit(true);
+      }}
+      onPointerLeave={() => setIsSpotlit(false)}
       className="band-dark relative isolate overflow-hidden border-y border-border-subtle py-8 sm:py-10 lg:py-12"
     >
       <div
@@ -100,6 +277,17 @@ export default function Testimonials() {
         <div className="absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary/12 blur-[110px]" />
         <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-accent-2/10 blur-[110px]" />
       </div>
+
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-20 transition-opacity duration-500 ${
+          isSpotlit ? "opacity-0.6" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "radial-gradient(520px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), color-mix(in srgb, var(--primary-glow) 60%, transparent), transparent 68%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -116,193 +304,99 @@ export default function Testimonials() {
                 Good work, told in their words.
               </h2>
             </div>
-            {canMove && (
-              <div className="flex items-center gap-3">
-                <span
-                  className="mr-1 font-mono text-xs text-muted-accessible"
-                  aria-live="polite"
+            <div className="flex items-center gap-3">
+              <StarPill rating={average} size="md" />
+              <span className="text-xs font-semibold text-muted-accessible">
+                {average.toFixed(1)} avg · {total} reviews
+              </span>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.08} className="mt-8 sm:mt-10">
+          <div className="relative">
+            <div
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Client reviews"
+              className="-my-2 overflow-x-clip py-2 px-6 xl:px-10"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={firstVisible}
+                  initial={reducedMotion ? false : { opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, x: -18 }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.28,
+                    ease: [0.21, 0.47, 0.32, 0.98],
+                  }}
+                  className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
                 >
-                  {String(firstVisible + 1).padStart(2, "0")}–
-                  {String(endVisible).padStart(2, "0")} /{" "}
-                  {String(total).padStart(2, "0")}
-                </span>
+                  {visibleReviews.map((review) => {
+                    const reviewKey = `${review.name}-${
+                      review.company ?? "client"
+                    }`;
+                    return (
+                      <ReviewCard
+                        key={reviewKey}
+                        review={review}
+                        reviewKey={reviewKey}
+                        showQuotes={!isPreview}
+                        expanded={Boolean(expandedReviews[reviewKey])}
+                        onToggle={() =>
+                          setExpandedReviews((current) => ({
+                            ...current,
+                            [reviewKey]: true,
+                          }))
+                        }
+                      />
+                    );
+                  })}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {canMove && (
+              <>
+                {/* Desktop arrows - outside cards at vertical center */}
                 <button
                   type="button"
                   onClick={() => move(-1)}
                   aria-label="Show previous client reviews"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-foreground transition-colors hover:border-primary/60 hover:text-primary-accessible"
+                  className={`absolute left-0 top-1/2 z-20 -translate-y-1/2 hidden xl:flex ${arrowClasses}`}
                 >
-                  <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                  <ArrowLeft aria-hidden="true" className="h-4.5 w-4.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => move(1)}
                   aria-label="Show next client reviews"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-foreground transition-colors hover:border-primary/60 hover:text-primary-accessible"
+                  className={`absolute right-0 top-1/2 z-20 -translate-y-1/2 hidden xl:flex ${arrowClasses}`}
                 >
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
                 </button>
-              </div>
+
+                {/* Mobile/Tablet arrows - at vertical center of first/last visible cards,
+                 positioned at card edges (accounting for carousel padding) */}
+                <button
+                  type="button"
+                  onClick={() => move(-1)}
+                  aria-label="Show previous client reviews"
+                  className={`absolute left-0 top-1/2 -translate-y-1/2 translate-x-10 xl:hidden ${arrowClasses}`}
+                >
+                  <ArrowLeft aria-hidden="true" className="h-4.5 w-4.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => move(1)}
+                  aria-label="Show next client reviews"
+                  className={`absolute right-0 top-1/2 -translate-y-1/2 -translate-x-10 xl:hidden ${arrowClasses}`}
+                >
+                  <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
+                </button>
+              </>
             )}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08} className="mt-8 sm:mt-10">
-          <div
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Client reviews"
-            className="-my-2 overflow-x-clip py-2"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={firstVisible}
-                initial={reducedMotion ? false : { opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, x: -18 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.28,
-                  ease: [0.21, 0.47, 0.32, 0.98],
-                }}
-                className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-              >
-                {visibleReviews.map((review) => {
-                  const reviewKey = `${review.name}-${review.company ?? "client"}`;
-                  const expanded = Boolean(expandedReviews[reviewKey]);
-                  const hasMore = review.quote.length > 148;
-
-                  return (
-                    <figure
-                      key={reviewKey}
-                      onPointerMove={(event) => {
-                        const bounds =
-                          event.currentTarget.getBoundingClientRect();
-                        event.currentTarget.style.setProperty(
-                          "--spotlight-x",
-                          `${event.clientX - bounds.left}px`,
-                        );
-                        event.currentTarget.style.setProperty(
-                          "--spotlight-y",
-                          `${event.clientY - bounds.top}px`,
-                        );
-                      }}
-                      className="group relative flex h-88 flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/4.5 p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/7.5 hover:shadow-[0_30px_60px_-30px_var(--primary-glow)] sm:h-92 sm:p-7"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                        style={{
-                          background:
-                            "radial-gradient(260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--primary-soft), transparent 68%)",
-                        }}
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-5 -top-10 z-0 font-display text-8xl font-black leading-none text-white/4.5"
-                      >
-                        “
-                      </span>
-                      <div className="relative z-10 flex flex-wrap items-center gap-2">
-                        <span
-                          className="flex items-center gap-1"
-                          role="img"
-                          aria-label={
-                            review.rating !== undefined
-                              ? `${review.rating} out of 5 stars`
-                              : "Rating not provided"
-                          }
-                        >
-                          {Array.from({ length: 5 }, (_, index) => (
-                            <span key={index} className="relative h-4 w-4">
-                              <Star
-                                aria-hidden="true"
-                                className="absolute inset-0 h-4 w-4 text-white/25"
-                              />
-                              {review.rating !== undefined &&
-                                review.rating > index && (
-                                  <Star
-                                    aria-hidden="true"
-                                    className="absolute inset-0 h-4 w-4 fill-primary text-primary"
-                                    style={{
-                                      clipPath: `inset(0 ${100 - Math.min(1, review.rating - index) * 100}% 0 0)`,
-                                    }}
-                                  />
-                                )}
-                            </span>
-                          ))}
-                        </span>
-                        {review.rating !== undefined && (
-                          <span className="ml-auto text-xs font-bold tabular-nums text-foreground">
-                            {review.rating}/5
-                          </span>
-                        )}
-                      </div>
-                      <blockquote className="relative z-10 mt-5 flex min-h-0 flex-1 flex-col text-[15px] leading-7 text-foreground sm:text-base">
-                        <p
-                          id={`review-quote-${reviewKey}`}
-                          tabIndex={expanded ? 0 : undefined}
-                          className={
-                            expanded
-                              ? "testimonial-quote-scrollbar min-h-0 flex-1 overflow-y-auto pr-1"
-                              : "line-clamp-3 pr-1"
-                          }
-                          {... (expanded ? { "data-lenis-prevent": true } : {})}
-                        >
-                          {isPreview ? (
-                            review.quote
-                          ) : (
-                            <>&ldquo;{review.quote}&rdquo;</>
-                          )}
-                        </p>
-                        {hasMore && !expanded && (
-                          <button
-                            type="button"
-                            aria-expanded={false}
-                            aria-controls={`review-quote-${reviewKey}`}
-                            onClick={() =>
-                              setExpandedReviews((current) => ({
-                                ...current,
-                                [reviewKey]: true,
-                              }))
-                            }
-                            className="mt-1 w-fit rounded-sm text-sm font-bold text-primary-accessible decoration-primary/50 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                          >
-                            Read more <span aria-hidden="true">→</span>
-                          </button>
-                        )}
-                      </blockquote>
-                      <figcaption className="relative z-10 mt-4 flex shrink-0 items-center gap-1 border-t border-white/10 pt-1">
-                        <div className="flex items-center gap-2 pt-2">
-                          <span
-                            aria-hidden="true"
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-xs font-bold text-primary-accessible"
-                          >
-                            {review.name
-                              .split(/\s+/)
-                              .map((part) => part[0])
-                              .join("")
-                              .slice(0, 2)
-                              .toUpperCase()}
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm font-bold text-foreground">
-                              {review.name}
-                            </span>
-                            {(review.role || review.company) && (
-                              <span className="mt-0.5 block truncate text-xs text-muted-accessible">
-                                {[review.role, review.company]
-                                  .filter(Boolean)
-                                  .join(" · ")}
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                      </figcaption>
-                    </figure>
-                  );
-                })}
-              </motion.div>
-            </AnimatePresence>
           </div>
         </Reveal>
       </div>

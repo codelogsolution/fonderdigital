@@ -932,3 +932,45 @@ h6 {
     padding-top: 0.5rem;
   }
 }
+
+/* Vertical case-study reel (work banner) */
+@keyframes reel-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.case-reel {
+  animation: reel-scroll 48s linear infinite;
+}
+
+.case-reel-mask:hover .case-reel,
+.case-reel-mask:focus-within .case-reel {
+  animation-play-state: paused;
+}
+
+.case-reel-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 5%,
+    black 96%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 5%,
+    black 96%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-reel {
+    animation: none;
+  }
+}

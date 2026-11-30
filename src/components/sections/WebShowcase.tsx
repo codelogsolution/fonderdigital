@@ -158,7 +158,7 @@ function SiteFooter({
         ))}
       </div>
       <p className="mt-6 border-t border-white/10 pt-4 text-center text-[9px] text-white/40">
-        © 2023–{new Date().getFullYear()} · {brand}. Privacy · Terms
+        © 2024–{new Date().getFullYear()} · {brand}. Privacy · Terms
       </p>
     </div>
   );

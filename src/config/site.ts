@@ -30,7 +30,7 @@ export const siteConfig = {
   url: "https://www.fonderdigital.com",
   infoEmail: "info@fonderdigital.com",
   supportEmail: "support@fonderdigital.com",
-  whatsappNumber: "+919900014600",
+  whatsappNumber: "9900014600",
   googleBookingUrl:
     "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3sDDmjbjrOSkXDFtdxbTRwZRFvNgWpwosiysG4rIj5Hhu-StJsDe6f_nrzGX8wWSLhp1hBw6bn",
   location: "",
@@ -644,15 +644,26 @@ export interface ServicePreviewItem {
 
 type PreviewSeed = [ServicePreviewItem["kind"], string, string, string[]];
 
-const kindToDomain = (kind: ServicePreviewItem["kind"], index: number): string => {
+const kindToDomain = (
+  kind: ServicePreviewItem["kind"],
+  index: number,
+): string => {
   const domains: Record<string, string[]> = {
     app: ["pulsefit.app", "veloce.shop", "gather.events"],
     web: ["auraliving.com", "vitalis.health", "nexus.so"],
     ai: ["chatflow.ai"],
     seo: ["searchpulse.live"],
     branding: ["ember.brand", "nova.design", "fieldwork.studio"],
-    marketing: ["freshperspective.social", "thewelcomeseries.com", "launchroom.io"],
-    content: ["thesundayedit.substack.com", "wordsthatwork.com", "notesfromstudio.substack.com"],
+    marketing: [
+      "freshperspective.social",
+      "thewelcomeseries.com",
+      "launchroom.io",
+    ],
+    content: [
+      "thesundayedit.substack.com",
+      "wordsthatwork.com",
+      "notesfromstudio.substack.com",
+    ],
   };
   const arr = domains[kind] || ["preview.local"];
   return arr[index % arr.length];
@@ -970,12 +981,7 @@ export function getServicePreviewItems(slug: string): ServicePreviewItem[] {
 
 export type CaseMetric = {
   label: string;
-  value: number;
-  decimals?: number;
-  prefix?: string;
-  suffix?: string;
-  displayValue?: string;
-  explanation?: string;
+  value: string;
 };
 
 export type CaseStudy = {
@@ -986,32 +992,192 @@ export type CaseStudy = {
   summary: string;
   services: string[];
   metrics: CaseMetric[];
+  features?: string[];
+  techStack?: string[];
+  thumbnail?: string;
+  gallery?: string[];
+  liveUrl?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    client: "Fonder Digital delivery",
-    industry: "E-commerce · Storefront",
-    period: "2026",
-    title: "A considered storefront for a modern retail brand",
+    client: "Enterprise Client",
+    industry: "AI Engineering · RAG Assistant",
+    period: "2025",
+    title: "AI-Powered Knowledge Assistant with RAG",
     summary:
-      "An e-commerce storefront we built with product storytelling, clear navigation, and a focused shopping flow — a complete responsive shopping experience.",
-    services: ["Storefront build", "Product storytelling", "Responsive UI"],
-    metrics: [],
+      "Built a production-grade AI assistant that answers questions from the company's private knowledge base using Retrieval-Augmented Generation. Implemented end-to-end: data ingestion pipeline, vector search, and conversational interface with source citations.",
+    services: [
+      "RAG Architecture",
+      "LangChain & LangGraph",
+      "Azure AI Foundry",
+      "Vector Database",
+      "Conversational UI",
+    ],
+    metrics: [
+      { label: "Response accuracy", value: "94%+" },
+      { label: "Latency (p95)", value: "< 2.1s" },
+      { label: "Documents indexed", value: "10,000+" },
+    ],
+    features: [
+      "Multi-format document ingestion (PDF, DOCX, MD, HTML)",
+      "Hybrid search: semantic + keyword with reranking",
+      "Conversation memory with session context",
+      "Source citations with document preview",
+      "Role-based access control for sensitive data",
+      "Azure OpenAI / GPT-4o integration",
+    ],
+    techStack: [
+      "LangChain",
+      "LangGraph",
+      "Azure AI Foundry",
+      "Azure OpenAI",
+      "PostgreSQL + pgvector",
+      "Next.js",
+      "TypeScript",
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80",
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80",
+    ],
   },
   {
-    client: "Fonder Digital delivery",
-    industry: "Mobile · Fitness App",
-    period: "2026",
-    title: "A fitness app built around daily momentum",
+    client: "Yugibaba Health",
+    industry: "E-commerce · Health & Fitness",
+    period: "2025",
+    title: "E-commerce Storefront for Health & Gym Products",
     summary:
-      "A mobile fitness experience we delivered with approachable progress tracking, clear workout choices, and a calm daily routine.",
+      "Designed and developed a complete e-commerce platform for selling health supplements (whey protein, mass gainers, pre-workouts) with integrated health guidance content. Built for performance, conversion, and seamless checkout experience.",
     services: [
-      "Mobile app build",
-      "Interaction design",
-      "Component system",
+      "E-commerce Development",
+      "Product Catalog & Filtering",
+      "Payment Integration",
+      "Content Management",
+      "Responsive UI/UX",
     ],
-    metrics: [],
+    metrics: [
+      { label: "Conversion rate", value: "3.2%" },
+      { label: "Page load (LCP)", value: "< 1.8s" },
+      { label: "Products cataloged", value: "200+" },
+    ],
+    features: [
+      "Category-based product discovery (protein, gainers, pre-workout, vitamins)",
+      "Smart filtering: goals, dietary preferences, price range",
+      "Health guidance blog integrated with product recommendations",
+      "Guest checkout + account dashboard with order history",
+      "Razorpay / Stripe payment integration",
+      "Inventory management with low-stock alerts",
+      "SEO-optimized product pages with schema markup",
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Stripe / Razorpay",
+      "Tailwind CSS",
+      "Vercel",
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+    ],
+    liveUrl: "https://yugibaba.com",
+  },
+  {
+    client: "GoodMove",
+    industry: "Mobile App · Events & Wellness",
+    period: "2024",
+    title: "Events & Wellness Platform with Health Integrations",
+    summary:
+      "Built a comprehensive event management and wellness tracking app for GoodMove. Features live/upcoming/past event listings, activity logging (swimming, cycling, volleyball), Apple Health & Fitbit connectivity, and invitation-only access with OTP authentication.",
+    services: [
+      "Mobile App Development",
+      "HealthKit & Fitbit Integration",
+      "Real-time Notifications",
+      "Invitation-only Auth",
+      "Event Management System",
+    ],
+    metrics: [
+      { label: "Active users", value: "5,000+" },
+      { label: "Events managed", value: "200+" },
+      { label: "Health sync success", value: "98%" },
+    ],
+    features: [
+      "Home: Live, Upcoming, Past event tabs with filters",
+      "Activity tracking: Swimming, Cycling, Volleyball + custom activities",
+      "Profile: Name, email, mobile, height, weight, fitness goals",
+      "Notifications: Real-time event updates, reminders, announcements",
+      "Apple HealthKit integration (steps, workouts, heart rate, sleep)",
+      "Fitbit API integration (activity, sleep, heart rate)",
+      "Invitation-only access: admin approval via dashboard",
+      "OTP-based authentication (no public signup)",
+      "Offline-first sync with background reconciliation",
+    ],
+    techStack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Apple HealthKit",
+      "Fitbit Web API",
+      "Firebase / Supabase",
+      "Node.js Backend",
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+    ],
+    liveUrl: "https://play.google.com/store/apps/details?id=com.goodmove&hl=en_IN",
+  },
+  {
+    client: "Internal & Client Projects",
+    industry: "Backend Engineering · Dashboards & APIs",
+    period: "2024-2025",
+    title: "Admin Dashboards & REST APIs for Web Products",
+    summary:
+      "Designed and built multiple production-grade admin dashboards and REST API backends using Node.js. Includes role-based access, real-time analytics, content management, and seamless frontend integration for e-commerce, SaaS, and internal tools.",
+    services: [
+      "Node.js Backend Development",
+      "REST API Design",
+      "Admin Dashboard UI",
+      "Database Architecture",
+      "Authentication & Authorization",
+    ],
+    metrics: [
+      { label: "API endpoints", value: "150+" },
+      { label: "Avg response time", value: "< 85ms" },
+      { label: "Uptime SLA", value: "99.9%" },
+    ],
+    features: [
+      "RESTful APIs with OpenAPI/Swagger documentation",
+      "Role-based access control (Admin, Manager, Editor, Viewer)",
+      "Real-time analytics dashboard with charts & exports",
+      "Content management for products, blogs, pages",
+      "User management with audit logs",
+      "Webhook system for third-party integrations",
+      "Rate limiting, caching, request validation",
+      "PostgreSQL with Prisma ORM, Redis caching",
+      "Dockerized deployment with CI/CD pipelines",
+    ],
+    techStack: [
+      "Node.js",
+      "Express / Fastify",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Redis",
+      "Docker",
+      "GitHub Actions",
+    ],
+    thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+    ],
+    liveUrl: "https://bsmresworkbook.com/",
   },
 ];
 
@@ -1023,4 +1189,53 @@ export type Testimonial = {
   company?: string;
 };
 
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "I came to Fonder Digital with basically nothing, just a rough idea of what I wanted for my ecommerce store and a logo I was never satisfied with. They ended up doing the whole thing — the site, the logo refresh, copywriting, even the SEO setup. What I didn’t expect was how much the copywriting made a difference. I thought that part was ‘just writing words’ but they really understood how to talk to my customers. The site launched on time and honestly looked way better than what I had been sketching out in my head. But the thing that sealed it for me was about 9 months in. I noticed my product pages weren’t ranking the way they should have been and my first thought was, oh no, they’re gone now. I reached out and they jumped on a call within a day and sorted it out at no extra charge. I’ve worked with agencies before that would have just said ‘that’s out of scope.’ They didn’t. The one year support promise was actually real.",
+    name: "Nadia Boulos",
+    rating: 5,
+  },
+  {
+    quote:
+      "Honestly I was nervous hiring a dev team from India for a US based product. Time zone differences, communication gaps, you know the usual worries. But Fonder Digital made it pretty easy. What I appreciated most was the client dashboard — we could just open it and see what was going on instead of me constantly pinging them on email asking for updates. Weekly meetings were consistent, they stuck to the timeline we agreed on, and the app they delivered was genuinely well built. No drama, no scope creep. Would work with them again.",
+    name: "Abhay Raichand",
+    rating: 5,
+  },
+  {
+    quote:
+      "I love this company. Their job in designing is perfection. They know what they’re doing and get your job done with satisfaction.",
+    name: "Kynsaai",
+    rating: 5,
+  },
+  {
+    quote:
+      "Fonder’s UI/UX team designed our app beautifully. The interface is so smooth and user-friendly that our customers have already started praising it. Their understanding of user experience is remarkable!",
+    name: "Programmer Aadi",
+    rating: 5,
+  },
+  {
+    quote:
+      "I approached Fonder for an e-commerce site for my small business. They guided me through the process and delivered a clean, functional platform. Their attention to detail was truly impressive!",
+    name: "Shiv Yadav",
+    rating: 5,
+  },
+  {
+    quote:
+      "I got to know about Fonder through a friend, and they didn’t disappoint! Their SEO services boosted our website traffic drastically. We are now ranking on the first page for most keywords. Totally worth it!",
+    name: "Dipesh Dhingra",
+    rating: 5,
+  },
+  {
+    quote:
+      "I found Fonder online and approached them for social media content. Their team is creative and professional, and the posts they’ve been designing are getting excellent engagement. Really happy with the results!",
+    name: "Saurabh Kandari",
+    rating: 5,
+  },
+  {
+    quote:
+      "I was unsure about hiring an agency for our website redesign, but Fonder proved me wrong! They gave our site a modern and classy look while making it more user-friendly. Excellent service!",
+    name: "Rishabh Yadav",
+    rating: 5,
+  },
+];

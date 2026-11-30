@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/fonderdigital-logo.svg`,
     email: siteConfig.infoEmail,
-    foundingDate: "2023-04",
+    foundingDate: "2024-04",
     description: siteConfig.description,
     contactPoint: [
       {

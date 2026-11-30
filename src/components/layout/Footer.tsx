@@ -5,6 +5,7 @@ import { siteConfig, type SocialLink } from "@/config/site";
 import { InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 import BrandMark from "@/components/ui/BrandMark";
+import Copyright from "@/components/layout/Copyright";
 
 const socialIcons: Record<
   SocialLink["icon"],
@@ -165,9 +166,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-8 sm:flex-row">
           <p className="text-sm text-silver-gray text-center">
-            © 2023–{new Date().getFullYear()} &nbsp;&nbsp;
-            <span aria-hidden="true">·&nbsp;</span> {siteConfig.name}. &nbsp;All
-            rights reserved.
+            <Copyright />
           </p>
           <div className="flex gap-6 text-sm text-silver-gray">
             <Link

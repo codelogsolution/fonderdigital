@@ -8,10 +8,11 @@ import {
   Code2,
   Search,
   Smartphone,
+  ExternalLink,
 } from "lucide-react";
+import Image from "next/image";
 import Reveal from "@/components/motion/Reveal";
-import { caseStudies } from "@/config/site";
-import { useState } from "react";
+import { caseStudies, type CaseStudy } from "@/config/site";
 
 const capabilities = [
   {
@@ -40,14 +41,102 @@ const capabilities = [
   },
 ];
 
+function ReelCard({ study, index }: { study: CaseStudy; index: number }) {
+  return (
+    <article
+      className="relative w-full overflow-hidden rounded-2xl border border-border-subtle bg-surface p-4 shadow-[0_18px_50px_-30px_var(--primary-glow-strong)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_var(--primary-glow-strong)] sm:p-5"
+      aria-label={study.title}
+    >
+      <div className="relative mb-4 aspect-video overflow-hidden rounded-xl border border-border-subtle bg-surface-2/60">
+        <Image
+          src={study.gallery?.[0] ?? study.thumbnail!}
+          alt={`${study.title} preview`}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 45vw, 30vw"
+          style={{ width: "100%", height: "100%" }}
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-surface/50 via-transparent to-transparent" />
+        <span className="absolute left-3 top-3 rounded-full border border-primary/30 bg-surface/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-primary backdrop-blur-sm">
+          {study.industry}
+        </span>
+        {study.liveUrl && (
+          <a
+            href={study.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-transform hover:scale-105"
+            aria-label={`Visit ${study.title} live`}
+          >
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        )}
+      </div>
+
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-base font-extrabold leading-snug tracking-tight sm:text-lg">
+          {study.title}
+        </h3>
+        <span className="shrink-0 text-[10px] font-bold text-muted">
+          0{index + 1}
+        </span>
+      </div>
+
+      <p className="mt-2 text-xs leading-relaxed text-muted/80 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
+        {study.summary}
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] text-muted/70">
+        <span className="font-semibold text-foreground/80">{study.client}</span>
+        <span aria-hidden>·</span>
+        <span>{study.period}</span>
+      </div>
+
+      {study.metrics && study.metrics.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {study.metrics.map((metric) => (
+            <span
+              key={metric.label}
+              className="flex items-baseline gap-1.5 rounded-lg border border-primary/15 bg-primary/5 px-2.5 py-1.5"
+            >
+              <span className="text-xs font-extrabold text-primary">
+                {metric.value}
+              </span>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.08em] text-muted">
+                {metric.label}
+              </span>
+            </span>
+          ))}
+        </div>
+      )}
+
+      {study.techStack && study.techStack.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {study.techStack.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-medium text-primary"
+            >
+              {tech}
+            </span>
+          ))}
+          {study.techStack.length > 4 && (
+            <span className="rounded-full bg-surface-2/60 px-2 py-0.5 text-[9px] font-medium text-muted">
+              +{study.techStack.length - 4}
+            </span>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
+
 export default function WorkPortfolio() {
-  const [mockHovered, setMockHovered] = useState(false);
-  const [studyHovered, setStudyHovered] = useState(false);
   return (
     <>
       <section
         aria-labelledby="work-feature"
-        className="relative isolate overflow-hidden py-12 sm:pby-18"
+        className="relative isolate overflow-hidden py-12 sm:py-18"
       >
         <div
           aria-hidden
@@ -56,23 +145,25 @@ export default function WorkPortfolio() {
           <div className="absolute -right-40 top-0 h-128 w-lg rounded-full bg-primary/10 blur-[120px]" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/35 to-transparent" />
         </div>
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:px-8">
           <Reveal direction="left">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-(--primary-deep,var(--primary))">
-              In-house digital product
+            <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <span aria-hidden className="h-px w-7 bg-primary/55" />
+              Our work
             </p>
             <h2
               id="work-feature"
               className="mt-5 max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl"
             >
-              A digital home for{" "}
-              <span className="text-gradient">Fonder Digital.</span>
+              Products we design, build &amp;{" "}
+              <span className="bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
+                ship.
+              </span>
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Our own website brings the studio’s AI engineering, web and app
-              development, and growth services into one clear experience. It is
-              a live in-house project—not a client case study or a claim about
-              client outcomes.
+              From AI assistants and e-commerce storefronts to mobile apps and
+              production backends — a look at the products we&apos;ve
+              delivered end to end, and the stack behind them.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {[
@@ -93,7 +184,7 @@ export default function WorkPortfolio() {
               href="https://www.fonderdigital.com"
               target="_blank"
               rel="noreferrer"
-              className="mt-9 inline-flex items-center gap-2 text-sm font-bold text-(--primary-deep,var(--primary)) transition-colors hover:text-foreground"
+              className="mt-9 inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-foreground"
             >
               Visit the live website{" "}
               <ArrowUpRight aria-hidden className="h-4 w-4" />
@@ -101,219 +192,26 @@ export default function WorkPortfolio() {
           </Reveal>
 
           <Reveal direction="right" delay={0.08}>
-            <div className="relative mx-auto w-full max-w-2xl">
+            <div className="relative mx-auto flex h-140 w-full max-w-sm flex-col lg:ml-auto lg:mr-0 lg:max-w-md">
               <div
                 aria-hidden
-                className="absolute -inset-4 rounded-[2.5rem] bg-linear-to-br from-primary/20 via-transparent to-primary/5 blur-xl"
+                className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-linear-to-br from-primary/15 via-transparent to-primary/5 blur-2xl"
               />
-              <div
-                className="band-dark relative overflow-hidden rounded-[1.6rem] border border-white/10 p-4 shadow-[0_32px_100px_-40px_var(--primary-glow-strong)] sm:rounded-4xl sm:p-6"
-                onPointerMove={(e) => {
-                  const b = e.currentTarget.getBoundingClientRect();
-                  e.currentTarget.style.setProperty(
-                    "--spotlight-x",
-                    `${e.clientX - b.left}px`,
-                  );
-                  e.currentTarget.style.setProperty(
-                    "--spotlight-y",
-                    `${e.clientY - b.top}px`,
-                  );
-                }}
-                onPointerEnter={() => setMockHovered(true)}
-                onPointerLeave={() => setMockHovered(false)}
-              >
-                {/* Mouse-tracking spotlight */}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    opacity: mockHovered ? 1 : 0,
-                    background:
-                      "radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--primary-soft), transparent 68%)",
-                    transition: "opacity 300ms",
-                  }}
-                />
-                <div
-                  className="absolute inset-0 -z-10"
-                  onPointerMove={(e) => {
-                    const b = e.currentTarget.getBoundingClientRect();
-                    e.currentTarget.style.setProperty(
-                      "--spotlight-x",
-                      `${e.clientX - b.left}px`,
-                    );
-                    e.currentTarget.style.setProperty(
-                      "--spotlight-y",
-                      `${e.clientY - b.top}px`,
-                    );
-                  }}
-                />
-                <div className="flex items-center gap-2 border-b border-white/10 pb-4">
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="ml-3 truncate rounded-full bg-white/6 px-4 py-1.5 text-[10px] text-white/55">
-                    fonderdigital.com
-                  </span>
-                  <span className="ml-auto rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                    Site overview
-                  </span>
-                </div>
-                <div className="grid min-h-82.5 gap-5 py-7 sm:min-h-97.5 sm:grid-cols-[1fr_0.8fr] sm:items-center sm:gap-7 sm:py-10">
-                  <div className="relative z-10">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                      AI · Digital products · Growth
-                    </span>
-                    <p className="mt-4 max-w-sm text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl">
-                      Build what moves your business forward.
-                    </p>
-                    <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/55 sm:text-sm">
-                      A studio experience for AI engineering, web and app
-                      development, and digital growth.
-                    </p>
-                    <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-[11px] font-bold text-primary-foreground">
-                      Explore the studio{" "}
-                      <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
-                    </div>
-                  </div>
-                  <div
-                    aria-label="Representation of the website's service areas"
-                    className="relative grid grid-cols-2 gap-2.5 sm:gap-3"
-                  >
-                    {[
-                      ["01", "AI systems", "RAG · assistants"],
-                      ["02", "Web products", "React · Next.js"],
-                      ["03", "Mobile apps", "Product design"],
-                      ["04", "Digital growth", "SEO · marketing"],
-                    ].map(([number, title, subtitle], index) => (
-                      <div
-                        key={number}
-                        className={`min-h-28 rounded-2xl border border-white/10 p-3 sm:min-h-32 sm:p-4 ${index === 1 ? "translate-y-4 bg-primary/15" : index === 2 ? "-translate-y-2 bg-white/[0.07]" : "bg-white/[0.035]"}`}
-                      >
-                        <span className="text-[10px] font-bold tracking-widest text-primary">
-                          {number}
-                        </span>
-                        <p className="mt-3 text-xs font-bold text-white sm:text-sm">
-                          {title}
-                        </p>
-                        <p className="mt-1 text-[10px] text-white/65">
-                          {subtitle}
-                        </p>
-                      </div>
+              <div className="lg:-rotate-2">
+                <div className="case-reel-mask overflow-hidden">
+                  <div className="case-reel flex flex-col gap-5 pb-5">
+                    {[...caseStudies, ...caseStudies].map((study, i) => (
+                      <ReelCard
+                        key={i}
+                        study={study}
+                        index={i % caseStudies.length}
+                      />
                     ))}
                   </div>
-                </div>
-                <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[10px] text-white/60">
-                  <span>Live preview · fonderdigital.com</span>
-                  <span>Our in-house site</span>
                 </div>
               </div>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="explorations-heading"
-        className="relative overflow-hidden py-14 sm:py-20"
-      >
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-linear-to-b from-surface-2/40 via-transparent to-primary/4"
-        />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-12 grid gap-5 border-border-subtle pb-8 sm:mb-16 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-(--primary-deep,var(--primary))">
-                Selected work
-              </p>
-              <h2
-                id="explorations-heading"
-                className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"
-              >
-                Interfaces we've built.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-muted">
-              A selection of the products we've shipped — an e-commerce
-              storefront and a fitness app, each a complete responsive
-              experience we designed and delivered end to end.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-5 lg:grid-cols-2 lg:gap-8">
-            {caseStudies.map((study, index) => (
-              <Reveal key={study.title} delay={index * 0.08}>
-                <article
-                  className={`group relative isolate flex h-full min-h-90 flex-col overflow-hidden rounded-[1.75rem] border border-border-subtle p-6 transition-transform duration-500 hover:-translate-y-1 sm:min-h-105 sm:p-9 ${index === 0 ? "band-dark text-white" : "bg-surface"}`}
-                  onPointerMove={(e) => {
-                    const b = e.currentTarget.getBoundingClientRect();
-                    e.currentTarget.style.setProperty(
-                      "--spotlight-x",
-                      `${e.clientX - b.left}px`,
-                    );
-                    e.currentTarget.style.setProperty(
-                      "--spotlight-y",
-                      `${e.clientY - b.top}px`,
-                    );
-                  }}
-                  onPointerEnter={() => index === 0 && setStudyHovered(true)}
-                  onPointerLeave={() => index === 0 && setStudyHovered(false)}
-                >
-                  {index === 0 && (
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        opacity: studyHovered ? 1 : 0,
-                        background:
-                          "radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--primary-soft), transparent 68%)",
-                        transition: "opacity 300ms",
-                      }}
-                    />
-                  )}
-                  <div
-                    aria-hidden
-                    className={`absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full blur-[90px] transition-opacity duration-700 group-hover:opacity-90 ${index === 0 ? "bg-primary/25" : "bg-primary/10"}`}
-                  />
-                  <div className="flex items-center justify-between gap-4">
-                    <span
-                      className={`rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] ${index === 0 ? "border-primary/40 bg-primary/10 text-primary" : "border-primary/30 bg-primary/5 text-(--primary-deep,var(--primary))"}`}
-                    >
-                      Selected project
-                    </span>
-                    <span
-                      className={`text-xs ${index === 0 ? "text-white/65" : "text-muted"}`}
-                    >
-                      0{index + 1} / 02
-                    </span>
-                  </div>
-                  <p
-                    className={`mt-10 text-xs font-semibold uppercase tracking-[0.15em] ${index === 0 ? "text-white/65" : "text-muted"}`}
-                  >
-                    {study.industry}
-                  </p>
-                  <h3 className="mt-3 max-w-lg text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-                    {study.title}
-                  </h3>
-                  <p
-                    className={`mt-4 max-w-xl text-sm leading-relaxed ${index === 0 ? "text-white/60" : "text-muted"}`}
-                  >
-                    {study.summary}
-                  </p>
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-8">
-                    {study.services.map((service) => (
-                      <li
-                        key={service}
-                        className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold ${index === 0 ? "border-white/10 bg-white/4 text-white/70" : "border-border-subtle bg-surface-2/50 text-foreground/75"}`}
-                      >
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -324,7 +222,8 @@ export default function WorkPortfolio() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="grid gap-6 border-border-subtle pt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-(--primary-deep,var(--primary))">
+              <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                <span aria-hidden className="h-px w-7 bg-primary/55" />
                 What we do
               </p>
               <h2
@@ -347,7 +246,7 @@ export default function WorkPortfolio() {
                   href={href}
                   className="group flex min-h-32 items-start gap-5 border-b border-border-subtle py-6 transition-colors hover:bg-primary/[0.035] sm:px-5 sm:py-8"
                 >
-                  <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-primary/6 text-(--primary-deep,var(--primary)) transition-transform duration-300 group-hover:scale-105">
+                  <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-primary/6 text-primary transition-transform duration-300 group-hover:scale-105">
                     <Icon aria-hidden className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -355,7 +254,7 @@ export default function WorkPortfolio() {
                       {title}
                       <ArrowUpRight
                         aria-hidden
-                        className="h-4 w-4 shrink-0 text-(--primary-deep,var(--primary)) transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       />
                     </span>
                     <span className="mt-2 block text-sm leading-relaxed text-muted">
@@ -367,17 +266,14 @@ export default function WorkPortfolio() {
             ))}
           </div>
           <Reveal className="mt-8 flex items-center gap-3 text-xs text-muted">
-            <ArrowDown
-              aria-hidden
-              className="h-4 w-4 text-(--primary-deep,var(--primary))"
-            />
+            <ArrowDown aria-hidden className="h-4 w-4 text-primary" />
             <span>
               Have a specific brief?{" "}
               <Link
                 href="/contact"
-                className="font-bold text-(--primary-deep,var(--primary)) hover:text-foreground"
+                className="font-bold text-primary hover:text-foreground"
               >
-                Tell us what you’re building.
+                Tell us what you&apos;re building.
               </Link>
             </span>
           </Reveal>

@@ -49,14 +49,14 @@ export default function HomeShowcase() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                The studio, in motion
+                What We Build
               </span>
               <h2
                 id="home-showcase"
                 className="mt-5 text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl"
               >
-                One brief. The right&nbsp;
-                <span className="text-gradient">digital pieces.</span>
+                Websites, apps, and AI&nbsp;
+                <span className="text-gradient">— built as one product.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">

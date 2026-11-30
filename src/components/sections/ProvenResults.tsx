@@ -63,7 +63,7 @@ const STATS: StatItem[] = [
     value: 3,
     icon: Layers,
     suffix: "",
-    description: "Active since 2023",
+    description: "Active since 2024",
   },
   {
     label: "Countries Served",
@@ -240,7 +240,7 @@ export default function ProvenResults() {
                 50+ projects
               </strong>{" "}
               spanning generative AI, web and mobile applications, and digital
-              marketing systems. Founded in 2023, our Noida-based team now
+              marketing systems. Founded in 2024, our Noida-based team now
               serves clients in India, the US, the UK, and Canada — helping
               startups and established companies ship products that convert,
               automate, and scale.
@@ -330,7 +330,7 @@ export default function ProvenResults() {
               Proof of Impact
             </span>
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80">
-              Est. 2023
+              Est. 2024
             </span>
           </div>
           {/* Attachment bolts under the beam at each rope x */}

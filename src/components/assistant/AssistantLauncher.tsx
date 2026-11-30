@@ -7,7 +7,10 @@ import { MessageCircle } from "lucide-react";
 const LeadAssistant = dynamic(() => import("./LeadAssistant"), {
   ssr: false,
   loading: () => (
-    <div role="status" className="fixed bottom-5 right-5 z-50 rounded-2xl bg-background p-4 shadow-lg sm:bottom-6 sm:right-6">
+    <div
+      role="status"
+      className="fixed bottom-5 right-5 z-100 rounded-2xl bg-background p-4 shadow-lg sm:bottom-6 sm:right-6"
+    >
       Loading quick guide…
     </div>
   ),
@@ -24,7 +27,7 @@ export default function AssistantLauncher() {
       onClick={() => setActivated(true)}
       aria-label="Open quick guide"
       aria-expanded={false}
-      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 appearance-none items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_12px_32px_-8px_var(--primary-glow-strong)] transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-100 flex h-14 w-14 appearance-none items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_12px_32px_-8px_var(--primary-glow-strong)] transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
     >
       <MessageCircle className="h-6 w-6" />
     </button>
