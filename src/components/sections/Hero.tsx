@@ -41,7 +41,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="home-hero relative isolate flex min-h-0 flex-col overflow-hidden [--hero-bg:var(--background)] bg-[color:var(--hero-bg)] lg:min-h-svh"
+      className="home-hero relative isolate flex min-h-0 flex-col overflow-hidden [--hero-bg:var(--background)] bg-(--hero-bg) lg:min-h-svh"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-mesh" />
