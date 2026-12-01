@@ -24,7 +24,7 @@ export default function AboutPage() {
       />
 
       {/* Hero / Opening Statement — with image (replaces PageHeader + Section 1) */}
-      <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-38 lg:pb-24 overflow-hidden">
+      <section className="relative pt-28 pb-14 sm:pt-28 sm:pb-20 lg:pt-38 lg:pb-24 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
             src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80"
