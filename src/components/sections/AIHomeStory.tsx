@@ -5,11 +5,11 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
-  BrainCircuit,
+  Activity,
   Database,
-  FileSearch2,
+  ListFilter,
   ShieldCheck,
-  Sparkles,
+  Flame,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
@@ -35,14 +35,14 @@ const workflowNodes: WorkflowNode[] = [
     number: "02",
     title: "Retrieval",
     detail: "Relevant context",
-    icon: FileSearch2,
+    icon: ListFilter,
     position: "right-[0%] top-[15%]",
   },
   {
     number: "03",
     title: "AI feature",
     detail: "Grounded response",
-    icon: BrainCircuit,
+    icon: Activity,
     position: "right-[0%] bottom-[12%]",
   },
   {
@@ -75,14 +75,14 @@ function WorkflowVisual() {
   const coreCard = (
     <motion.div
       style={reduced ? undefined : { scale: coreScale }}
-      className="relative flex h-44 w-52 flex-col items-center justify-center gap-1.5 rounded-3xl border border-primary/25 bg-background/95 px-5 text-center shadow-[0_24px_64px_-36px_var(--primary-glow-strong)] backdrop-blur-2xl sm:h-56 sm:w-56 sm:gap-2 sm:rounded-[1.75rem]"
+      className="relative flex h-44 w-52 flex-col items-center justify-center gap-1.5 rounded-3xl border border-primary/25 bg-background/95 px-5 text-center shadow-[0_24px_64px_-36px_rgba(180,83,9,0.35)] backdrop-blur-2xl sm:h-56 sm:w-56 sm:gap-2 sm:rounded-[1.75rem]"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-border-subtle sm:rounded-4xl"
       />
       <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 sm:h-12 sm:w-12 sm:rounded-2xl">
-        <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+        <Flame className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
       </span>
       <p className="relative mt-2 font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-primary sm:mt-4 sm:text-[9px] sm:tracking-[0.2em]">
         Fonder AI flow
@@ -140,8 +140,8 @@ function WorkflowVisual() {
           style={reduced ? undefined : { rotate: orbitRotate }}
           className="pointer-events-none absolute inset-[13%] rounded-full border border-dashed border-primary/20"
         >
-          <span className="absolute left-[12%] top-[18%] h-2 w-2 rounded-full bg-primary shadow-[0_0_18px_var(--primary-glow)]" />
-          <span className="absolute bottom-[16%] right-[10%] h-1.5 w-1.5 rounded-full bg-accent-2 shadow-[0_0_16px_var(--primary-glow)]" />
+          <span className="absolute left-[12%] top-[18%] h-2 w-2 rounded-full bg-primary" />
+          <span className="absolute bottom-[16%] right-[10%] h-1.5 w-1.5 rounded-full bg-accent-2" />
         </motion.div>
 
         <svg
@@ -190,7 +190,7 @@ function WorkflowVisual() {
                   ? undefined
                   : { y: index % 2 === 0 ? nodeLift : alternateLift }
               }
-              className={`absolute z-10 flex w-42 items-center gap-3 rounded-2xl border border-border-subtle bg-background/90 p-3 shadow-[0_18px_50px_-35px_var(--primary-glow-strong)] backdrop-blur-xl lg:w-46 ${position}`}
+              className={`absolute z-10 flex w-42 items-center gap-3 rounded-2xl border border-border-subtle bg-background/90 p-3 shadow-[0_18px_50px_-35px_rgba(180,83,9,0.35)] backdrop-blur-xl lg:w-46 ${position}`}
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -228,7 +228,6 @@ export default function AIHomeStory() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-0 bg-mesh opacity-65" />
         <div className="absolute -right-48 top-1/2 h-128 w-128 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[120px]" />
       </div>
 
@@ -240,7 +239,7 @@ export default function AIHomeStory() {
           </span>
           <h2 className="mt-5 max-w-2xl text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl">
             AI that fits the way your{" "}
-            <span className="text-gradient">business works.</span>
+            <span className="text-primary">business works.</span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             We design AI features for websites, apps, and internal tools—from

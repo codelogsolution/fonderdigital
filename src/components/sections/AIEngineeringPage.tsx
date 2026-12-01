@@ -85,7 +85,7 @@ function AINetworkVideo() {
   return (
     <div
       ref={frameRef}
-      className="ai-video-frame edge-shine relative aspect-[1.12] overflow-hidden rounded-4xl border border-white/15 bg-[#100d0a] shadow-[0_36px_100px_-48px_var(--primary-glow-strong)] sm:aspect-[1.32] lg:aspect-[1.1]"
+      className="ai-video-frame relative aspect-[1.12] overflow-hidden rounded-4xl border border-white/15 bg-[#100d0a] shadow-[0_36px_100px_-48px_rgba(11,18,32,0.5)] sm:aspect-[1.32] lg:aspect-[1.1]"
     >
       <video
         ref={videoRef}
@@ -359,7 +359,6 @@ function ChatbotWalkthrough() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-0 bg-mesh opacity-75" />
         <div className="absolute -left-56 top-1/4 h-136 w-136 rounded-full bg-primary/8 blur-[120px]" />
       </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16 lg:px-8">

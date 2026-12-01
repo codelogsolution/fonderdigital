@@ -56,7 +56,7 @@ export default function HomeShowcase() {
                 className="mt-5 text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl"
               >
                 Websites, apps, and AI&nbsp;
-                <span className="text-gradient">— built as one product.</span>
+                <span className="text-primary">— built as one product.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">

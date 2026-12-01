@@ -72,7 +72,7 @@ export default function CallToAction() {
                   Let&apos;s build together
                 </span>
                 <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                  Ready to <span className="text-gradient">scale your business</span>?
+                  <span className="text-primary">build something that works?</span>
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                   Tell us where you want to go. We&apos;ll engineer the fastest

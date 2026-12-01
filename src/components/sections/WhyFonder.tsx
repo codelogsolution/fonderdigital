@@ -429,7 +429,7 @@ export default function WhyFonder() {
             <div className="relative z-10 mx-auto max-w-2xl text-center">
               <h3 className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 Your work, tracked{" "}
-                <span className="text-gradient">in the open</span>
+                <span className="text-primary">in the open</span>
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
                 Progress, budget, and last week&apos;s tasks — with real reasons

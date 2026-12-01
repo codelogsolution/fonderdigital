@@ -186,7 +186,7 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
         >
           {view === "confirmed" ? (
             <div className="flex flex-col items-center px-8 pt-10 pb-12 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-5 animate-pulse-glow">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-5">
                 <Check className="h-9 w-9 text-primary" />
               </div>
               <h3 className="text-xl font-extrabold text-foreground">

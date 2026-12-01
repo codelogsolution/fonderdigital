@@ -368,7 +368,6 @@ export default function StickyProcess() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-0 bg-mesh opacity-80" />
         <div className="absolute -left-48 top-1/3 h-120 w-120 rounded-full bg-primary/8 blur-[100px]" />
         <div className="absolute -right-48 bottom-0 h-104 w-104 rounded-full bg-primary/[0.07] blur-[100px]" />
       </div>
@@ -386,7 +385,7 @@ export default function StickyProcess() {
                 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
               >
                 From first brief to&nbsp;
-                <span className="text-gradient">a better launch.</span>
+                <span className="text-primary">a better launch.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">

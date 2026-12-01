@@ -1,11 +1,11 @@
 import {
-  BrainCircuit,
-  Code2,
-  FileText,
-  Megaphone,
-  Palette,
-  Search,
-  Smartphone,
+  Compass,
+  Flame,
+  LayoutTemplate,
+  MonitorSmartphone,
+  PenTool,
+  Radio,
+  Type,
   type LucideIcon,
 } from "lucide-react";
 
@@ -84,7 +84,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Plan AI assistants, product features, and workflow integrations around approved data, useful safeguards, and the people who use them.",
     label: "AI Development",
-    icon: BrainCircuit,
+    icon: Flame,
   },
   {
     word: "websites",
@@ -97,7 +97,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Fonder Digital builds fast, conversion-focused websites designed to help visitors understand your offer and take a clear next step.",
     label: "Websites",
-    icon: Code2,
+    icon: LayoutTemplate,
   },
   {
     word: "apps",
@@ -110,7 +110,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Plan and build iOS and Android apps with a cross-platform or native stack chosen for the product.",
     label: "Apps",
-    icon: Smartphone,
+    icon: MonitorSmartphone,
   },
   {
     word: "rankings",
@@ -123,7 +123,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Technical and content SEO focused on crawlability, useful pages, and measurement. Search visibility and results depend on your market and search engines.",
     label: "SEO",
-    icon: Search,
+    icon: Compass,
   },
   {
     word: "campaigns",
@@ -136,7 +136,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Full-funnel campaigns across paid search, social, and email, planned around your audience and business goals.",
     label: "Marketing",
-    icon: Megaphone,
+    icon: Radio,
   },
   {
     word: "brands",
@@ -149,7 +149,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Brand foundations — visual identity, voice and design system — built to stand out and last.",
     label: "Branding",
-    icon: Palette,
+    icon: PenTool,
   },
   {
     word: "interfaces",
@@ -162,7 +162,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Interfaces and prototypes designed for clarity, with usability testing available when included in the project scope.",
     label: "Design",
-    icon: FileText,
+    icon: Type,
   },
   {
     word: "content",
@@ -175,7 +175,7 @@ export const heroSlides: HeroSlide[] = [
     blurb:
       "Content strategy, SEO copy, and long-form writing shaped around your audience, subject matter, and search intent. Rankings and inquiries are not guaranteed.",
     label: "Content",
-    icon: FileText,
+    icon: Type,
   },
 ];
 
@@ -184,14 +184,14 @@ export const heroServices: { label: string; href: string; icon: LucideIcon }[] =
     {
       label: "AI Development",
       href: "/services/ai-development",
-      icon: BrainCircuit,
+      icon: Flame,
     },
-    { label: "Web Development", href: "/services/web-dev", icon: Code2 },
-    { label: "App Development", href: "/services/app-dev", icon: Smartphone },
-    { label: "SEO", href: "/services/seo", icon: Search },
-    { label: "Social Marketing", href: "/services/marketing", icon: Megaphone },
-    { label: "Branding", href: "/services/branding", icon: Palette },
-    { label: "Content Writing", href: "/services/content", icon: FileText },
+    { label: "Web Development", href: "/services/web-dev", icon: LayoutTemplate },
+    { label: "App Development", href: "/services/app-dev", icon: MonitorSmartphone },
+    { label: "SEO", href: "/services/seo", icon: Compass },
+    { label: "Social Marketing", href: "/services/marketing", icon: Radio },
+    { label: "Branding", href: "/services/branding", icon: PenTool },
+    { label: "Content Writing", href: "/services/content", icon: Type },
   ];
 
 export type ProcessStep = { step: string; title: string; description: string };
@@ -214,10 +214,10 @@ export const servicePages: ServicePage[] = [
   {
     slug: "web-dev",
     title: "Web Development",
-    tagline: "Blazing-fast, scalable web applications.",
+    tagline: "Fast, purpose-built websites and web platforms.",
     description:
       "From React interfaces to full Next.js websites and platforms, we take the work from requirements and architecture through component-based development, QA, and a controlled production release.",
-    icon: Code2,
+    icon: LayoutTemplate,
     image: "/images/photo-1461749280684.webp",
     imageAlt: "Developer writing code across dual monitors",
     fitFor: [
@@ -272,9 +272,9 @@ export const servicePages: ServicePage[] = [
     tagline: "Mobile apps built for the platforms your product needs.",
     description:
       "We plan and build Android and iOS apps from requirements through production release. React Native with TypeScript/JavaScript is a common cross-platform choice; Flutter with Dart or native Kotlin and Swift may fit better when the product calls for them.",
-    icon: Smartphone,
+    icon: MonitorSmartphone,
     image: "/images/photo-1512941937669.webp",
-    imageAlt: "Smartphone running a mobile application",
+    imageAlt: "Mobile application displayed on screen",
     fitFor: [
       "You have a mobile product idea and want to validate it before committing to a full build.",
       "Your customers or team would benefit from a focused iOS and Android experience.",
@@ -345,7 +345,7 @@ export const servicePages: ServicePage[] = [
       "Grounded chatbots and AI workflows, built around your business data.",
     description:
       "Plan and build retrieval-augmented assistants and AI product features with an architecture scoped to your data, workflow, and review needs. Example technologies can include Python, FastAPI, LangChain, LangGraph, embeddings, chunking, PostgreSQL, and pgvector; the final stack depends on the project.",
-    icon: BrainCircuit,
+    icon: Flame,
     image: "/images/ai-network-poster.jpg",
     imageAlt: "Abstract copper data network used as an AI visual",
     fitFor: [
@@ -402,7 +402,7 @@ export const servicePages: ServicePage[] = [
     tagline: "Make your site easier to find, understand, and improve.",
     description:
       "Practical search work across crawlability, page quality, useful content, and measurement. We use Search Console and analytics to find issues and track changes; search visibility and business outcomes depend on many factors and are never guaranteed.",
-    icon: Search,
+    icon: Compass,
     image: "/images/photo-1460925895917.webp",
     imageAlt: "Analytics dashboard with growth charts on a laptop",
     fitFor: [
@@ -463,7 +463,7 @@ export const servicePages: ServicePage[] = [
       "Coordinate paid campaigns, social content, and email around a clear goal.",
     description:
       "Campaign planning and execution across the channels included in your scope. We align the audience, offer, creative, landing page, budget, and measurement, then use observed results to guide the next test rather than promise a specific return.",
-    icon: Megaphone,
+    icon: Radio,
     image: "/images/photo-1552664730.webp",
     imageAlt: "Marketing analytics workspace with campaign charts",
     fitFor: [
@@ -524,7 +524,7 @@ export const servicePages: ServicePage[] = [
       "Clear, useful writing shaped around your audience and brand voice.",
     description:
       "Website copy, campaign messages, and editorial content that explain your offer clearly and help readers decide what to do next. We build drafts from your expertise and source material, verify factual claims, and agree review and approval before publishing.",
-    icon: FileText,
+    icon: Type,
     image: "/images/photo-1434030216411.webp",
     imageAlt: "Writer drafting copy in a notebook",
     fitFor: [
@@ -579,7 +579,7 @@ export const servicePages: ServicePage[] = [
       "A coherent visual and verbal identity your team can use consistently.",
     description:
       "Brand discovery, positioning, messaging, and visual identity brought together in a usable system. The work is grounded in your business, audience, category, and goals rather than claims of guaranteed market perception.",
-    icon: Palette,
+    icon: PenTool,
     image: "/images/photo-1561070791.webp",
     imageAlt: "Designer's desk with color swatches and brand sketches",
     fitFor: [
@@ -893,7 +893,7 @@ const servicePreviewSeeds: Record<string, PreviewSeed[]> = {
       "Fresh perspective",
       "Social campaign",
       [
-        "Your next chapter starts outside.",
+        "Fresh angles for your audience.",
         "Campaign · Weekend reset",
         "Audience · Curious explorers",
         "Creative A · Discover more",

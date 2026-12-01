@@ -36,10 +36,12 @@
     "globals": "^16.5.0",
     "prisma": "^8.0.0-rc.36",
     "tailwindcss": "^4",
+    "tar": "^8.0.4",
     "typescript": "^5",
     "typescript-eslint": "^8.73.0"
   },
   "overrides": {
-    "flatted": "3.5.0"
+    "flatted": "3.5.0",
+    "tar": "^8.0.0"
   }
 }

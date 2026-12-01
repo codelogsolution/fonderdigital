@@ -15,9 +15,7 @@ export default function PageHeader({
   return (
     <section className="relative isolate overflow-hidden pb-14 pt-22 sm:pb-14 sm:pt-26 lg:pt-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-aurora" />
         <div className="absolute inset-x-0 top-0 h-105 bg-grid mask-[radial-gradient(70%_60%_at_50%_0%,black,transparent)] opacity-60" />
-        <div className="absolute inset-0 bg-noise opacity-[0.03] mix-blend-multiply" />
         <div className="absolute -top-32 left-1/2 h-105 w-180 -translate-x-1/2 rounded-full bg-primary/12 blur-[130px]" />
       </div>
 

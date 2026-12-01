@@ -10,7 +10,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "btn-shine bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-[0_0_32px_var(--primary-glow)]",
+    "bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_rgba(180,83,9,0.35)]",
   outline:
     "border border-border-subtle text-foreground hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary",
   ghost: "text-muted hover:text-foreground",

@@ -104,7 +104,7 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
         className="contact-shadow absolute -bottom-10 left-1/2 h-16 w-[130%] -translate-x-1/2"
       />
 
-      <div className="edge-shine relative rounded-[2.1rem] border border-border-subtle bg-white/85 p-2 shadow-[0_40px_90px_-40px_rgba(11,18,32,0.45)] backdrop-blur-xl">
+      <div className="relative rounded-[2.1rem] border border-border-subtle bg-white/85 p-2 shadow-[0_40px_90px_-40px_rgba(11,18,32,0.45)] backdrop-blur-xl">
         <div className="rounded-[1.7rem] border border-border-subtle bg-white/70 p-4">
 
           <div className="flex items-center gap-1.5 pb-3">
@@ -114,7 +114,7 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
             <span className="ml-2 h-4 flex-1 rounded-full bg-surface-2" />
           </div>
 
-          <div className="rounded-2xl bg-mesh-tight p-4">
+          <div className="rounded-2xl bg-surface-2 p-4">
             <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#6b6055]">
               Growth overview · 90 days
             </p>
@@ -206,7 +206,7 @@ function OrbitCardBody({ card }: { card: OrbitCard }) {
   return (
     <div
       className={cn(
-        "edge-shine rounded-2xl border border-border-subtle bg-white/88 p-3.5",
+        "rounded-2xl border border-border-subtle bg-white/88 p-3.5",
         "shadow-[0_24px_50px_-28px_rgba(11,18,32,0.5)] backdrop-blur-md",
       )}
     >
@@ -240,7 +240,7 @@ export default function DeliveryShowcase() {
     <Section id="delivery" labelledBy="delivery-heading" backdrop="aurora" className="delivery-section py-6 sm:py-8 lg:py-12">
       <SectionHeading
         eyebrow="How the work ships"
-        title={<span id="delivery-heading">A clearer view of <span className="text-gradient">what matters.</span></span>}
+        title={<span id="delivery-heading">A clearer view of <span className="text-primary">what matters.</span></span>}
         lede="How we surface useful signals during a project — the dashboard view your team sees during and after delivery."
         layout="split"
       />
