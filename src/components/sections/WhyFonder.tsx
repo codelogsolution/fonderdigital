@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   Activity,
-  ArrowRight,
   ArrowUpRight,
   Flame,
   ShieldCheck,
@@ -22,28 +21,24 @@ const CARDS: {
   title: string;
   copy: string;
   icon: LucideIcon;
-  accent?: string;
 }[] = [
   {
     num: "01",
     title: "Live client dashboard",
     copy: "Watch milestones, budget, and weekly tasks update in real time — no status-call theater, no email ping-pong.",
     icon: Activity,
-    accent: "from-primary/20 to-transparent",
   },
   {
     num: "02",
     title: "1 year of post-launch support",
     copy: "Defects in what we ship are covered for 12 months. Most agencies vanish at launch. We don't.",
     icon: ShieldCheck,
-    accent: "from-emerald-500/15 to-transparent",
   },
   {
     num: "03",
     title: "AI-first studio",
     copy: "Intelligent systems designed in from day one — not bolted onto old processes. Automation is core to how we build.",
     icon: Flame,
-    accent: "from-accent-2/15 to-transparent",
   },
 ];
 
@@ -390,42 +385,29 @@ export default function WhyFonder() {
         </div>
 
         {/* Three highlighted value cards — stacked vertical editorial rows */}
-        <div className="relative z-10 mt-10 overflow-hidden rounded-3xl border border-border-subtle bg-surface">
+        <div className="relative z-10 mt-10 space-y-4">
           {CARDS.map(({ num, title, copy, icon: Icon }, i) => (
             <Reveal key={num} delay={0.1 + i * 0.08}>
-              <article
-                className={cn(
-                  "group relative flex flex-col gap-5 p-6 transition-colors duration-300 hover:bg-primary/[0.04] sm:flex-row sm:items-center sm:gap-8 sm:p-8",
-                  i > 0 && "border-t border-border-subtle",
-                )}
-              >
-                {/* Left rail: number + icon */}
-                <div className="flex shrink-0 items-center gap-5 sm:w-44 sm:flex-col sm:items-start sm:gap-4">
-                  <span className="font-mono text-4xl font-black leading-none tracking-tight text-primary/20 transition-colors duration-300 group-hover:text-primary sm:text-5xl">
+              <article className="group relative flex items-start gap-5 p-6 rounded-2xl border border-border-subtle bg-surface transition-all duration-300 hover:border-primary/30 hover:bg-primary/[0.02]">
+                {/* Left: large number + icon column */}
+                <div className="flex shrink-0 flex-col items-center gap-4 w-28 sm:w-32">
+                  <span className="font-mono text-5xl font-black leading-none tracking-tight text-primary/20 transition-colors duration-300 group-hover:text-primary">
                     {num}
                   </span>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/15 bg-primary/5 text-primary transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10 sm:h-12 sm:w-12">
-                    <Icon className="h-5 w-5" aria-hidden />
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/15 bg-primary/5 text-primary transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10">
+                    <Icon className="h-6 w-6" aria-hidden />
                   </span>
                 </div>
 
-                {/* Middle: title + copy */}
+                {/* Right: title + copy */}
                 <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
                     {title}
                   </h3>
-                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
+                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                     {copy}
                   </p>
                 </div>
-
-                {/* Right: hover arrow */}
-                <span
-                  aria-hidden
-                  className="hidden h-10 w-10 shrink-0 -translate-x-2 items-center justify-center rounded-full border border-border-subtle text-muted opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-primary/40 group-hover:text-primary group-hover:opacity-100 sm:flex"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </span>
               </article>
             </Reveal>
           ))}
