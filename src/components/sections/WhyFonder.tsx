@@ -4,9 +4,10 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   Activity,
+  ArrowRight,
   ArrowUpRight,
+  Flame,
   ShieldCheck,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
@@ -21,24 +22,28 @@ const CARDS: {
   title: string;
   copy: string;
   icon: LucideIcon;
+  accent?: string;
 }[] = [
   {
     num: "01",
     title: "Live client dashboard",
     copy: "Watch milestones, budget, and weekly tasks update in real time — no status-call theater, no email ping-pong.",
     icon: Activity,
+    accent: "from-primary/20 to-transparent",
   },
   {
     num: "02",
     title: "1 year of post-launch support",
     copy: "Defects in what we ship are covered for 12 months. Most agencies vanish at launch. We don't.",
     icon: ShieldCheck,
+    accent: "from-emerald-500/15 to-transparent",
   },
   {
     num: "03",
     title: "AI-first studio",
     copy: "Intelligent systems designed in from day one — not bolted onto old processes. Automation is core to how we build.",
-    icon: Sparkles,
+    icon: Flame,
+    accent: "from-accent-2/15 to-transparent",
   },
 ];
 
@@ -384,29 +389,43 @@ export default function WhyFonder() {
           </div>
         </div>
 
-        {/* Three highlighted value cards — horizontal */}
-        <div className="relative z-10 mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {/* Three highlighted value cards — stacked vertical editorial rows */}
+        <div className="relative z-10 mt-10 overflow-hidden rounded-3xl border border-border-subtle bg-surface">
           {CARDS.map(({ num, title, copy, icon: Icon }, i) => (
-            <Reveal key={num} delay={0.1 + i * 0.06}>
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_44px_-24px_var(--primary-glow-strong)]">
-                <span
-                  aria-hidden
-                  className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-linear-to-b from-primary to-accent-2 transition-transform duration-300 group-hover:scale-y-100"
-                />
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/5 text-primary">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </span>
-                  <span className="font-mono text-3xl font-black leading-none text-primary/15 transition-colors duration-300 group-hover:text-primary/35">
+            <Reveal key={num} delay={0.1 + i * 0.08}>
+              <article
+                className={cn(
+                  "group relative flex flex-col gap-5 p-6 transition-colors duration-300 hover:bg-primary/[0.04] sm:flex-row sm:items-center sm:gap-8 sm:p-8",
+                  i > 0 && "border-t border-border-subtle",
+                )}
+              >
+                {/* Left rail: number + icon */}
+                <div className="flex shrink-0 items-center gap-5 sm:w-44 sm:flex-col sm:items-start sm:gap-4">
+                  <span className="font-mono text-4xl font-black leading-none tracking-tight text-primary/20 transition-colors duration-300 group-hover:text-primary sm:text-5xl">
                     {num}
                   </span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/15 bg-primary/5 text-primary transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10 sm:h-12 sm:w-12">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
                 </div>
-                <h3 className="mt-4 text-base font-extrabold tracking-tight text-foreground sm:text-lg">
-                  {title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {copy}
-                </p>
+
+                {/* Middle: title + copy */}
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+                    {title}
+                  </h3>
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
+                    {copy}
+                  </p>
+                </div>
+
+                {/* Right: hover arrow */}
+                <span
+                  aria-hidden
+                  className="hidden h-10 w-10 shrink-0 -translate-x-2 items-center justify-center rounded-full border border-border-subtle text-muted opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-primary/40 group-hover:text-primary group-hover:opacity-100 sm:flex"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </article>
             </Reveal>
           ))}
