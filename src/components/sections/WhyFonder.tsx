@@ -384,31 +384,39 @@ export default function WhyFonder() {
           </div>
         </div>
 
-        {/* Three highlighted value cards — stacked vertical editorial rows */}
-        <div className="relative z-10 mt-10 space-y-4">
+        {/* Three highlighted value cards — staggered diagonal cascade */}
+        <div className="relative z-10 mx-auto mt-12 max-w-5xl space-y-4 sm:space-y-[-2.5rem]">
           {CARDS.map(({ num, title, copy, icon: Icon }, i) => (
-            <Reveal key={num} delay={0.1 + i * 0.08}>
-              <article className="group relative flex items-start gap-5 p-6 rounded-2xl border border-border-subtle bg-surface transition-all duration-300 hover:border-primary/30 hover:bg-primary/[0.02]">
-                {/* Left: large number + icon column */}
-                <div className="flex shrink-0 flex-col items-center gap-4 w-28 sm:w-32">
-                  <span className="font-mono text-5xl font-black leading-none tracking-tight text-primary/20 transition-colors duration-300 group-hover:text-primary">
-                    {num}
-                  </span>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/15 bg-primary/5 text-primary transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10">
-                    <Icon className="h-6 w-6" aria-hidden />
-                  </span>
-                </div>
-
-                {/* Right: title + copy */}
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+            <Reveal key={num} delay={0.1 + i * 0.1}>
+              <div
+                className={cn(
+                  "w-full transition-transform duration-500 sm:w-[72%]",
+                  i === 0 && "sm:ml-0",
+                  i === 1 && "sm:ml-[14%]",
+                  i === 2 && "sm:ml-[28%]",
+                )}
+              >
+                <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface p-6 shadow-[0_20px_50px_-24px_rgba(23,19,15,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)] sm:p-8">
+                  <span
+                    aria-hidden
+                    className="absolute inset-y-0 left-0 w-1.5 origin-top scale-y-0 bg-linear-to-b from-primary to-accent-2 transition-transform duration-300 group-hover:scale-y-100"
+                  />
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+                      <Icon className="h-6 w-6" aria-hidden />
+                    </span>
+                    <span className="font-mono text-4xl font-black leading-none text-primary/15 transition-colors duration-300 group-hover:text-primary/35">
+                      {num}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
                     {title}
                   </h3>
-                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
+                  <p className="mt-2.5 max-w-xl text-base leading-relaxed text-muted">
                     {copy}
                   </p>
-                </div>
-              </article>
+                </article>
+              </div>
             </Reveal>
           ))}
         </div>
