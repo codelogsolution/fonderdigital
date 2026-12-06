@@ -228,7 +228,7 @@ export default function AIHomeStory() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute -right-48 top-1/2 h-128 w-128 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[120px]" />
+        <div className="absolute -right-48 top-1/2 h-128 w-lg -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[120px]" />
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 md:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 lg:px-8">

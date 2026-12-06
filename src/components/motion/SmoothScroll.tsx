@@ -9,14 +9,12 @@ interface LenisController {
   stop: () => void;
   start: () => void;
   resize: () => void;
-  raf: (time: number) => void;
 }
 
 const LenisContext = createContext<LenisController>({
   stop: () => {},
   start: () => {},
   resize: () => {},
-  raf: () => {},
 });
 
 export function useLenis() {
@@ -27,7 +25,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<InstanceType<typeof import("lenis")["default"]> | null>(null);
   const initializedRef = useRef(false);
   const rafIdRef = useRef<number | null>(null);
-  const lastTimeRef = useRef(0);
   const stallTimerRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
 
@@ -36,7 +33,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       stop: () => lenisRef.current?.stop(),
       start: () => lenisRef.current?.start(),
       resize: () => lenisRef.current?.resize(),
-      raf: (time: number) => lenisRef.current?.raf(time),
     }),
     [],
   );
@@ -66,8 +62,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
         const tick = (time: number) => {
           if (disposed) return;
-          const delta = time - (lastTimeRef.current || time);
-          lastTimeRef.current = time;
           lenis.raf(time);
           rafIdRef.current = requestAnimationFrame(tick);
         };
