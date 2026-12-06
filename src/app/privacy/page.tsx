@@ -1216,7 +1216,10 @@ export default function PrivacyPage() {
               Legal
             </p>
             <h1 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl xl:text-6xl text-balance">
-              Privacy Policy
+              Privacy
+              <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+                Policy
+              </span>
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-2xl">
               Effective Date: November 29, 2026 &nbsp;|&nbsp; Last Updated:

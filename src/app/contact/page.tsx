@@ -27,7 +27,8 @@ export default function ContactPage() {
       />
       <PageHeader
         eyebrow="Contact"
-        title="Start a conversation"
+        title="Start a"
+        accent="conversation"
         description="Share what you're working on, where you want to go, and what support would help you get there."
       />
 
@@ -54,7 +55,10 @@ export default function ContactPage() {
                       DIRECT CONTACT
                     </p>
                     <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                      Prefer a direct conversation?
+                      Prefer a direct
+                      <span className="block bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
+                        conversation?
+                      </span>
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-accessible">
                       Reach us by email or WhatsApp. Include your goal,

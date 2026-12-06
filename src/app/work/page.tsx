@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import PageHeader from "@/components/sections/PageHeader";
 import WorkPortfolio from "@/components/sections/WorkPortfolio";
+import WorkHighlights from "@/components/sections/WorkHighlights";
 import CallToAction from "@/components/sections/CallToAction";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
@@ -27,12 +28,14 @@ export default function WorkPage() {
       />
       <PageHeader
         eyebrow="Selected work"
-        title="Useful digital work, delivered with intent."
+        title="Useful digital work,"
+        accent="delivered with intent."
         description="A selection of the products and platforms we've built — from e-commerce storefronts to mobile apps, each designed and shipped end to end."
       />
       <WorkPortfolio />
+      <WorkHighlights />
       <DeliveryShowcase />
-      <CallToAction />
+      <CallToAction secondaryLabel="View Our Services" secondaryHref="/services" />
     </>
   );
 }

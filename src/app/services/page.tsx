@@ -42,9 +42,11 @@ export default function ServicesPage() {
                 <span aria-hidden className="h-px w-8 bg-primary" />
                 What we do
               </span>
-              <h1 className="mt-6 max-w-4xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 max-w-4xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[3.5rem]">
                 Build what&apos;s next.
-                <span className="mt-1 block text-primary">Make it matter.</span>
+                <span className="mt-1 block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+                  Make it matter.
+                </span>
               </h1>
             </Reveal>
           </div>
@@ -125,7 +127,7 @@ export default function ServicesPage() {
 
       <ServicesGrowthPath />
       <ServicesStartingPoints />
-      <CallToAction />
+      <CallToAction secondaryLabel="Explore Our Work" secondaryHref="/work" />
     </>
   );
 }

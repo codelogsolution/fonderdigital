@@ -17,7 +17,7 @@ import {
   TrendingUp,
   User,
 } from "lucide-react";
-import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import ShowcaseCard from "@/components/sections/ShowcaseCard";
 import { cn } from "@/lib/utils";
 import styles from "@/components/sections/Showcase.module.css";
@@ -395,23 +395,20 @@ const appCards = [
 
 export default function AppShowcase() {
   return (
-    <section aria-labelledby="app-showcase" className="relative overflow-hidden py-10 sm:py-14">
+    <section aria-labelledby="app-showcase" className="relative overflow-hidden py-14 sm:py-20">
       <div
         aria-hidden
         className="absolute -top-24 left-1/2 h-72 w-180 -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">App work we've shipped</span>
-            <h2 id="app-showcase" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Mobile apps, <span className="text-primary">delivered</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
-              Three mobile products we've built — fitness tracking, food ordering, and a creator workspace. Each a complete, distinct experience. Scroll through each; hover a card to pause and explore.
-            </p>
-          </div>
-        </Reveal>
+        <SectionHeader
+          id="app-showcase"
+          align="center"
+          eyebrow="App work we've shipped"
+          title="Mobile apps,"
+          accent="delivered"
+          lede="Three mobile products we've built — fitness tracking, food ordering, and a creator workspace. Each a complete, distinct experience. Scroll through each; hover a card to pause and explore."
+        />
 
         <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8 md:grid-cols-3 md:gap-5 xl:gap-8">
           {appCards.map((app) => (

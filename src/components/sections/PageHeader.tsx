@@ -4,12 +4,15 @@ import SplitText from "@/components/motion/SplitText";
 type PageHeaderProps = {
   eyebrow: string;
   title: string;
+  /** Last part of the title, rendered with the signature light gradient. */
+  accent?: string;
   description?: string;
 };
 
 export default function PageHeader({
   eyebrow,
   title,
+  accent,
   description,
 }: PageHeaderProps) {
   return (
@@ -29,6 +32,11 @@ export default function PageHeader({
 
         <h1 className="mt-5 max-w-4xl text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.02]">
           <SplitText text={title} by="word" className="inline-block" />
+          {accent && (
+            <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+              <SplitText text={accent} by="word" className="inline-block" delay={0.2} />
+            </span>
+          )}
         </h1>
 
         {description && (

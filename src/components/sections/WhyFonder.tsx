@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import Tilt3D from "@/components/motion/Tilt3D";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import { cn } from "@/lib/utils";
@@ -332,7 +333,7 @@ export default function WhyFonder() {
     <section
       id="why-fonder"
       aria-labelledby="why-fonder-heading"
-      className="relative isolate overflow-hidden py-10 sm:py-14 lg:py-18"
+      className="relative isolate overflow-hidden py-14 sm:py-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-dots opacity-[0.06] mask-[radial-gradient(ellipse_at_center,black,transparent_72%)]" />
@@ -438,7 +439,7 @@ export default function WhyFonder() {
             <div className="relative z-10 mx-auto max-w-2xl text-center">
               <h3 className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 Your work, tracked{" "}
-                <span className="text-primary">in the open</span>
+                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">in the open</span>
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
                 Progress, budget, and last week&apos;s tasks — with real reasons

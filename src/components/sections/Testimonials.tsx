@@ -301,7 +301,10 @@ export default function Testimonials() {
                 id="testimonials-heading"
                 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
               >
-                Good work, told in their words.
+                Good work, told{" "}
+                <span className="bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
+                  in their words.
+                </span>
               </h2>
             </div>
             <div className="flex items-center gap-3">
@@ -359,42 +362,25 @@ export default function Testimonials() {
 
             {canMove && (
               <>
-                {/* Desktop arrows - outside cards at vertical center */}
-                <button
-                  type="button"
-                  onClick={() => move(-1)}
-                  aria-label="Show previous client reviews"
-                  className={`absolute left-0 top-1/2 z-20 -translate-y-1/2 hidden xl:flex ${arrowClasses}`}
-                >
-                  <ArrowLeft aria-hidden="true" className="h-4.5 w-4.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => move(1)}
-                  aria-label="Show next client reviews"
-                  className={`absolute right-0 top-1/2 z-20 -translate-y-1/2 hidden xl:flex ${arrowClasses}`}
-                >
-                  <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
-                </button>
-
-                {/* Mobile/Tablet arrows - at vertical center of first/last visible cards,
-                 positioned at card edges (accounting for carousel padding) */}
-                <button
-                  type="button"
-                  onClick={() => move(-1)}
-                  aria-label="Show previous client reviews"
-                  className={`absolute left-0 top-1/2 -translate-y-1/2 translate-x-10 xl:hidden ${arrowClasses}`}
-                >
-                  <ArrowLeft aria-hidden="true" className="h-4.5 w-4.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => move(1)}
-                  aria-label="Show next client reviews"
-                  className={`absolute right-0 top-1/2 -translate-y-1/2 -translate-x-10 xl:hidden ${arrowClasses}`}
-                >
-                  <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
-                </button>
+                {/* Desktop & Mobile arrows */}
+                <div className="mt-8 flex items-center justify-center gap-4 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pointer-events-none xl:justify-between xl:px-0">
+                  <button
+                    type="button"
+                    onClick={() => move(-1)}
+                    aria-label="Show previous client reviews"
+                    className={`xl:pointer-events-auto xl:-ml-6 ${arrowClasses}`}
+                  >
+                    <ArrowLeft aria-hidden="true" className="h-4.5 w-4.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => move(1)}
+                    aria-label="Show next client reviews"
+                    className={`xl:pointer-events-auto xl:-mr-6 ${arrowClasses}`}
+                  >
+                    <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
+                  </button>
+                </div>
               </>
             )}
           </div>

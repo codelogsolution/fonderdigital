@@ -239,7 +239,9 @@ export default function AIHomeStory() {
           </span>
           <h2 className="mt-5 max-w-2xl text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl">
             AI that fits the way your{" "}
-            <span className="text-primary">business works.</span>
+            <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
+              business works.
+            </span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             We design AI features for websites, apps, and internal tools—from

@@ -97,7 +97,7 @@ function RotatingText({
       <span className="sr-only">{currentFull}</span>
       <span
         aria-hidden="true"
-        className="font-bold bg-linear-to-r from-primary via-primary to-primary bg-clip-text text-transparent"
+        className="font-bold bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent"
       >
         {isComplete ? currentFull : phase === "waiting" ? "" : text || " "}
       </span>

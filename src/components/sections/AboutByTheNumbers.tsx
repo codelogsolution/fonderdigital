@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll } from "framer-motion";
 import { Globe, Users, Clock, Building2, TrendingUp } from "lucide-react";
+import SectionHeader from "@/components/sections/SectionHeader";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 
 const stats = [
@@ -225,28 +226,22 @@ export default function AboutByTheNumbers() {
         />
       </div>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 24 }}
-          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-72px" }}
-          transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <p className="mx-auto inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-            <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-            Fonder by the Numbers
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-            Small enough to care. Sharp enough to ship.
-          </h2>
-          <p className="mt-4 text-sm text-muted/70 sm:text-base hidden lg:block">
-            Hover each stat — they respond with depth and motion.
-          </p>
-          <p className="mt-4 text-sm text-muted/70 sm:text-base lg:hidden">
-            Keep scrolling — the numbers stack up as you go.
-          </p>
-        </motion.div>
+        <SectionHeader
+          align="center"
+          eyebrow="Fonder by the Numbers"
+          title="Small enough to care."
+          accent="Sharp enough to ship."
+          lede={
+            <>
+              <span className="hidden lg:inline">
+                Hover each stat — they respond with depth and motion.
+              </span>
+              <span className="lg:hidden">
+                Keep scrolling — the numbers stack up as you go.
+              </span>
+            </>
+          }
+        />
 
         {/* MOBILE: Vertical sticky stacking deck */}
         <div ref={mobileViewportRef} className="md:hidden">

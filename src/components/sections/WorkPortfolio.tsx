@@ -156,7 +156,7 @@ export default function WorkPortfolio() {
               className="mt-5 max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl"
             >
               Products we design, build &amp;{" "}
-              <span className="bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
                 ship.
               </span>
             </h2>
@@ -230,7 +230,10 @@ export default function WorkPortfolio() {
                 id="capabilities-heading"
                 className="mt-4 max-w-xl text-3xl font-extrabold tracking-tight sm:text-4xl"
               >
-                One studio. Connected capabilities.
+                One studio.{" "}
+                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
+                  Connected capabilities.
+                </span>
               </h2>
             </div>
             <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">

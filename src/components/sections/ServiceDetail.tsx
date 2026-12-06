@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getServicePage } from "@/config/site";
 import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import CallToAction from "@/components/sections/CallToAction";
 import ServiceJourney from "@/components/sections/ServiceJourney";
 import WorkFaq from "@/components/sections/WorkFaq";
@@ -179,7 +180,21 @@ export default function ServiceDetail({
               </span>
             </div>
             <h1 className="mt-7 max-w-2xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[3.5rem]">
-              {service.title}
+              {(() => {
+                const title = service.title;
+                const match = title.match(/^(.+?) (Development|Growth|Marketing|Copywriting|Design)$/);
+                if (match) {
+                  return (
+                    <>
+                      {match[1]}&nbsp;
+                      <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+                        {match[2]}
+                      </span>
+                    </>
+                  );
+                }
+                return title;
+              })()}
             </h1>
             <p className="mt-6 max-w-xl text-xl font-semibold leading-snug text-foreground/85 sm:text-2xl">
               {service.tagline}
@@ -230,7 +245,7 @@ export default function ServiceDetail({
         </div>
       </section>
 
-      <section className="py-8 sm:py-14">
+      <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <Reveal>
@@ -280,29 +295,23 @@ export default function ServiceDetail({
 
       <section
         aria-labelledby="service-fit"
-        className="band-dark relative isolate overflow-hidden py-16 sm:py-20"
+        className="band-dark relative isolate overflow-hidden py-14 sm:py-20"
       >
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-35 mask-[radial-gradient(ellipse_at_center,black,transparent_78%)]"
         />
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
-          <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              A good fit if
-            </p>
-            <h2
-              id="service-fit"
-              className="mt-4 max-w-md text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
-            >
-              Is this the right next step?
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-              Start with the challenge you need to solve. We&apos;ll help shape
-              the right scope around it.
-            </p>
-          </Reveal>
-          <ul className="divide-y divide-white/10 border-y border-white/10">
+          <SectionHeader
+            tone="dark"
+            id="service-fit"
+            eyebrow="A good fit if"
+            title="Is this the right"
+            accent="next step?"
+            lede="Start with the challenge you need to solve. We'll help shape the right scope around it."
+            className="max-w-md"
+          />
+          <ul className="divide-y divide-white/10 border-y border-white/10 self-start">
             {service.fitFor.map((item, index) => (
               <li key={item} className="flex items-start gap-4 py-5 sm:py-6">
                 <span
@@ -324,38 +333,32 @@ export default function ServiceDetail({
 
       {children}
 
-      <section aria-labelledby="service-faq" className="py-16 sm:py-24">
+      <section aria-labelledby="service-faq" className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-8">
-          <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Before we begin
-            </p>
-            <h2
-              id="service-faq"
-              className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl"
-            >
-              A few useful answers.
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-              Have a question specific to your project? Share what you&apos;re
-              trying to achieve and we&apos;ll help you find a practical next
-              step.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
-            >
-              Talk through your project
-              <ArrowUpRight aria-hidden className="h-4 w-4" />
-            </Link>
-          </Reveal>
+          <SectionHeader
+            id="service-faq"
+            eyebrow="Before we begin"
+            title="A few useful"
+            accent="answers."
+            lede="Have a question specific to your project? Share what you're trying to achieve and we'll help you find a practical next step."
+            aside={(
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+              >
+                Talk through your project
+                <ArrowUpRight aria-hidden className="h-4 w-4" />
+              </Link>
+            )}
+            className="max-w-md"
+          />
           <Reveal delay={0.1}>
             <WorkFaq items={faqItems} />
           </Reveal>
         </div>
       </section>
 
-      <CallToAction />
+      <CallToAction secondaryLabel="View Other Services" secondaryHref="/services" />
     </>
   );
 }

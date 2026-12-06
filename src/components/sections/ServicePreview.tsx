@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getServicePreviewCopy, getServicePreviewItems } from "@/config/site";
-import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import ShowcaseCard from "@/components/sections/ShowcaseCard";
 import DemoBar from "./DemoBar";
 import DemoScreen from "./ServiceDemoScreen";
@@ -14,29 +14,21 @@ export default function ServicePreview({ slug }: { slug: string }) {
   return (
     <section
       aria-labelledby={`${slug}-previews`}
-      className="relative overflow-hidden py-10 sm:py-14"
+      className="relative overflow-hidden py-14 sm:py-20"
     >
       <div
         aria-hidden
         className="absolute -top-24 left-1/2 h-72 w-180 -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              {copy.eyebrow}
-            </span>
-            <h2
-              id={`${slug}-previews`}
-              className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
-            >
-              {copy.heading} <span className="text-primary">{copy.accent}</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
-              {copy.description}
-            </p>
-          </div>
-        </Reveal>
+        <SectionHeader
+          id={`${slug}-previews`}
+          align="center"
+          eyebrow={copy.eyebrow}
+          title={copy.heading}
+          accent={copy.accent}
+          lede={copy.description}
+        />
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3">
           {items.map((item) => (

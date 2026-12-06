@@ -3,8 +3,10 @@ import { Target, Zap, Shield, BarChart3 } from "lucide-react";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import AboutByTheNumbers from "@/components/sections/AboutByTheNumbers";
 import AboutFaq from "@/components/sections/AboutFaq";
+import AboutCTAButtons from "@/components/sections/AboutCTAButtons";
 
 export const metadata = createPageMetadata({
   title: "About Us",
@@ -65,8 +67,11 @@ export default function AboutPage() {
                 <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
                 About Fonder Digital
               </p>
-              <h1 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl xl:text-6xl text-balance">
-                Building intelligent digital products — with full visibility.
+              <h1 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-[3.5rem] text-balance">
+                Building intelligent digital products —
+                <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+                  with full visibility.
+                </span>
               </h1>
               <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-xl">
                 Fonder Digital is a Noida-based technology and AI development
@@ -87,25 +92,12 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <Reveal direction="left" delay={0.1} className="order-2 lg:order-1">
-              <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                Why We Exist
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl text-balance">
-                Most agencies hand you a promise. We hand you a live view of the
-                work.
-              </h2>
-              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-xl">
-                Fonder was founded on a simple observation: hiring an agency
-                often means losing visibility. You share a brief, you wait, and
-                you find out what went wrong at launch — or not at all. Add the
-                complexity of AI to the mix, and most teams bolt "AI features"
-                onto old processes and call it innovation. We built Fonder to
-                work differently. Every client gets a live dashboard with daily
-                and weekly updates, a small senior team that never hands your
-                project off, and a full year of post-launch support. Because our
-                responsibility doesn't end with the launch email.
-              </p>
+              <SectionHeader
+                eyebrow="Why We Exist"
+                title="Most agencies hand you a promise."
+                accent="We hand you a live view of the work."
+                lede={`Fonder was founded on a simple observation: hiring an agency often means losing visibility. You share a brief, you wait, and you find out what went wrong at launch — or not at all. Add the complexity of AI to the mix, and most teams bolt "AI features" onto old processes and call it innovation. We built Fonder to work differently. Every client gets a live dashboard with daily and weekly updates, a small senior team that never hands your project off, and a full year of post-launch support. Because our responsibility doesn't end with the launch email.`}
+              />
             </Reveal>
             <Reveal direction="right" className="order-1 lg:order-2">
               <div className="relative aspect-4/3 rounded-3xl overflow-hidden border border-border-subtle bg-linear-to-br from-primary/5 to-transparent">
@@ -137,15 +129,12 @@ export default function AboutPage() {
       <section className="py-14 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-radial from-primary/5 via-transparent to-transparent" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center max-w-3xl mx-auto">
-            <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary mx-auto">
-              <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-              How We Work
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-              Four principles, on every project.
-            </h2>
-          </Reveal>
+          <SectionHeader
+            align="center"
+            eyebrow="How We Work"
+            title="Four principles,"
+            accent="on every project."
+          />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {[
               {
@@ -231,21 +220,18 @@ export default function AboutPage() {
       <AboutByTheNumbers />
 
       {/* Section 5: Leadership — The Core Team */}
-      <section className="relative py-14 sm:py-20 lg:py-24 overflow-hidden">
+      <section className="relative py-14 sm:py-20 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-[120px]" />
           <div className="absolute -right-32 bottom-1/4 h-80 w-80 rounded-full bg-accent-2/10 blur-[120px]" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center max-w-3xl mx-auto">
-            <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary mx-auto">
-              <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-              Leadership
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-              The people accountable for your project.
-            </h2>
-          </Reveal>
+          <SectionHeader
+            align="center"
+            eyebrow="Leadership"
+            title="The people accountable"
+            accent="for your project."
+          />
 
           <div className="mt-16 relative">
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch relative z-10">
@@ -409,20 +395,12 @@ export default function AboutPage() {
               delay={0.1}
               className="order-2 lg:order-1"
             >
-              <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                The Team
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl text-balance">
-                A small senior team across time zones.
-              </h2>
-              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-xl">
-                Fonder runs on 17 designers, engineers, and marketers working
-                across IST, ET, and UK hours — so your project keeps moving
-                while you sleep. Fewer people on your account than most agencies
-                put on it, which means every name you meet owns the outcome, not
-                just a task in the list.
-              </p>
+              <SectionHeader
+                eyebrow="The Team"
+                title="A small senior team"
+                accent="across time zones."
+                lede="Fonder runs on 17 designers, engineers, and marketers working across IST, ET, and UK hours — so your project keeps moving while you sleep. Fewer people on your account than most agencies put on it, which means every name you meet owns the outcome, not just a task in the list."
+              />
               <div className="mt-8 flex flex-wrap gap-3">
                 {[
                   "Design",
@@ -453,38 +431,32 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <Reveal direction="left" className="order-2 lg:order-1">
-              <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                Who We Work With
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl text-balance">
-                From seed-stage startups to established companies.
-              </h2>
-              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-xl">
-                Fonder partners with founders and teams in India, the USA, UK,
-                Canada, and beyond — across fintech, e-commerce, SaaS,
-                healthcare, and other target industries. If you're building
-                something ambitious or automating something that shouldn't be
-                done by hand, you're our kind of client.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {[
-                  "Fintech",
-                  "E-commerce",
-                  "SaaS",
-                  "Healthcare",
-                  "EdTech",
-                  "PropTech",
-                  "Logistics",
-                ].map((industry) => (
-                  <span
-                    key={industry}
-                    className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium"
-                  >
-                    {industry}
-                  </span>
-                ))}
-              </div>
+              <SectionHeader
+                eyebrow="Who We Work With"
+                title="From seed-stage startups"
+                accent="to established companies."
+                lede="Fonder partners with founders and teams in India, the USA, UK, Canada, and beyond — across fintech, e-commerce, SaaS, healthcare, and other target industries. If you're building something ambitious or automating something that shouldn't be done by hand, you're our kind of client."
+                aside={
+                  <div className="flex flex-wrap gap-3 pt-5">
+                    {[
+                      "Fintech",
+                      "E-commerce",
+                      "SaaS",
+                      "Healthcare",
+                      "EdTech",
+                      "PropTech",
+                      "Logistics",
+                    ].map((industry) => (
+                      <span
+                        key={industry}
+                        className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium"
+                      >
+                        {industry}
+                      </span>
+                    ))}
+                  </div>
+                }
+              />
             </Reveal>
             <Reveal
               direction="right"
@@ -519,7 +491,7 @@ export default function AboutPage() {
       {/* Section 8: FAQ — accordion */}
       <AboutFaq />
 
-      {/* Section 9: Closing CTA — with subtle background */}
+      {/* Section 9: Closing CTA — Original Boxed Layout Restored */}
       <section className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
@@ -538,27 +510,19 @@ export default function AboutPage() {
                 Ready When You Are
               </p>
               <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl text-balance">
-                Let's talk about what you're building.
+                Let's talk about what you're
+                <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+                  building.
+                </span>
               </h2>
               <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-2xl mx-auto">
                 Book a free 30-minute discovery call. Come with an idea, a
                 half-built product, or a problem. Leave with a clear plan — and
                 an honest answer on whether we're the right fit for it.
               </p>
-              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                <a
-                  href="/contact"
-                  className="w-full sm:w-auto rounded-full bg-primary px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-primary-foreground shadow-[0_8px_24px_-8px_var(--primary-glow-strong)] transition-all hover:shadow-[0_12px_32px_-8px_var(--primary-glow-strong)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap"
-                >
-                  Book a Free Discovery Call →
-                </a>
-                <a
-                  href="/contact"
-                  className="w-full sm:w-auto rounded-full border-2 border-primary px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-primary transition-all hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap"
-                >
-                  Discuss Your Project
-                </a>
-              </div>
+
+              <AboutCTAButtons />
+
               <p className="mt-8 text-sm text-muted/60">
                 No sales pressure. Just a clear conversation about what's
                 possible.

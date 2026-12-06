@@ -65,7 +65,7 @@ export default function Hero() {
             </span>
           </motion.div>
 
-          <h1 className="hero-title mt-7 text-[clamp(2.15rem,10vw,2.6rem)] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.35rem]">
+          <h1 className="hero-title mt-7 text-[clamp(2.15rem,10vw,2.6rem)] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem]">
             <span className="block whitespace-nowrap">
               <SplitText text="Grow your" className="block" />
             </span>

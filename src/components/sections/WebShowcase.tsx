@@ -8,7 +8,7 @@ import {
   Users,
 } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/BrandIcons";
-import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import ShowcaseCard from "@/components/sections/ShowcaseCard";
 import BrowserBar from "@/components/sections/BrowserBar";
 import { cn } from "@/lib/utils";
@@ -540,31 +540,21 @@ export default function WebShowcase() {
   return (
     <section
       aria-labelledby="web-showcase"
-      className="relative overflow-hidden py-10 sm:py-14"
+      className="relative overflow-hidden py-14 sm:py-20"
     >
       <div
         aria-hidden
         className="absolute -top-24 left-1/2 h-72 w-180 -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Selected work
-            </span>
-            <h2
-              id="web-showcase"
-              className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
-            >
-              Websites we've <span className="text-primary">shipped</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
-              Two of the websites we've built — from header to footer —
-              scrolling slowly inside the browser. Hover a card to pause and
-              explore every section.
-            </p>
-          </div>
-        </Reveal>
+        <SectionHeader
+          id="web-showcase"
+          align="center"
+          eyebrow="Selected work"
+          title="Websites we've"
+          accent="shipped"
+          lede="Two of the websites we've built — from header to footer — scrolling slowly inside the browser. Hover a card to pause and explore every section."
+        />
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-8 lg:grid-cols-2">
           {siteCards.map((site) => (
             <ShowcaseCard

@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import type { ProcessStep } from "@/config/site";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
+import SectionHeader from "@/components/sections/SectionHeader";
 
 export default function ServiceJourney({
   serviceName,
@@ -30,17 +31,16 @@ export default function ServiceJourney({
   });
 
   return (
-    <section ref={sectionRef} aria-labelledby="service-process" className="relative py-16 sm:py-24">
+    <section ref={sectionRef} aria-labelledby="service-process" className="relative py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 max-w-3xl sm:mb-16">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">How we work</p>
-          <h2 id="service-process" className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
-            From first question to real progress.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            A clear path for your {serviceName.toLowerCase()} project, with decisions and deliverables visible at every step.
-          </p>
-        </div>
+        <SectionHeader
+          className="mb-12 max-w-3xl sm:mb-16"
+          id="service-process"
+          eyebrow="How we work"
+          title="From first question to"
+          accent="real progress."
+          lede={`A clear path for your ${serviceName.toLowerCase()} project, with decisions and deliverables visible at every step.`}
+        />
 
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <aside className="self-start lg:sticky lg:top-28 lg:h-[calc(100svh-9rem)] lg:min-h-120">

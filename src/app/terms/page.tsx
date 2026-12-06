@@ -37,7 +37,8 @@ export default function TermsPage() {
     <>
       <PageHeader
         eyebrow="Legal"
-        title="Terms of Service"
+        title="Terms of"
+        accent="Service"
         description="The terms that apply to our services and the use of this website."
       />
       <section className="pb-24">

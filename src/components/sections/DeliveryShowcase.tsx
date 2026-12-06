@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { BarChart3, Globe, Search, Sparkles, Target, TrendingUp } from "lucide-react";
 import Section from "@/components/sections/Section";
-import SectionHeading from "@/components/sections/SectionHeading";
+import SectionHeader from "@/components/sections/SectionHeader";
 import AuroraOrb from "@/components/motion/AuroraOrb";
 import DepthCard from "@/components/motion/DepthCard";
 import Reveal from "@/components/motion/Reveal";
@@ -196,9 +196,10 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
 }
 
 const stages = [
-  { label: "Discover", detail: "Research & positioning" },
-  { label: "Build", detail: "Design, code, ship" },
-  { label: "Grow", detail: "Measure & compound" },
+  { label: "Discover", detail: "Research, audience & scope alignment", icon: Search },
+  { label: "Plan", detail: "Architecture, timeline & milestones", icon: Target },
+  { label: "Create", detail: "Design, development & iteration", icon: Sparkles },
+  { label: "Launch", detail: "Quality checks, deployment & support", icon: TrendingUp },
 ];
 
 function OrbitCardBody({ card }: { card: OrbitCard }) {
@@ -238,11 +239,12 @@ export default function DeliveryShowcase() {
 
   return (
     <Section id="delivery" labelledBy="delivery-heading" backdrop="aurora" className="delivery-section py-6 sm:py-8 lg:py-12">
-      <SectionHeading
+      <SectionHeader
+        id="delivery-heading"
         eyebrow="How the work ships"
-        title={<span id="delivery-heading">A clearer view of <span className="text-primary">what matters.</span></span>}
-        lede="How we surface useful signals during a project — the dashboard view your team sees during and after delivery."
-        layout="split"
+        title="A clearer view of"
+        accent="what matters."
+        aside="How we surface useful signals during a project — the dashboard view your team sees during and after delivery."
       />
 
       <div ref={trackRef} className="relative mt-6 sm:mt-8 lg:mt-10">
@@ -275,23 +277,37 @@ export default function DeliveryShowcase() {
             </div>
 
             <Reveal delay={0.1}>
-              <ol className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-3">
-                {stages.map((stage, i) => (
-                  <li
-                    key={stage.label}
-                    className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white/70 px-4 py-3 backdrop-blur-sm"
-                  >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold tabular-nums text-primary-foreground">
-                      {i + 1}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-bold tracking-tight text-[#17130f]">
-                        {stage.label}
-                      </span>
-                      <span className="block text-xs text-[#6b6055]">{stage.detail}</span>
-                    </span>
-                  </li>
-                ))}
+              <ol className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+                {stages.map((stage, i) => {
+                  const StageIcon = stage.icon;
+                  return (
+                    <li
+                      key={stage.label}
+                      className="group relative flex flex-col justify-between rounded-2xl border border-border-subtle bg-white/80 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-25px_var(--primary-glow)] sm:p-6"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <StageIcon className="h-5 w-5" aria-hidden />
+                          </span>
+                          <span className="text-xs font-extrabold uppercase tracking-widest text-muted/60">
+                            Phase 0{i + 1}
+                          </span>
+                        </div>
+                        <h3 className="mt-4 text-lg font-extrabold tracking-tight text-[#17130f]">
+                          {stage.label}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#6b6055]">
+                          {stage.detail}
+                        </p>
+                      </div>
+                      <div className="mt-6 flex items-center gap-1.5 text-[11px] font-bold text-primary">
+                        <span>Explore milestone</span>
+                        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             </Reveal>
 

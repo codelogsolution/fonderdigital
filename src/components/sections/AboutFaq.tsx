@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 
 const items = [
   {
@@ -51,17 +52,12 @@ export default function AboutFaq() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16">
           <Reveal direction="left">
             <div className="lg:sticky lg:top-28">
-              <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                FAQ
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl text-balance">
-                Good questions, straight answers.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-                Everything we're asked most often, before we start working
-                together.
-              </p>
+              <SectionHeader
+                eyebrow="FAQ"
+                title="Good questions,"
+                accent="straight answers."
+                lede="Everything we're asked most often, before we start working together."
+              />
               <div className="mt-8 rounded-2xl border border-border-subtle bg-background/50 p-5">
                 <p className="text-sm font-semibold text-foreground">
                   Still curious about something?

@@ -399,32 +399,69 @@ export default function StickyProcess() {
         <div className="mt-4 sm:mt-5 lg:mt-7">
           <ScrollJourney />
 
-          <div className="process-flow space-y-4 lg:hidden motion-reduce:block">
-            {phases.map((phase, index) => (
-              <Reveal key={phase.name} delay={index * 0.04}>
-                <article className="rounded-2xl border border-border-subtle bg-surface/70 p-5 sm:p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
-                      <phase.icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                        Step 0{index + 1}
-                      </p>
-                      <h3 className="text-sm font-bold text-foreground">
-                        {phase.name}
-                      </h3>
+          <div className="process-flow mt-8 space-y-10 lg:hidden motion-reduce:block">
+            {phases.map((phase, index) => {
+              const Icon = phase.icon;
+              return (
+                <Reveal key={phase.name} delay={index * 0.04} direction="up">
+                  <article className="relative">
+                    {/* Connecting Line */}
+                    {index !== phases.length - 1 && (
+                      <div
+                        className="absolute left-6 top-12 -z-10 h-full w-px bg-linear-to-b from-primary/30 via-primary/10 to-transparent"
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    <div className="flex items-center gap-4">
+                      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-surface shadow-[0_8px_20px_-10px_var(--primary-glow-strong)]">
+                        <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                        <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
+                          0{index + 1}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                          {phase.name}
+                        </p>
+                        <h3 className="text-xl font-extrabold tracking-tight text-foreground">
+                          {phase.title.split(" ").slice(0, -2).join(" ")}{" "}
+                          <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
+                            {phase.title.split(" ").slice(-2).join(" ")}
+                          </span>
+                        </h3>
+                      </div>
                     </div>
-                  </div>
-                  <p className="mt-4 font-semibold text-foreground">
-                    {phase.title}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {phase.description}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
+
+                    <div className="ml-16 mt-4">
+                      <p className="text-sm leading-relaxed text-muted">
+                        {phase.description}
+                      </p>
+
+                      {/* Checkpoints in mobile */}
+                      <ul className="mt-5 grid gap-2">
+                        {phase.checkpoints.map((checkpoint) => (
+                          <li key={checkpoint} className="flex items-start gap-2 text-xs text-foreground/80">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary/70" />
+                            <span>{checkpoint}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Deliverable in mobile */}
+                      <div className="mt-6 inline-flex flex-col rounded-xl border border-primary/15 bg-primary/5 p-4">
+                        <span className="text-[9px] font-bold uppercase tracking-widest text-primary/80">
+                          Deliverable
+                        </span>
+                        <span className="mt-1 text-xs font-bold text-foreground">
+                          {phase.deliverable}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
 

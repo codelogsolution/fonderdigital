@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import Reveal from "@/components/motion/Reveal";
 import Tilt3D from "@/components/motion/Tilt3D";
 import HeroPreview from "@/components/sections/HeroPreview";
+import SectionHeader from "@/components/sections/SectionHeader";
 import { heroSlides } from "@/config/site";
 
 const ROTATE_MS = 7000;
@@ -56,7 +57,7 @@ export default function HomeShowcase() {
                 className="mt-5 text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl"
               >
                 Websites, apps, and AI&nbsp;
-                <span className="text-primary">— built as one product.</span>
+                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">— built as one product.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">

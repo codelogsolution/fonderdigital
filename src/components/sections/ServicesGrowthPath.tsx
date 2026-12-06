@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 
 const phases = [
@@ -99,7 +100,7 @@ export function ServicesGrowthPath() {
     <section
       ref={sectionRef}
       aria-labelledby="growth-path-title"
-      className="band-dark relative isolate overflow-hidden py-20 sm:py-28 group/spark"
+      className="band-dark relative isolate overflow-hidden py-14 sm:py-20 group/spark"
     >
       {/* Section-wide mouse-tracking spotlight */}
       <span
@@ -115,22 +116,15 @@ export function ServicesGrowthPath() {
         className="pointer-events-none absolute -right-32 top-8 -z-10 h-80 w-80 rounded-full bg-primary/10 blur-[100px]"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-            A connected approach
-          </p>
-          <h2
-            id="growth-path-title"
-            className="mt-4 text-3xl font-extrabold tracking-tight text-primary sm:text-5xl"
-          >
-            Build. Grow. Convert.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            The best results happen when each part of your digital presence
-            works together. Start where you need us; we’ll help connect the
-            rest.
-          </p>
-        </Reveal>
+        <SectionHeader
+          tone="dark"
+          id="growth-path-title"
+          className="max-w-3xl"
+          eyebrow="A connected approach"
+          title="Build. Grow."
+          accent="Convert."
+          lede="The best results happen when each part of your digital presence works together. Start where you need us; we’ll help connect the rest."
+        />
 
         <div className="relative mt-12 grid gap-4 md:mt-16 md:grid-cols-3 md:gap-5">
           <div
@@ -188,28 +182,22 @@ export function ServicesStartingPoints() {
   return (
     <section
       aria-labelledby="starting-point-title"
-      className="relative py-20 sm:py-28"
+      className="relative py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-5 border-b border-border-subtle pb-7 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-          <Reveal className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Make the first move
-            </p>
-            <h2
-              id="starting-point-title"
-              className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl"
-            >
-              What would you like to change?
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
+        <SectionHeader
+          id="starting-point-title"
+          eyebrow="Make the first move"
+          title="What would you like"
+          accent="to change?"
+          aside={(
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
               Pick the outcome closest to your goal. We’ll point you to a
               practical place to begin.
             </p>
-          </Reveal>
-        </div>
+          )}
+          className="mb-10 border-b border-border-subtle pb-7 sm:mb-12"
+        />
 
         <div className="grid gap-3 md:grid-cols-3">
           {startingPoints.map((item, index) => (

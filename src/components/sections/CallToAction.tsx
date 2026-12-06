@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   motion,
@@ -11,8 +11,19 @@ import {
 } from "framer-motion";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/sections/SectionHeader";
+import { ScheduleMeetingModal } from "@/components/booking/ScheduleMeetingModal";
 
-export default function CallToAction() {
+export default function CallToAction({
+  secondaryLabel = "View Our Work",
+  secondaryHref = "/work",
+  variant = "full",
+}: {
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  variant?: "full" | "boxed";
+}) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const pointerX = useMotionValue(50);
   const pointerY = useMotionValue(50);
@@ -37,60 +48,75 @@ export default function CallToAction() {
     pointerY.set(50);
   };
 
+  const isBoxed = variant === "boxed";
+
   return (
-    <section id="contact" className="relative py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div style={{ perspective: 1600 }}>
-            <motion.div
-              ref={panel}
-              onPointerMove={trackPointer}
-              onPointerLeave={resetPointer}
-              style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative isolate overflow-hidden rounded-4xl border border-border-subtle bg-surface px-6 py-16 text-center sm:px-16 sm:py-24"
-            >
-              <div className="absolute inset-0 -z-10 bg-grid opacity-50" />
+    <>
+      <section id="contact" className={`relative ${isBoxed ? "py-14 sm:py-20" : "py-12 sm:py-16"}`}>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div style={{ perspective: 1600 }}>
               <motion.div
-                aria-hidden
-                style={{ background: spotlight }}
-                className="absolute inset-0 -z-10"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary/60 to-transparent"
-              />
-              <motion.div
-                aria-hidden
-                style={{ left: beam }}
-                className="absolute inset-y-0 -z-10 w-px bg-linear-to-b from-transparent via-primary/25 to-transparent"
-              />
-              <motion.div
-                style={{ transform: "translateZ(70px)" }}
-                className="relative"
+                ref={panel}
+                onPointerMove={trackPointer}
+                onPointerLeave={resetPointer}
+                style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                className={`relative isolate overflow-hidden rounded-4xl border border-border-subtle bg-surface px-6 py-16 text-center sm:px-16 sm:py-24 ${
+                  isBoxed ? "bg-linear-to-b from-primary/5 to-surface/50 border-primary/10" : ""
+                }`}
               >
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                  Let&apos;s build together
-                </span>
-                <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                  <span className="text-primary">build something that works?</span>
-                </h2>
-                <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                  Tell us where you want to go. We&apos;ll engineer the fastest
-                  route — and build the vehicle to get you there.
-                </p>
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                  <Button href="/contact" size="lg">
-                    Start a Project <ArrowRight className="h-5 w-5" />
-                  </Button>
-                  <Button href="/work" variant="outline" size="lg">
-                    View Our Work
-                  </Button>
-                </div>
+                <div className="absolute inset-0 -z-10 bg-grid opacity-50" />
+                <motion.div
+                  aria-hidden
+                  style={{ background: spotlight }}
+                  className="absolute inset-0 -z-10"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary/60 to-transparent"
+                />
+                <motion.div
+                  aria-hidden
+                  style={{ left: beam }}
+                  className="absolute inset-y-0 -z-10 w-px bg-linear-to-b from-transparent via-primary/25 to-transparent"
+                />
+                <motion.div
+                  style={{ transform: "translateZ(70px)" }}
+                  className="relative"
+                >
+                  <SectionHeader
+                    align="center"
+                    eyebrow="Ready When You Are"
+                    title="Let's talk about what"
+                    accent="you're building."
+                    lede="Book a free 30-minute discovery call. Come with an idea, a half-built product, or a problem. Leave with a clear plan — and an honest answer on whether we're the right fit for it."
+                  />
+                  <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <Button
+                      onClick={() => setIsModalOpen(true)}
+                      size="lg"
+                    >
+                      Reserve Your Slot <ArrowRight className="h-5 w-5" />
+                    </Button>
+                    <Button href={secondaryHref} variant="outline" size="lg">
+                      {secondaryLabel}
+                    </Button>
+                  </div>
+                  <p className="mt-8 text-sm text-muted/60">
+                    No sales pressure. Just a clear conversation about what's possible.
+                  </p>
+                </motion.div>
               </motion.div>
-            </motion.div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <ScheduleMeetingModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        serviceName="Book a Call"
+      />
+    </>
   );
 }
