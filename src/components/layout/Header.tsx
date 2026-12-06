@@ -79,7 +79,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const { scrollY } = useScroll();
-  const { stop, start } = useLenis();
+  const { stop, start, resize } = useLenis();
 
   useScrollLock(menuOpen);
 
@@ -88,8 +88,9 @@ export default function Header() {
       stop();
     } else {
       start();
+      resize();
     }
-  }, [menuOpen, stop, start]);
+  }, [menuOpen, stop, start, resize]);
 
   useEffect(() => {
     if (!menuOpen) return;
