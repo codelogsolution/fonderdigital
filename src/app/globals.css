@@ -886,6 +886,16 @@ h6 {
   }
 }
 
+@media (pointer: coarse) and (min-width: 900px) {
+  .process-scroll-story {
+    display: block !important;
+  }
+
+  .process-flow {
+    display: none !important;
+  }
+}
+
 @media (min-width: 1536px) {
   .max-w-7xl {
     max-width: 90rem;

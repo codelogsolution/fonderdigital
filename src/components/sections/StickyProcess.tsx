@@ -384,8 +384,10 @@ export default function StickyProcess() {
                 id="process-heading"
                 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
               >
-                From first brief to&nbsp;
-                <span className="text-primary">a better launch.</span>
+                From first brief to{" "}
+                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
+                  a better launch.
+                </span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
