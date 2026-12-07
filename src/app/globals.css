@@ -889,23 +889,17 @@ h6 {
 @media (pointer: coarse) and (min-width: 900px) {
   .process-scroll-story {
     display: block !important;
-    /* Shorter journey travel than the 220svh desktop default: the phone
-       desktop-site viewport is very tall, so 180svh keeps the pinned
-       section snappy without a long dead-scroll stretch. */
-    height: 180svh !important;
+    height: 140svh !important;
   }
 
   .process-flow {
     display: none !important;
   }
 
-  /* Phone desktop-site mode: keep the pinned box exactly viewport-height
-     (same as desktop) so its bottom edge meets the viewport — no empty
-     band of section background shows below the content while scrolling. */
   .process-scroll-story .sticky {
-    min-height: calc(100svh - 4rem);
-    justify-content: center;
-    padding-block: 1.25rem;
+    min-height: 0;
+    justify-content: flex-start;
+    padding-block: 1rem;
   }
 }
 
