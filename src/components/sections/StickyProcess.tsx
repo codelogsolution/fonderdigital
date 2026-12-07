@@ -203,7 +203,7 @@ export function ScrollJourney() {
             </p>
             <p
               aria-hidden="true"
-              className="mt-1 text-base font-semibold tracking-tight text-foreground sm:text-lg"
+              className="mt-1 text-base font-semibold tracking-tight text-foreground"
             >
               Discover · Plan · Create · Launch
             </p>
@@ -382,7 +382,7 @@ export default function StickyProcess() {
               </span>
               <h2
                 id="process-heading"
-                className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+                className="mt-4 text-balance text-3xl font-extrabold tracking-tight lg:text-5xl"
               >
                 From first brief to{" "}
                 <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">

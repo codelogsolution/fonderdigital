@@ -1,330 +1,327 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import {
-  Activity,
-  ArrowUpRight,
-  Flame,
-  ShieldCheck,
-  type LucideIcon,
-} from "lucide-react";
+import { motion } from "framer-motion";
 import Reveal from "@/components/motion/Reveal";
-import SectionHeader from "@/components/sections/SectionHeader";
-import Tilt3D from "@/components/motion/Tilt3D";
-import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
+import type { ReactElement } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const CARDS: {
-  num: string;
-  title: string;
-  copy: string;
-  icon: LucideIcon;
-}[] = [
+const CARDS = [
   {
     num: "01",
     title: "Live client dashboard",
     copy: "Watch milestones, budget, and weekly tasks update in real time — no status-call theater, no email ping-pong.",
-    icon: Activity,
+    bgImage:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    bgAlt: "Real-time analytics and tracking dashboard",
   },
   {
     num: "02",
     title: "1 year of post-launch support",
     copy: "Defects in what we ship are covered for 12 months. Most agencies vanish at launch. We don't.",
-    icon: ShieldCheck,
+    bgImage:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
+    bgAlt: "Enterprise server infrastructure and monitoring room",
   },
   {
     num: "03",
     title: "AI-first studio",
     copy: "Intelligent systems designed in from day one — not bolted onto old processes. Automation is core to how we build.",
-    icon: Flame,
-  },
-];
-
-const MILESTONES = [
-  { label: "Discovery", state: "done" },
-  { label: "Design", state: "done" },
-  { label: "Build", state: "current" },
-  { label: "Launch", state: "upcoming" },
-] as const;
-
-const TASKS = [
-  {
-    label: "Checkout redesign",
-    status: "Shipped · Tue",
-    state: "completed",
-  },
-  {
-    label: "Speed optimization",
-    status: "Shipped · Thu",
-    state: "completed",
-  },
-  {
-    label: "API integration",
-    status: "In review",
-    state: "delayed",
+    bgImage:
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+    bgAlt: "Advanced AI and neural network visualization",
   },
 ] as const;
 
-function DashboardPreview() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
-  const reduced = useReducedMotionSafe();
+function DashboardVisual() {
+  const tasks = [
+    { label: "Checkout redesign", status: "Shipped · Tue", done: true },
+    { label: "Speed optimization", status: "Shipped · Thu", done: true },
+    { label: "API integration", status: "In review", done: false },
+  ];
 
   return (
-    <div
-      ref={ref}
-      className="relative w-full overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[0_28px_70px_-36px_var(--primary-glow-strong)]"
-    >
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent"
-      />
-
+    <div className="w-full h-full p-5 sm:p-7 flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-3.5">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-foreground">
-            Your project dashboard
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2.5">
-          <span className="font-mono text-[9px] font-semibold uppercase tracking-widest text-muted">
-            Preview
+      <div className="flex items-center justify-between">
+        <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+          Sprint 14 · Q3
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/40" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
           </span>
+          <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-primary">
+            Live
+          </span>
+        </span>
+      </div>
+
+      {/* Task rows */}
+      <div className="space-y-2">
+        {tasks.map((t) => (
+          <div
+            key={t.label}
+            className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-background/90 px-3 py-2.5 backdrop-blur-md shadow-xs"
+          >
+            <span className="min-w-0 truncate text-[11px] font-medium text-foreground/90">
+              {t.label}
+            </span>
+            <span
+              className={cn(
+                "shrink-0 rounded-full px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider",
+                t.done
+                  ? "bg-primary/10 text-primary"
+                  : "bg-accent-2/15 text-accent-2",
+              )}
+            >
+              {t.status}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Week strip */}
+      <div>
+        <div className="mb-2 flex items-center justify-between">
+          <span className="text-[9px] font-bold uppercase tracking-widest text-muted">
+            Week 5 of 8
+          </span>
+          <span className="font-mono text-[11px] font-extrabold text-primary">
+            68%
+          </span>
+        </div>
+        <div className="flex gap-1">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className={cn(
+                "h-1.5 flex-1 rounded-full",
+                i < 4
+                  ? "bg-primary"
+                  : i === 4
+                    ? "bg-primary/60"
+                    : "bg-foreground/10",
+              )}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SupportVisual() {
+  const stops = [
+    { mark: "Day 0", label: "Launch" },
+    { mark: "+3 mo", label: "Stability" },
+    { mark: "+6 mo", label: "Audit" },
+    { mark: "+12 mo", label: "Support" },
+  ];
+
+  return (
+    <div className="w-full h-full p-5 sm:p-7 flex flex-col items-center justify-center gap-6">
+      {/* Headline number */}
+      <div className="flex items-baseline gap-2">
+        <span className="font-mono text-4xl font-black tracking-tight text-foreground sm:text-5xl">
+          12
+          <span className="ml-1 font-sans text-base font-bold text-primary">
+            months
+          </span>
+        </span>
+        <span className="h-px w-8 bg-border-subtle" />
+        <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+          Included. Free.
+        </span>
+      </div>
+
+      {/* Coverage timeline */}
+      <div className="w-full max-w-xs">
+        <div className="relative mb-3 h-1.5 rounded-full bg-foreground/10">
+          <div className="absolute inset-y-0 left-0 w-3/4 rounded-full bg-linear-to-r from-primary to-accent-2" />
+          <span className="absolute left-[75%] top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-surface" />
+        </div>
+        <div className="flex justify-between">
+          {stops.map((s) => (
+            <div key={s.mark} className="flex flex-col items-center gap-0.5">
+              <span className="font-mono text-[9px] font-bold text-muted">
+                {s.mark}
+              </span>
+              <span className="text-[8px] text-muted/70">{s.label}</span>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Milestones timeline */}
-      <div className="border-b border-border-subtle px-5 py-3.5">
+      {/* Reassurance line */}
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <svg
+            className="h-3 w-3"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2.5}
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
+        </span>
+        <p className="text-[11px] text-muted">
+          <span className="font-semibold text-foreground">
+            Defects fixed. Free.
+          </span>{" "}
+          For a full year after launch.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function AIVisual() {
+  const steps = [
+    { label: "Brief", done: true },
+    { label: "Build", done: true },
+    { label: "Ship", done: false },
+  ];
+
+  return (
+    <div className="w-full h-full p-5 sm:p-7 flex flex-col items-center justify-center gap-6">
+      {/* AI pipeline — nodes joined by a wire */}
+      <div className="relative w-full max-w-60">
+        <div
+          aria-hidden
+          className="absolute left-[16.5%] right-[16.5%] top-4.5 h-0.5 rounded-full bg-linear-to-r from-primary/30 via-accent-2/50 to-primary/30"
+        />
         <div className="flex items-center justify-between">
-          {MILESTONES.map((m, i) => (
+          {steps.map((s) => (
             <div
-              key={m.label}
-              className="flex flex-1 flex-col items-center gap-1.5 sm:flex-1"
+              key={s.label}
+              className="relative z-10 flex flex-1 flex-col items-center"
             >
-              <div className="flex w-full items-center">
-                <span
-                  className={cn(
-                    "h-0.5 flex-1 rounded-full",
-                    i === 0
-                      ? "bg-transparent"
-                      : m.state === "done"
-                        ? "bg-primary"
-                        : "bg-border-subtle",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[8px] font-bold",
-                    m.state === "done"
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : m.state === "current"
-                        ? "border-primary bg-background text-primary ring-2 ring-primary/20"
-                        : "border-border-subtle bg-background text-muted",
-                  )}
-                >
-                  {m.state === "done" ? "✓" : i + 1}
-                </span>
-                <span
-                  className={cn(
-                    "h-0.5 flex-1 rounded-full",
-                    i === MILESTONES.length - 1
-                      ? "bg-transparent"
-                      : m.state === "done"
-                        ? "bg-primary"
-                        : "bg-border-subtle",
-                  )}
-                />
-              </div>
               <span
                 className={cn(
-                  "text-[8px] font-bold uppercase tracking-widest sm:text-[9px]",
-                  m.state === "current" ? "text-primary" : "text-muted",
+                  "flex h-9 w-9 items-center justify-center rounded-full border text-[9px] font-bold shadow-[0_6px_14px_-6px_rgba(0,0,0,0.25)]",
+                  s.done
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-dashed border-accent-2 bg-surface text-accent-2",
                 )}
               >
-                {m.label}
+                {s.done ? (
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.5}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                ) : (
+                  "…"
+                )}
+              </span>
+              <span className="mt-1.5 text-[8px] font-bold uppercase tracking-widest text-muted">
+                {s.label}
               </span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Stat tiles: progress, budget, tasks */}
-      <div className="grid grid-cols-3 gap-3 border-b border-border-subtle px-5 py-4">
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 6 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.35, delay: 0.15, ease: EASE }}
-          className="rounded-xl border border-border-subtle bg-background/50 p-3"
-        >
-          <p className="text-[8px] font-bold uppercase tracking-widest text-muted">
-            Progress
-          </p>
-          <p className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-foreground">
-            68%
-          </p>
-          <div className="mt-1 h-1 overflow-hidden rounded-full bg-foreground/10">
-            <motion.div
-              className="h-full rounded-full bg-linear-to-r from-primary to-accent-2"
-              initial={reduced ? false : { width: 0 }}
-              animate={inView ? { width: "68%" } : {}}
-              transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            />
-          </div>
-          <p className="mt-1 text-[8px] text-muted">On schedule</p>
-        </motion.div>
-
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 6 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.35, delay: 0.25, ease: EASE }}
-          className="rounded-xl border border-border-subtle bg-background/50 p-3"
-        >
-          <p className="text-[8px] font-bold uppercase tracking-widest text-muted">
-            Budget left
-          </p>
-          <p className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-foreground">
-            $68k
-          </p>
-          <div className="mt-1.5 flex h-1 overflow-hidden rounded-full bg-foreground/10">
-            <div className="h-full w-[62%] rounded-l-full bg-primary" />
-            <div className="h-full flex-1 bg-accent-2/40" />
-          </div>
-          <p className="mt-1 text-[8px] text-muted">of $180k total</p>
-        </motion.div>
-
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 6 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.35, delay: 0.35, ease: EASE }}
-          className="rounded-xl border border-border-subtle bg-background/50 p-3"
-        >
-          <p className="text-[8px] font-bold uppercase tracking-widest text-muted">
-            Tasks this week
-          </p>
-          <div className="mt-0.5 flex items-baseline gap-1.5">
-            <p className="font-mono text-lg font-extrabold tabular-nums text-foreground">
-              5
-            </p>
-            <p className="font-mono text-[10px] font-bold text-muted">
-              of 7 done
-            </p>
-          </div>
-          <div
-            className="relative mx-auto mt-1 h-7 w-7"
-            role="img"
-            aria-label="5 of 7 tasks complete"
-          >
-            <svg viewBox="0 0 28 28" className="h-7 w-7 -rotate-90">
-              <circle
-                cx="14"
-                cy="14"
-                r="11"
-                fill="none"
-                stroke="var(--border-subtle)"
-                strokeWidth="3"
-              />
-              <motion.circle
-                cx="14"
-                cy="14"
-                r="11"
-                fill="none"
-                stroke="var(--primary)"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray="69.1"
-                initial={reduced ? undefined : { strokeDashoffset: 69.1 }}
-                animate={inView ? { strokeDashoffset: 69.1 * 0.2857 } : {}}
-                transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-              />
-            </svg>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Last week's tasks */}
-      <div className="border-b border-border-subtle px-5 py-4">
-        <div className="mb-2.5 flex items-center justify-between">
-          <p className="text-[9px] font-bold uppercase tracking-widest text-muted">
-            Last week
-          </p>
-          <p className="font-mono text-[9px] font-semibold text-muted">
-            3 of 3 closed
-          </p>
-        </div>
-        <ul className="space-y-1.5">
-          {TASKS.map((task, i) => (
-            <motion.li
-              key={task.label}
-              initial={reduced ? false : { opacity: 0, x: 6 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.25, delay: 0.4 + i * 0.06, ease: EASE }}
-              className="flex items-center justify-between gap-3 rounded-lg border border-border-subtle bg-background/40 px-3 py-2"
-            >
-              <span className="flex min-w-0 items-center gap-2">
-                <span
-                  className={cn(
-                    "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
-                    task.state === "completed"
-                      ? "bg-emerald-500/15 text-emerald-600"
-                      : "bg-amber-500/15 text-amber-600",
-                  )}
-                  aria-hidden
-                >
-                  {task.state === "completed" ? "✓" : "…"}
-                </span>
-                <span className="truncate text-xs font-medium text-foreground/90">
-                  {task.label}
-                </span>
-              </span>
-              <span
-                className={cn(
-                  "shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold",
-                  task.state === "completed"
-                    ? "bg-emerald-500/12 text-emerald-600"
-                    : "bg-amber-500/12 text-amber-600",
-                )}
-              >
-                {task.status}
-              </span>
-            </motion.li>
-          ))}
-        </ul>
-        {/* Real delay reason */}
-        <div className="mt-2.5 flex items-start gap-2.5 rounded-lg border border-amber-500/25 bg-amber-500/8 px-3 py-2.5">
-          <span
-            className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
-            aria-hidden
-          />
-          <p className="text-[11px] leading-relaxed text-foreground/80">
-            <span className="font-semibold text-foreground">
-              1-day delay on API integration
-            </span>{" "}
-            — time went to payment-provider sandbox QA. Logged, explained, and
-            tracked here.
-          </p>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="px-5 py-3">
-        <p className="text-center text-[10px] text-muted">
-          You see your real project like this — daily, without asking.
-        </p>
-        <p className="mt-2.5 text-center">
-          <a
-            href="#"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 rounded-full px-3 py-1.5"
-          >
-            View your dashboard
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </a>
+      {/* Proof stat */}
+      <div className="flex items-center gap-3">
+        <span className="font-mono text-xl font-extrabold text-foreground">
+          38%
+        </span>
+        <p className="text-[10px] leading-tight text-muted">
+          average delivery speed-up on
+          <br />
+          <span className="font-semibold text-foreground">
+            AI-assisted builds
+          </span>
         </p>
       </div>
     </div>
+  );
+}
+
+const VISUALS: Record<string, () => ReactElement> = {
+  "01": DashboardVisual,
+  "02": SupportVisual,
+  "03": AIVisual,
+};
+
+function ValueCard({
+  num,
+  title,
+  copy,
+  bgImage,
+  bgAlt,
+  Visual,
+}: {
+  num: string;
+  title: string;
+  copy: string;
+  bgImage: string;
+  bgAlt: string;
+  Visual: () => ReactElement;
+}) {
+  return (
+    <motion.div
+      className="group flex h-full flex-col transition-transform duration-300 hover:-translate-y-1"
+      whileHover={{ y: -4 }}
+      whileTap={{ y: 0 }}
+    >
+      <div className="relative flex h-full flex-col rounded-3xl border border-border-subtle bg-surface overflow-hidden transition-all duration-300 group-hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)]">
+        {/* Image section - upper 40% with UI graphic as base, and background image fading in on hover */}
+        <div className="relative h-[40%] min-h-50 sm:min-h-55 bg-linear-to-br from-surface via-surface/30 to-surface overflow-hidden shrink-0">
+          {/* Default UI Graphic (Always visible and fully sharp) */}
+          <div className="absolute inset-0 z-10">
+            <Visual />
+          </div>
+
+          {/* Background Real-World Photo (Fades in very softly on hover, covered by a 95% surface backdrop so content is 100% sharp and readable) */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <Image
+              src={bgImage}
+              alt={bgAlt}
+              fill
+              sizes="(min-width:1024px) 33vw, 100vw"
+              className="object-cover scale-105 opacity-10 group-hover:opacity-30 group-hover:scale-100 transition-all duration-700 ease-[0.16,1,0.3,1]"
+            />
+            {/* Surface backdrop balances photo visibility with content legibility — photo remains visible, text stays sharp and readable */}
+            <div className="absolute inset-0 bg-surface/80 group-hover:opacity-60 transition-opacity duration-500" />
+          </div>
+        </div>
+
+        {/* Content section - lower 60% */}
+        <div className="relative flex-1 flex flex-col p-6 sm:p-8 lg:p-8 min-h-75">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-3xl font-black leading-none text-primary/10">
+              {num}
+            </span>
+            <div className="w-10 h-px bg-linear-to-r from-primary/30 via-primary to-transparent rounded-full" />
+          </div>
+
+          <h3 className="mt-5 text-xl sm:text-2xl font-extrabold tracking-tight text-foreground leading-tight">
+            {title}
+          </h3>
+
+          <p className="mt-3 text-base leading-relaxed text-muted flex-1">
+            {copy}
+          </p>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
@@ -342,7 +339,7 @@ export default function WhyFonder() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header — tagline + heading left, paragraph + CTA right */}
+        {/* Header — tagline + heading left, paragraph right */}
         <div className="grid grid-cols-1 gap-6 border-border-subtle pb-2 lg:grid-cols-2 lg:items-end lg:gap-x-16">
           <div className="max-w-2xl">
             <Reveal>
@@ -357,7 +354,7 @@ export default function WhyFonder() {
                 className="mt-4 text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-4xl lg:text-5xl"
               >
                 No black boxes.
-                <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
+                <span className="format-none block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
                   No disappearing acts.
                 </span>
               </h2>
@@ -373,86 +370,26 @@ export default function WhyFonder() {
                 went.
               </p>
             </Reveal>
-            <Reveal delay={0.15}>
-              <a
-                href="/work"
-                className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
-              >
-                Explore our work
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </Reveal>
           </div>
         </div>
 
-        {/* Three highlighted value cards — staggered diagonal cascade */}
-        <div className="relative z-10 mx-auto mt-12 max-w-5xl space-y-4 sm:space-y-[-2.5rem]">
-          {CARDS.map(({ num, title, copy, icon: Icon }, i) => (
-            <Reveal key={num} delay={0.1 + i * 0.1}>
-              <div
-                className={cn(
-                  "w-full transition-transform duration-500 sm:w-[72%]",
-                  i === 0 && "sm:ml-0",
-                  i === 1 && "sm:ml-[14%]",
-                  i === 2 && "sm:ml-[28%]",
-                )}
-              >
-                <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface p-6 shadow-[0_20px_50px_-24px_rgba(23,19,15,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)] sm:p-8">
-                  <span
-                    aria-hidden
-                    className="absolute inset-y-0 left-0 w-1.5 origin-top scale-y-0 bg-linear-to-b from-primary to-accent-2 transition-transform duration-300 group-hover:scale-y-100"
-                  />
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
-                      <Icon className="h-6 w-6" aria-hidden />
-                    </span>
-                    <span className="font-mono text-4xl font-black leading-none text-primary/15 transition-colors duration-300 group-hover:text-primary/35">
-                      {num}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                    {title}
-                  </h3>
-                  <p className="mt-2.5 max-w-xl text-base leading-relaxed text-muted">
-                    {copy}
-                  </p>
-                </article>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Dashboard — below the cards, with its own heading */}
-        <Reveal delay={0.2}>
-          <div className="relative mt-12">
-            {/* Tilted ghost wordmark — sits in the gap between the cards
-                and the dashboard, peeks out behind the sparse top area
-                as a faint background layer */}
-            <p
-              aria-hidden
-              className="top-4 pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 rotate-[-10deg] select-none whitespace-nowrap text-4xl font-black uppercase leading-none tracking-[0.16em] text-transparent sm:text-5xl lg:text-7xl"
-              style={{ WebkitTextStroke: "1px var(--border-subtle)" }}
-            >
-              Why Fonder Digital?
-            </p>
-
-            <div className="relative z-10 mx-auto max-w-2xl text-center">
-              <h3 className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                Your work, tracked{" "}
-                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">in the open</span>
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-                Progress, budget, and last week&apos;s tasks — with real reasons
-                when something slips. No meetings required.
-              </p>
-            </div>
-            <div className="relative z-10 mx-auto mt-7 w-full max-w-175">
-              <Tilt3D max={2} rounded="rounded-2xl" className="w-full">
-                <DashboardPreview />
-              </Tilt3D>
-            </div>
+        {/* Three value cards in horizontal layout */}
+        <div className="relative z-10 mx-auto mt-12 max-w-5xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {CARDS.map((card, i) => (
+              <Reveal key={card.num} delay={0.1 + i * 0.1}>
+                <ValueCard
+                  num={card.num}
+                  title={card.title}
+                  copy={card.copy}
+                  bgImage={card.bgImage}
+                  bgAlt={card.bgAlt}
+                  Visual={VISUALS[card.num as keyof typeof VISUALS]}
+                />
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

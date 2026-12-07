@@ -89,14 +89,14 @@ function HighlightCard({ highlight, index }: { highlight: typeof highlights[0]; 
               </p>
               <h2
                 id={`highlight-${index}`}
-                className="mt-4 max-w-xl text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl"
+                className="mt-4 max-w-xl text-3xl font-extrabold leading-[1.1] tracking-tight lg:text-5xl"
               >
                 {study.title.split(" ").slice(0, -2).join(" ")}{" "}
                 <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
                   {study.title.split(" ").slice(-2).join(" ")}
                 </span>
               </h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
                 {study.summary}
               </p>
 

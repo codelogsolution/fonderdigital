@@ -199,7 +199,7 @@ export default function ServiceDetail({
             <p className="mt-6 max-w-xl text-xl font-semibold leading-snug text-foreground/85 sm:text-2xl">
               {service.tagline}
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
               {service.description}
             </p>
             <Link
@@ -320,7 +320,7 @@ export default function ServiceDetail({
                 >
                   0{index + 1}
                 </span>
-                <p className="max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg">
+                <p className="max-w-2xl text-base leading-relaxed text-foreground/90">
                   {item}
                 </p>
               </li>

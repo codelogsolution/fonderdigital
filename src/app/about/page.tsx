@@ -75,7 +75,7 @@ export default function AboutPage() {
                   with full visibility.
                 </span>
               </h1>
-              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-xl">
+              <p className="mt-6 text-base leading-relaxed text-muted max-w-xl">
                 Fonder Digital is a Noida-based technology and AI development
                 agency founded in 2024. We help startups, entrepreneurs, and
                 established businesses across India, the USA, UK, and Canada
@@ -231,10 +231,11 @@ export default function AboutPage() {
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            align="center"
+            align="left"
             eyebrow="Leadership"
             title="The people accountable"
             accent="for your project."
+            className="text-left md:text-center"
           />
 
           <div className="mt-16 relative">
@@ -522,7 +523,7 @@ export default function AboutPage() {
                   building.
                 </span>
               </h2>
-              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg max-w-2xl mx-auto">
+              <p className="mt-6 text-base leading-relaxed text-muted max-w-2xl mx-auto">
                 Book a free 30-minute discovery call. Come with an idea, a
                 half-built product, or a problem. Leave with a clear plan — and
                 an honest answer on whether we're the right fit for it.

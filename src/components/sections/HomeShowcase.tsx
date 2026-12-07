@@ -54,7 +54,7 @@ export default function HomeShowcase() {
               </span>
               <h2
                 id="home-showcase"
-                className="mt-5 text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl"
+                className="mt-5 text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] lg:text-5xl"
               >
                 Websites, apps, and AI&nbsp;
                 <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">— built as one product.</span>

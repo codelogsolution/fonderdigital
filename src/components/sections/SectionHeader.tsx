@@ -53,7 +53,7 @@ export default function SectionHeader({
       <Reveal delay={0.05}>
         <h2
           id={id}
-          className={`mt-3 text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-4xl lg:text-5xl ${
+          className={`mt-3 text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground lg:text-5xl ${
             centered ? "mx-auto" : ""
           }`}
         >
@@ -72,7 +72,7 @@ export default function SectionHeader({
       {lede ? (
         <Reveal delay={0.1}>
           <p
-            className={`mt-5 text-base leading-relaxed sm:text-lg ${ledeColor} ${
+            className={`mt-5 text-base leading-relaxed ${ledeColor} ${
               centered ? "mx-auto max-w-2xl" : "max-w-xl"
             }`}
           >

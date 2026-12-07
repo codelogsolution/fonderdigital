@@ -299,7 +299,7 @@ export default function Testimonials() {
               </span>
               <h2
                 id="testimonials-heading"
-                className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+                className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-foreground lg:text-5xl"
               >
                 Good work, told{" "}
                 <span className="bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">

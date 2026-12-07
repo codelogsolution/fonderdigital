@@ -243,12 +243,12 @@ function PipelineSection() {
               <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
               Inside a RAG assistant
             </span>
-            <h2 className="mt-4 max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 max-w-2xl text-balance text-3xl font-extrabold tracking-tight lg:text-5xl">
               A useful answer starts before the model speaks.
             </h2>
           </Reveal>
           <Reveal direction="right" delay={0.08}>
-            <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-muted">
               Retrieval-augmented generation connects a model to relevant,
               approved knowledge at question time. Here is one possible path
               from source material to an answer that can be checked.
@@ -367,10 +367,10 @@ function ChatbotWalkthrough() {
             <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
             The answer trace
           </span>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight lg:text-5xl">
             Helpful, sourced, and honest about its limits.
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
             A grounded assistant does more than generate fluent text. It needs
             relevant context, clear source boundaries, and a sensible response
             when retrieval comes up short.
@@ -544,7 +544,7 @@ export default function AIEngineeringPage() {
             <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]">
               AI Development Services for Businesses
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
               Explore how a business chatbot can combine retrieval, embeddings,
               an API, and stateful workflow logic—grounded in content you
               approve.
@@ -656,12 +656,12 @@ export default function AIEngineeringPage() {
                 <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
                 From prototype to production
               </span>
-              <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight lg:text-5xl">
                 The model is one part. The system has to hold up.
               </h2>
             </Reveal>
             <Reveal direction="right" delay={0.08}>
-              <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-muted">
                 Production readiness depends on the use case and the data. The
                 project plan should make quality checks, safe fallbacks, and
                 operational ownership visible before release.

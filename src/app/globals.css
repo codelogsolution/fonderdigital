@@ -641,6 +641,22 @@ h6 {
   }
 }
 
+@utility site-section-header-gap {
+  padding-block-start: 2rem;
+  @media (min-width: 40rem) {
+    padding-block-start: 2.5rem;
+  }
+  @media (min-width: 48rem) {
+    padding-block-start: 3rem;
+  }
+  @media (min-width: 60rem) {
+    padding-block-start: 3.5rem;
+  }
+  @media (min-width: 80rem) {
+    padding-block-start: 4rem;
+  }
+}
+
 @utility edge-shine {
   position: relative;
 

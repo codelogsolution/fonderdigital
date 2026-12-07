@@ -237,13 +237,13 @@ export default function AIHomeStory() {
             <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
             Applied AI &amp; product engineering
           </span>
-          <h2 className="mt-5 max-w-2xl text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+          <h2 className="mt-5 max-w-2xl text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] lg:text-5xl">
             AI that fits the way your{" "}
             <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
               business works.
             </span>
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
             We design AI features for websites, apps, and internal tools—from
             assistants grounded in approved business knowledge to workflow
             integrations. Each project starts with a clear use case, data

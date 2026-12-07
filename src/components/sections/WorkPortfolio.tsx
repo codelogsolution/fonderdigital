@@ -153,14 +153,14 @@ export default function WorkPortfolio() {
             </p>
             <h2
               id="work-feature"
-              className="mt-5 max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl"
+              className="mt-5 max-w-xl text-3xl font-extrabold leading-[1.08] tracking-tight lg:text-5xl"
             >
               Products we design, build &amp;{" "}
               <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
                 ship.
               </span>
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
               From AI assistants and e-commerce storefronts to mobile apps and
               production backends — a look at the products we&apos;ve
               delivered end to end, and the stack behind them.
@@ -228,7 +228,7 @@ export default function WorkPortfolio() {
               </p>
               <h2
                 id="capabilities-heading"
-                className="mt-4 max-w-xl text-3xl font-extrabold tracking-tight sm:text-4xl"
+                className="mt-4 max-w-xl text-3xl font-extrabold tracking-tight lg:text-5xl"
               >
                 One studio.{" "}
                 <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
@@ -236,7 +236,7 @@ export default function WorkPortfolio() {
                 </span>
               </h2>
             </div>
-            <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-muted">
               Explore the services Fonder Digital offers. Each engagement is
               scoped to the business goal, the people using it, and the work
               required.

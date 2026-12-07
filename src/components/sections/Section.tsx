@@ -28,7 +28,7 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`site-section relative isolate overflow-x-clip py-10 sm:py-7 lg:py-9 pt-6 lg:pt-12 ${className}`}
+      className={`site-section relative isolate overflow-x-clip py-10 sm:py-7 lg:py-9 pt-6 lg:pt-12 site-section-header-gap ${className}`}
     >
       {backdrop !== "none" && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
