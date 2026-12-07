@@ -22,6 +22,7 @@ export const serviceAreas = [
   { city: "Birmingham", region: "England", country: "United Kingdom" },
 ] as const;
 
+
 export const siteConfig = {
   name: "Fonder Digital",
   tagline: "AI, Web & App Development, SEO & Digital Marketing",
@@ -201,6 +202,7 @@ export type ServicePage = {
   title: string;
   tagline: string;
   description: string;
+  h1?: string;
   icon: LucideIcon;
   image: string;
   imageAlt: string;
@@ -217,6 +219,7 @@ export const servicePages: ServicePage[] = [
     tagline: "Fast, purpose-built websites and web platforms.",
     description:
       "From React interfaces to full Next.js websites and platforms, we take the work from requirements and architecture through component-based development, QA, and a controlled production release.",
+    h1: "Scalable Web Application Development",
     icon: LayoutTemplate,
     image: "/images/photo-1461749280684.webp",
     imageAlt: "Developer writing code across dual monitors",
@@ -272,6 +275,7 @@ export const servicePages: ServicePage[] = [
     tagline: "Mobile apps built for the platforms your product needs.",
     description:
       "We plan and build Android and iOS apps from requirements through production release. React Native with TypeScript/JavaScript is a common cross-platform choice; Flutter with Dart or native Kotlin and Swift may fit better when the product calls for them.",
+    h1: "Mobile App Development for iOS and Android",
     icon: MonitorSmartphone,
     image: "/images/photo-1512941937669.webp",
     imageAlt: "Mobile application displayed on screen",

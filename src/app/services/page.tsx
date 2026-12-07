@@ -9,11 +9,12 @@ import {
 } from "@/components/sections/ServicesGrowthPath";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata = createPageMetadata({
-  title: "Services",
+  title: "Fonder Digital | AI, Software & Digital Marketing Services",
   description:
-    "Explore Fonder Digital services: AI assistant development, React and Next.js websites, mobile apps, SEO, digital marketing, branding, and content.",
+    "Explore Fonder Digital’s AI development, custom software, web and mobile apps, UI/UX, SEO, content, social media and performance marketing services.",
   path: "/services",
 });
 
@@ -26,14 +27,15 @@ export default function ServicesPage() {
           { name: "Services", path: "/services" },
         ]}
       />
+      <ServiceJsonLd />
       <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-35 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-35 mask-[linear-gradient(to_bottom,black,transparent_90%)]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-40 top-20 -z-10 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-[120px]"
+          className="pointer-events-none absolute -right-40 top-20 -z-10 h-112 w-md rounded-full bg-primary/10 blur-[120px]"
         />
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:px-8">
           <div>

@@ -8,8 +8,9 @@ import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata = createPageMetadata({
-  title: "Contact Us",
-  description: `Schedule a strategic consultation with Fonder Digital, email ${siteConfig.infoEmail}, or message us on WhatsApp to discuss an AI, website, app, SEO, branding, or marketing project.`,
+  title: "Contact Fonder Digital | Discuss Your Project",
+  description:
+    "Have a project in mind? Contact Fonder Digital to discuss AI development, software, web and mobile apps, or digital growth.",
   path: "/contact",
 });
 

@@ -181,7 +181,7 @@ export default function ServiceDetail({
             </div>
             <h1 className="mt-7 max-w-2xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[3.5rem]">
               {(() => {
-                const title = service.title;
+                const title = service.h1 ?? service.title;
                 const match = title.match(/^(.+?) (Development|Growth|Marketing|Copywriting|Design)$/);
                 if (match) {
                   return (

@@ -5,8 +5,9 @@ import CallToAction from "@/components/sections/CallToAction";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
-const homeTitle = "Fonder Digital | Web, App & AI Development";
-const homeDescription = siteConfig.description;
+const homeTitle = "Fonder Digital | AI & Software Development Agency";
+const homeDescription =
+  "Fonder Digital builds AI solutions, custom software, web and mobile apps to help businesses innovate, automate and scale.";
 
 export const metadata: Metadata = {
   title: homeTitle,

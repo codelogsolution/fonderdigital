@@ -12,17 +12,19 @@ export function createPageMetadata({
   description,
   path,
 }: PageMetadataInput): Metadata {
-  const pageTitle = `${title} — ${siteConfig.name}`;
+  const finalTitle = title.includes(siteConfig.name)
+    ? title
+    : `${title} — ${siteConfig.name}`;
   const pageUrl = new URL(path, siteConfig.url).toString();
 
   return {
-    title,
+    title: finalTitle,
     description,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
-      title: pageTitle,
+      title: finalTitle,
       description,
       url: pageUrl,
       images: [
@@ -30,13 +32,13 @@ export function createPageMetadata({
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: pageTitle,
+          alt: finalTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: pageTitle,
+      title: finalTitle,
       description,
       images: ["/opengraph-image"],
     },

@@ -3,15 +3,16 @@ import ServiceDetail from "@/components/sections/ServiceDetail";
 import { ShowcaseFallback } from "@/components/sections/ShowcaseCard";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 const WebShowcase = dynamic(() => import("@/components/sections/WebShowcase"), {
   loading: () => <ShowcaseFallback cards={2} height={520} />,
 });
 
 export const metadata = createPageMetadata({
-  title: "Web Development",
+  title: "Fonder Digital | Web Application Development",
   description:
-    "React and Next.js development from requirements and architecture through reusable components, QA, CI/CD, and production release.",
+    "Fonder Digital develops responsive, scalable web applications designed to improve user experiences and support business growth.",
   path: "/services/web-dev",
 });
 
@@ -19,6 +20,7 @@ export default function WebDevPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Web Development", path: "/services/web-dev" }]} />
+      <ServiceJsonLd slug="web-dev" />
       <ServiceDetail slug="web-dev">
         <WebShowcase />
       </ServiceDetail>

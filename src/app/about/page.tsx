@@ -9,9 +9,9 @@ import AboutFaq from "@/components/sections/AboutFaq";
 import AboutCTAButtons from "@/components/sections/AboutCTAButtons";
 
 export const metadata = createPageMetadata({
-  title: "About Us",
+  title: "About Fonder Digital | Technology & AI Agency",
   description:
-    "Learn how Fonder Digital provides AI development, web and mobile apps, custom software, UI/UX design, and digital marketing with full visibility and senior team execution.",
+    "Meet Fonder Digital, a technology and AI development agency helping businesses turn ideas into practical digital products and growth solutions.",
   path: "/about",
 });
 

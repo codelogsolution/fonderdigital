@@ -11,9 +11,9 @@ const DeliveryShowcase = dynamic(
 );
 
 export const metadata = createPageMetadata({
-  title: "Selected Work",
+  title: "Fonder Digital | Our Work | AI, Software & Digital Projects",
   description:
-    "Explore Fonder Digital’s delivered projects and capabilities across AI engineering, web and app development, and digital growth.",
+    "Explore Fonder Digital's projects, product builds and digital solutions across AI, custom software, web and mobile app development.",
   path: "/work",
 });
 

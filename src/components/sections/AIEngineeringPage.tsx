@@ -542,8 +542,7 @@ export default function AIEngineeringPage() {
               AI engineering · RAG assistants
             </span>
             <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]">
-              Chatbots that answer with your knowledge—and know when to hand
-              off.
+              AI Development Services for Businesses
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Explore how a business chatbot can combine retrieval, embeddings,
