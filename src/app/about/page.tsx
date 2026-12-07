@@ -32,6 +32,7 @@ export default function AboutPage() {
             src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80"
             alt="Modern tech office workspace"
             fill
+            sizes="100vw"
             className="object-cover opacity-10"
             priority
           />
@@ -45,6 +46,7 @@ export default function AboutPage() {
                   src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80"
                   alt="Fonder Digital team collaborating on AI project"
                   fill
+                  sizes="(min-width:1024px) 50vw, 100vw"
                   className="object-cover"
                   priority
                 />
@@ -105,6 +107,7 @@ export default function AboutPage() {
                   src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80"
                   alt="Live project dashboard with real-time collaboration"
                   fill
+                  sizes="(min-width:1024px) 50vw, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
@@ -194,6 +197,7 @@ export default function AboutPage() {
                       src={principle.bgImage}
                       alt=""
                       fill
+                      sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
                       className="object-cover scale-110 group-hover:scale-100 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-background/98 via-background/40 to-background/60" />
@@ -374,6 +378,7 @@ export default function AboutPage() {
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
                   alt="Fonder team working across multiple time zones"
                   fill
+                  sizes="(min-width:1024px) 50vw, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
@@ -468,6 +473,7 @@ export default function AboutPage() {
                   src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
                   alt="Global collaboration across industries"
                   fill
+                  sizes="(min-width:1024px) 50vw, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
@@ -498,6 +504,7 @@ export default function AboutPage() {
             src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1200&q=80"
             alt="Planning a project together"
             fill
+            sizes="100vw"
             className="object-cover opacity-5"
           />
           <div className="absolute inset-0 bg-linear-to-b from-primary/5 via-transparent to-background" />

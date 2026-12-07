@@ -213,6 +213,7 @@ export default function AboutByTheNumbers() {
           src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
           alt="Team working on digital products"
           fill
+          sizes="100vw"
           className="object-cover opacity-10"
         />
         <div className="absolute inset-0 bg-linear-to-b from-surface/70 via-background/80 to-background" />

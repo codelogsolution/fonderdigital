@@ -889,17 +889,30 @@ h6 {
 @media (pointer: coarse) and (min-width: 900px) {
   .process-scroll-story {
     display: block !important;
-    height: 140svh !important;
+    /* Moderate journey travel: phone's svh is tall, so 180svh keeps the
+       pinned scroll snappy without a long dead stretch. */
+    height: 180svh !important;
   }
 
   .process-flow {
     display: none !important;
   }
 
+  /* Match desktop: the pinned box fills the full viewport so there is no
+     empty band of section background below the panel while scrolling.
+     Content stays vertically centred inside the box, exactly like desktop. */
   .process-scroll-story .sticky {
-    min-height: 0;
-    justify-content: flex-start;
-    padding-block: 1rem;
+    min-height: calc(100svh - 4rem);
+    justify-content: center;
+    padding-block: 1.25rem;
+  }
+
+  /* On a phone the desktop 32rem cap on the panel leaves it far too short
+     for the very tall svh, so big white bands form inside the box. Drop
+     the cap here so the dark panel grows to fill the viewport, matching
+     the desktop "panel fills the screen" look. */
+  .process-scroll-story .process-story-panel {
+    height: calc(100svh - 11rem);
   }
 }
 
