@@ -886,26 +886,21 @@ h6 {
   }
 }
 
+/* Phone "Request desktop site" mode (coarse pointer + wide emulated
+   viewport): the screen is wide but very TALL, so the pinned full-viewport
+   sticky journey leaves big empty bands above/below and the narrow panel
+   column clips its title. Instead of that pinned two-column journey, fall
+   back to the normal stacked phase flow so the section behaves like every
+   other section — no sticky, no empty space, no clipped text.
+   These rules apply ONLY in that mode; real desktop and phone-mobile keep
+   their original pinned-journey / stacked-flow split. */
 @media (pointer: coarse) and (min-width: 900px) {
   .process-scroll-story {
-    display: block !important;
-    /* Journey travel shorter than the 220svh desktop default so the
-       phone desktop-site mode doesn't drag for too long. */
-    height: 160svh !important;
-  }
-
-  .process-flow {
     display: none !important;
   }
 
-  /* Same as desktop: full-viewport sticky box, panel centred inside it.
-     The base .process-story-panel cap (min(32rem, calc(100svh-11rem)))
-     already keeps the dark card at its natural height — do NOT override
-     the panel height here. */
-  .process-scroll-story .sticky {
-    min-height: calc(100svh - 4rem);
-    justify-content: center;
-    padding-block: 1.25rem;
+  .process-flow {
+    display: block !important;
   }
 }
 
