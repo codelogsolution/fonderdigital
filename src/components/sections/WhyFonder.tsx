@@ -260,6 +260,14 @@ const VISUALS: Record<string, () => ReactElement> = {
   "03": AIVisual,
 };
 
+/* Per-card gradient accents (mobile) — a unique color rhythm for each card,
+   in the same from-primary to-accent-2 language as the about-page chips */
+const CARD_ACCENT: Record<string, string> = {
+  "01": "from-primary via-accent-2 to-transparent",
+  "02": "from-transparent via-accent-2 to-primary",
+  "03": "from-accent-2 via-primary to-transparent",
+};
+
 function ValueCard({
   num,
   title,
@@ -281,7 +289,12 @@ function ValueCard({
       whileHover={{ y: -4 }}
       whileTap={{ y: 0 }}
     >
-      <div className="relative flex h-full flex-col rounded-3xl border border-border-subtle bg-surface overflow-hidden transition-all duration-300 group-hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)]">
+      <div className="relative flex h-full flex-col rounded-3xl border border-primary/15 bg-surface overflow-hidden transition-all duration-300 group-hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)] sm:border-border-subtle">
+        {/* Mobile-only gradient accent ribbon along the card's top edge */}
+        <span
+          aria-hidden
+          className={`absolute inset-x-0 top-0 h-0.5 bg-linear-to-r sm:hidden ${CARD_ACCENT[num]}`}
+        />
         {/* Image section - upper 40% with UI graphic as base, and background image fading in on hover */}
         <div className="relative h-[40%] min-h-50 sm:min-h-55 bg-linear-to-br from-surface via-surface/30 to-surface overflow-hidden shrink-0">
           {/* Default UI Graphic (Always visible and fully sharp) */}
@@ -374,8 +387,16 @@ export default function WhyFonder() {
         </div>
 
         {/* Three value cards in horizontal layout */}
-        <div className="relative z-10 mx-auto mt-12 max-w-5xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="relative mx-auto mt-12 max-w-5xl">
+          {/* Tilted ghost wordmark — sits in the gap below the heading, peeks out above the cards as a faint background layer */}
+          <p
+            aria-hidden
+            className="-top-11 sm:-top-13 lg:-top-29 pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 rotate-[-8deg] select-none whitespace-nowrap text-2xl font-black uppercase leading-none tracking-[0.16em] text-transparent sm:text-5xl lg:text-7xl"
+            style={{ WebkitTextStroke: "1.5px var(--border-subtle)" }}
+          >
+            Why Fonder Digital?
+          </p>
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {CARDS.map((card, i) => (
               <Reveal key={card.num} delay={0.1 + i * 0.1}>
                 <ValueCard
