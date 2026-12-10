@@ -267,7 +267,7 @@ export default function Testimonials() {
         setIsSpotlit(true);
       }}
       onPointerLeave={() => setIsSpotlit(false)}
-      className="band-dark relative isolate overflow-hidden border-y border-border-subtle py-9 sm:py-10 lg:py-[50px]"
+      className="band-dark relative isolate overflow-hidden border-y border-border-subtle py-9 sm:py-10 lg:py-12.5"
     >
       <div
         aria-hidden="true"

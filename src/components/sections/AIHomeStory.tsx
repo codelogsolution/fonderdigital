@@ -222,7 +222,7 @@ export default function AIHomeStory() {
   return (
     <section
       id="ai-workflow"
-      className="relative isolate overflow-hidden border-t border-border-subtle py-9 sm:py-10 lg:py-[50px]"
+      className="relative isolate overflow-hidden border-t border-border-subtle py-9 sm:py-10 lg:py-12.5"
     >
       <div
         aria-hidden="true"

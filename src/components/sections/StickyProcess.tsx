@@ -362,7 +362,7 @@ export default function StickyProcess() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative isolate overflow-x-clip border-y border-border-subtle py-9 sm:py-9 lg:py-[50px]"
+      className="relative isolate overflow-x-clip border-y border-border-subtle py-9 sm:py-9 lg:py-12.5"
     >
       <div
         aria-hidden="true"
