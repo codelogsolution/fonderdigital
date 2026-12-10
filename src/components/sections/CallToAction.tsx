@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   motion,
@@ -16,7 +16,7 @@ import { ScheduleMeetingModal } from "@/components/booking/ScheduleMeetingModal"
 
 export default function CallToAction({
   secondaryLabel = "Get a free Quote",
-  secondaryHref = "/work",
+  secondaryHref = "/contact",
   variant = "full",
 }: {
   secondaryLabel?: string;
@@ -50,6 +50,15 @@ export default function CallToAction({
 
   const isBoxed = variant === "boxed";
 
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    setIsDesktop(media.matches);
+    const onChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <>
       <section
@@ -58,12 +67,16 @@ export default function CallToAction({
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div style={{ perspective: 1600 }}>
+            <div style={isDesktop ? { perspective: 1600 } : undefined}>
               <motion.div
                 ref={panel}
                 onPointerMove={trackPointer}
                 onPointerLeave={resetPointer}
-                style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                style={
+                  isDesktop
+                    ? { rotateX, rotateY, transformStyle: "preserve-3d" }
+                    : undefined
+                }
                 className={`relative isolate overflow-hidden rounded-4xl border border-border-subtle bg-surface px-6 py-16 text-center sm:px-16 sm:py-24 ${
                   isBoxed
                     ? "bg-linear-to-b from-primary/5 to-surface/50 border-primary/10"
@@ -86,7 +99,7 @@ export default function CallToAction({
                   className="absolute inset-y-0 -z-10 w-px bg-linear-to-b from-transparent via-primary/25 to-transparent"
                 />
                 <motion.div
-                  style={{ transform: "translateZ(70px)" }}
+                  style={isDesktop ? { transform: "translateZ(70px)" } : undefined}
                   className="relative"
                 >
                   <SectionHeader
@@ -97,10 +110,19 @@ export default function CallToAction({
                     lede="Book a free 30-minute discovery call. Come with an idea, a half-built product, or a problem. Leave with a clear plan — and an honest answer on whether we're the right fit for it."
                   />
                   <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                    <Button onClick={() => setIsModalOpen(true)} size="lg">
+                    <Button
+                      onClick={() => setIsModalOpen(true)}
+                      size="lg"
+                      className="w-full px-6 py-3.5 text-sm sm:w-auto sm:px-7 sm:text-base"
+                    >
                       Talk to us <ArrowRight className="h-5 w-5" />
                     </Button>
-                    <Button href={secondaryHref} variant="outline" size="lg">
+                    <Button
+                      href={secondaryHref}
+                      variant="outline"
+                      size="lg"
+                      className="w-full px-6 py-3.5 text-sm sm:w-auto sm:px-7 sm:text-base"
+                    >
                       {secondaryLabel}
                     </Button>
                   </div>

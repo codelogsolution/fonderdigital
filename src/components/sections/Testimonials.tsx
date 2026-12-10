@@ -145,7 +145,7 @@ function ReviewCard({
   );
 
   return (
-    <figure className="group relative flex h-88 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/4.5 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/7.5 hover:shadow-[0_30px_60px_-30px_var(--primary-glow)] sm:h-92 sm:p-6">
+    <figure className="group relative flex h-88 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/4.5 p-5 px-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/7.5 hover:shadow-[0_30px_60px_-30px_var(--primary-glow)] sm:h-92 sm:p-6">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -right-5 -top-10 z-0 font-display text-8xl font-black leading-none text-white/4.5"
@@ -220,9 +220,6 @@ export default function Testimonials() {
   const isPreview = testimonials.length === 0;
   const reviews = isPreview ? previewReviews : testimonials;
   const total = reviews.length;
-  // const average =
-  //   reviews.reduce((sum, review) => sum + (review.rating ?? 0), 0) /
-  //   Math.max(total, 1);
 
   useEffect(() => {
     const updateVisibleCount = () => {
@@ -307,12 +304,6 @@ export default function Testimonials() {
                 </span>
               </h2>
             </div>
-            {/* <div className="flex items-center gap-3">
-              <StarPill rating={average} size="md" />
-              <span className="text-xs font-semibold text-muted-accessible">
-                {average.toFixed(1)} avg · {total} reviews
-              </span>
-            </div> */}
           </div>
         </Reveal>
 
@@ -322,7 +313,7 @@ export default function Testimonials() {
               role="region"
               aria-roledescription="carousel"
               aria-label="Client reviews"
-              className="-my-2 overflow-x-clip py-2 px-6 xl:px-10"
+              className="-my-2 overflow-x-clip py-2 px-4 xl:px-8"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -363,12 +354,12 @@ export default function Testimonials() {
             {canMove && (
               <>
                 {/* Desktop & Mobile arrows */}
-                <div className="mt-8 flex items-center justify-center gap-4 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pointer-events-none xl:justify-between xl:px-0">
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between">
                   <button
                     type="button"
                     onClick={() => move(-1)}
                     aria-label="Show previous client reviews"
-                    className={`xl:pointer-events-auto xl:-ml-6 ${arrowClasses}`}
+                    className={`pointer-events-auto -ml-1.5 xl:-ml-6 ${arrowClasses}`}
                   >
                     <ArrowLeft aria-hidden="true" className="h-4.5 w-4.5" />
                   </button>
@@ -376,7 +367,7 @@ export default function Testimonials() {
                     type="button"
                     onClick={() => move(1)}
                     aria-label="Show next client reviews"
-                    className={`xl:pointer-events-auto xl:-mr-6 ${arrowClasses}`}
+                    className={`pointer-events-auto -mr-1.5 xl:-mr-6 ${arrowClasses}`}
                   >
                     <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
                   </button>

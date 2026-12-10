@@ -37,7 +37,7 @@ export default function WorkPage() {
       <DeliveryShowcase />
       <CallToAction
         secondaryLabel="Get a free Quote"
-        secondaryHref="/services"
+        secondaryHref="/contact"
       />
     </>
   );

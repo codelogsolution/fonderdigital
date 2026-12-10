@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Flame } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
@@ -84,7 +84,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <div className="hero-tagline mt-6 min-h-16 max-w-xl sm:min-h-14">
+          <div className="hero-tagline mt-5 min-h-16 max-w-xl sm:min-h-14">
             <AnimatePresence mode="wait">
               <motion.p
                 key={slide.word}
@@ -152,7 +152,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="hero-rail mx-auto w-full max-w-8xl shrink-0 px-4 pb-8 sm:px-6 lg:px-8 lg:pb-6 lg:pr-24">
+      <div className="hero-rail mx-auto w-full max-w-8xl shrink-0 px-4 pb-6 sm:px-6 lg:px-8 lg:pb-6 lg:pr-13">
         <div className="flex flex-col gap-6 border-t border-border-subtle pt-6 pb-3 lg:flex-row lg:items-center lg:justify-between">
           <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {heroRailServices.map((service, i) => (
@@ -166,10 +166,14 @@ export default function Hero() {
               >
                 <Link
                   href={service.href}
-                  className="group inline-flex w-full items-center gap-1.5 rounded-full border border-border-subtle bg-background/70 px-2.5 py-1.5 text-[10px] font-semibold text-muted backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-[0_10px_24px_-14px_rgba(180,83,9,0.35)] sm:gap-2 sm:w-auto sm:px-3.5 sm:py-2 sm:text-xs"
+                  className="group inline-flex w-full items-center gap-1 rounded-full border border-border-subtle bg-background/70 px-2 py-1.5 text-[11px] font-semibold text-muted backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-[0_10px_24px_-14px_rgba(180,83,9,0.35)] sm:w-auto sm:px-3.5 sm:py-2 sm:text-xs"
                 >
-                  <service.icon className="h-3.5 w-3.5" />
+                  <service.icon className="h-4 w-4" />
                   {service.label}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-3 w-3 shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary sm:h-3.5 sm:w-3.5"
+                  />
                 </Link>
               </motion.li>
             ))}
