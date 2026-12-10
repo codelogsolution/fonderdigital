@@ -42,6 +42,7 @@
   "overrides": {
     "flatted": "3.5.0",
     "tar": "^8.0.0",
+    "ws": "8.23.2",
     "glob": {
       "minimatch": "11.0.10"
     },
