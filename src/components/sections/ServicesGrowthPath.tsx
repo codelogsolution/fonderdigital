@@ -100,7 +100,7 @@ export function ServicesGrowthPath() {
     <section
       ref={sectionRef}
       aria-labelledby="growth-path-title"
-      className="band-dark relative isolate overflow-hidden py-14 sm:py-20 group/spark"
+      className="band-dark relative isolate overflow-hidden py-14 sm:py-9 group/spark"
     >
       {/* Section-wide mouse-tracking spotlight */}
       <span
@@ -182,7 +182,7 @@ export function ServicesStartingPoints() {
   return (
     <section
       aria-labelledby="starting-point-title"
-      className="relative py-14 sm:py-20"
+      className="relative py-9 sm:py-9 lg:py-12.5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -190,12 +190,12 @@ export function ServicesStartingPoints() {
           eyebrow="Make the first move"
           title="What would you like"
           accent="to change?"
-          aside={(
+          aside={
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
               Pick the outcome closest to your goal. We’ll point you to a
               practical place to begin.
             </p>
-          )}
+          }
           className="mb-10 border-b border-border-subtle pb-7 sm:mb-12"
         />
 

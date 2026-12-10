@@ -1229,7 +1229,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <section className="sm:py-10 lg:py-13">
+      <section className="sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[280px_1fr] gap-12 lg:gap-16">
             {/* Table of Contents - Sticky Sidebar */}

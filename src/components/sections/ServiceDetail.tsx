@@ -154,7 +154,7 @@ export default function ServiceDetail({
 
   return (
     <>
-      <section className="relative isolate overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
+      <section className="relative isolate overflow-hidden pb-8 pt-28 sm:pb-10 sm:pt-36 lg:pb-22 lg:pt-40">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <Image
             src={service.image}
@@ -179,10 +179,12 @@ export default function ServiceDetail({
                 Our services
               </span>
             </div>
-            <h1 className="mt-7 max-w-2xl text-balance text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[3.5rem]">
+            <h1 className="mt-7 max-w-2xl text-balance text-4xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[3.5rem]">
               {(() => {
                 const title = service.h1 ?? service.title;
-                const match = title.match(/^(.+?) (Development|Growth|Marketing|Copywriting|Design)$/);
+                const match = title.match(
+                  /^(.+?) (Development|Growth|Marketing|Copywriting|Design)$/,
+                );
                 if (match) {
                   return (
                     <>
@@ -245,7 +247,7 @@ export default function ServiceDetail({
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
+      <section className="py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <Reveal>
@@ -295,7 +297,7 @@ export default function ServiceDetail({
 
       <section
         aria-labelledby="service-fit"
-        className="band-dark relative isolate overflow-hidden py-14 sm:py-20"
+        className="band-dark relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5"
       >
         <div
           aria-hidden
@@ -333,7 +335,10 @@ export default function ServiceDetail({
 
       {children}
 
-      <section aria-labelledby="service-faq" className="py-14 sm:py-20">
+      <section
+        aria-labelledby="service-faq"
+        className="py-9 sm:py-9 lg:py-12.5"
+      >
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-8">
           <SectionHeader
             id="service-faq"
@@ -341,7 +346,7 @@ export default function ServiceDetail({
             title="A few useful"
             accent="answers."
             lede="Have a question specific to your project? Share what you're trying to achieve and we'll help you find a practical next step."
-            aside={(
+            aside={
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
@@ -349,7 +354,7 @@ export default function ServiceDetail({
                 Talk through your project
                 <ArrowUpRight aria-hidden className="h-4 w-4" />
               </Link>
-            )}
+            }
             className="max-w-md"
           />
           <Reveal delay={0.1}>
@@ -358,7 +363,10 @@ export default function ServiceDetail({
         </div>
       </section>
 
-      <CallToAction secondaryLabel="View Other Services" secondaryHref="/services" />
+      <CallToAction
+        secondaryLabel="View Other Services"
+        secondaryHref="/services"
+      />
     </>
   );
 }

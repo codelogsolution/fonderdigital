@@ -33,7 +33,7 @@ export default function ContactPage() {
         description="Share what you're working on, where you want to go, and what support would help you get there."
       />
 
-      <section className="pb-24 sm:pb-32">
+      <section className="py-10 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="lg:rounded-4xl lg:bg-surface lg:p-10 lg:shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]">
             <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">

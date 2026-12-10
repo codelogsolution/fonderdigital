@@ -13,7 +13,7 @@ export default function AboutCTAButtons() {
         <Button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold whitespace-nowrap"
+          className="w-full sm:w-auto px-5 py-2.5 sm:px-7 sm:py-4 text-sm sm:text-base font-semibold whitespace-nowrap"
           size="lg"
         >
           Talk to us <span aria-hidden="true">→</span>
@@ -21,7 +21,7 @@ export default function AboutCTAButtons() {
         <Button
           href="/contact"
           variant="outline"
-          className="w-full sm:w-auto border-2 px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold whitespace-nowrap"
+          className="w-full sm:w-auto border-2 px-5 py-2.5 sm:px-7 sm:py-4 text-sm sm:text-base font-semibold whitespace-nowrap"
           size="lg"
         >
           Discuss your project

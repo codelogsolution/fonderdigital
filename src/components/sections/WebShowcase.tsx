@@ -540,7 +540,7 @@ export default function WebShowcase() {
   return (
     <section
       aria-labelledby="web-showcase"
-      className="relative overflow-hidden py-14 sm:py-20"
+      className="relative overflow-hidden py-9 sm:py-9 lg:py-12.5"
     >
       <div
         aria-hidden

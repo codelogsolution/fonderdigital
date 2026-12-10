@@ -104,7 +104,7 @@ export default function CallToAction({
                       {secondaryLabel}
                     </Button>
                   </div>
-                  <p className="mt-8 text-sm text-muted/60">
+                  <p className="mt-7 text-sm text-muted/60">
                     No sales pressure. Just a clear conversation about what's
                     possible.
                   </p>

@@ -1,8 +1,20 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { BarChart3, Globe, Search, Sparkles, Target, TrendingUp } from "lucide-react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import {
+  BarChart3,
+  Globe,
+  Search,
+  Sparkles,
+  Target,
+  TrendingUp,
+} from "lucide-react";
 import Section from "@/components/sections/Section";
 import SectionHeader from "@/components/sections/SectionHeader";
 import AuroraOrb from "@/components/motion/AuroraOrb";
@@ -98,7 +110,6 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
       style={reduced ? undefined : { y: lift }}
       className="relative z-10 mx-auto w-68 sm:w-76"
     >
-
       <div
         aria-hidden
         className="contact-shadow absolute -bottom-10 left-1/2 h-16 w-[130%] -translate-x-1/2"
@@ -106,7 +117,6 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
 
       <div className="relative rounded-[2.1rem] border border-border-subtle bg-white/85 p-2 shadow-[0_40px_90px_-40px_rgba(11,18,32,0.45)] backdrop-blur-xl">
         <div className="rounded-[1.7rem] border border-border-subtle bg-white/70 p-4">
-
           <div className="flex items-center gap-1.5 pb-3">
             <span className="h-2 w-2 rounded-full bg-rose-400/70" />
             <span className="h-2 w-2 rounded-full bg-amber-400/70" />
@@ -134,7 +144,9 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
                   <p className="mt-0.5 whitespace-nowrap text-xs font-bold leading-5 tabular-nums text-[#17130f]">
                     {s.v}
                   </p>
-                  <p className="mt-0.5 text-[0.55rem] font-semibold leading-[1.1rem] text-emerald-700">{s.d}</p>
+                  <p className="mt-0.5 text-[0.55rem] font-semibold leading-[1.1rem] text-emerald-700">
+                    {s.d}
+                  </p>
                 </div>
               ))}
             </div>
@@ -176,7 +188,10 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
                 key={row}
                 className="flex items-center gap-2 rounded-lg border border-border-subtle bg-white/70 px-3 py-2"
               >
-                <BarChart3 className="h-3 w-3 shrink-0 text-primary" aria-hidden />
+                <BarChart3
+                  className="h-3 w-3 shrink-0 text-primary"
+                  aria-hidden
+                />
                 <span className="text-[0.7rem] font-medium text-foreground/85">
                   {row}
                 </span>
@@ -196,10 +211,26 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
 }
 
 const stages = [
-  { label: "Discover", detail: "Research, audience & scope alignment", icon: Search },
-  { label: "Plan", detail: "Architecture, timeline & milestones", icon: Target },
-  { label: "Create", detail: "Design, development & iteration", icon: Sparkles },
-  { label: "Launch", detail: "Quality checks, deployment & support", icon: TrendingUp },
+  {
+    label: "Discover",
+    detail: "Research, audience & scope alignment",
+    icon: Search,
+  },
+  {
+    label: "Plan",
+    detail: "Architecture, timeline & milestones",
+    icon: Target,
+  },
+  {
+    label: "Create",
+    detail: "Design, development & iteration",
+    icon: Sparkles,
+  },
+  {
+    label: "Launch",
+    detail: "Quality checks, deployment & support",
+    icon: TrendingUp,
+  },
 ];
 
 function OrbitCardBody({ card }: { card: OrbitCard }) {
@@ -238,7 +269,12 @@ export default function DeliveryShowcase() {
   const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <Section id="delivery" labelledBy="delivery-heading" backdrop="aurora" className="delivery-section py-6 sm:py-8 lg:py-12">
+    <Section
+      id="delivery"
+      labelledBy="delivery-heading"
+      backdrop="aurora"
+      className="delivery-section py-6 sm:py-8 lg:py-12"
+    >
       <SectionHeader
         id="delivery-heading"
         eyebrow="How the work ships"
@@ -249,9 +285,8 @@ export default function DeliveryShowcase() {
 
       <div ref={trackRef} className="relative mt-6 sm:mt-8 lg:mt-10">
         <div>
-          <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="relative mx-auto w-full max-w-6xl sm:px-4 lg:px-8">
             <div className="relative mx-auto h-132 max-w-5xl sm:h-120">
-
               <AuroraOrb
                 className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                 size={520}
@@ -283,7 +318,7 @@ export default function DeliveryShowcase() {
                   return (
                     <li
                       key={stage.label}
-                      className="group relative flex flex-col justify-between rounded-2xl border border-border-subtle bg-white/80 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-25px_var(--primary-glow)] sm:p-6"
+                      className="group relative flex flex-col justify-between rounded-2xl border border-border-subtle bg-white/80 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-25px_var(--primary-glow)] sm:p-5"
                     >
                       <div>
                         <div className="flex items-center justify-between">
@@ -301,16 +336,20 @@ export default function DeliveryShowcase() {
                           {stage.detail}
                         </p>
                       </div>
-                      <div className="mt-6 flex items-center gap-1.5 text-[11px] font-bold text-primary">
+                      <div className="mt-5 flex items-center gap-1.5 text-[11px] font-bold text-primary">
                         <span>Explore milestone</span>
-                        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform group-hover:translate-x-1"
+                        >
+                          →
+                        </span>
                       </div>
                     </li>
                   );
                 })}
               </ol>
             </Reveal>
-
           </div>
         </div>
       </div>

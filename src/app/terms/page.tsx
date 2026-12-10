@@ -41,7 +41,7 @@ export default function TermsPage() {
         accent="Service"
         description="The terms that apply to our services and the use of this website."
       />
-      <section className="pb-24">
+      <section className="sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-3xl space-y-8 px-4 sm:px-6">
           {sections.map((section) => (
             <div key={section.title}>

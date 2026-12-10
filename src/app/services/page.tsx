@@ -71,7 +71,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="service-list" className="relative pb-20 sm:pb-28">
+      <section id="service-list" className="relative pb-20 sm:pb-28 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-5 flex items-end justify-between border-b border-border-subtle pb-4">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted">

@@ -136,7 +136,7 @@ export default function WorkPortfolio() {
     <>
       <section
         aria-labelledby="work-feature"
-        className="relative isolate overflow-hidden py-9 sm:py-18"
+        className="relative isolate overflow-hidden py-9 sm:py-18 lg:py-12.5"
       >
         <div
           aria-hidden
@@ -145,7 +145,7 @@ export default function WorkPortfolio() {
           <div className="absolute -right-40 top-0 h-128 w-lg rounded-full bg-primary/10 blur-[120px]" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/35 to-transparent" />
         </div>
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:px-8">
           <Reveal direction="left">
             <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
               <span aria-hidden className="h-px w-7 bg-primary/55" />
@@ -217,7 +217,7 @@ export default function WorkPortfolio() {
 
       <section
         aria-labelledby="capabilities-heading"
-        className="relative overflow-hidden py-9 sm:py-20"
+        className="relative overflow-hidden py-9 sm:py-20 lg:py-12.5"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="grid gap-6 border-border-subtle lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">

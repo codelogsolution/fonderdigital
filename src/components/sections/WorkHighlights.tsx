@@ -62,11 +62,11 @@ function HighlightCard({
     >
       <section
         aria-labelledby={`highlight-${index}`}
-        className="relative overflow-hidden py-9 sm:py-24 lg:py-28"
+        className="relative overflow-hidden py-9 sm:py-9 lg:py-12.5"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
-            className={`grid gap-10 lg:gap-16 items-start ${reverse ? "lg:grid-cols-[1fr_1.1fr]" : "lg:grid-cols-[1.1fr_1fr]"} lg:items-center`}
+            className={`grid gap-9 lg:gap-16 items-start ${reverse ? "lg:grid-cols-[1fr_1.1fr]" : "lg:grid-cols-[1.1fr_1fr]"} lg:items-center`}
           >
             {/* Image Column - Always first in DOM for mobile */}
             <div

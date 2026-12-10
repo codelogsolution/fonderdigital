@@ -26,7 +26,7 @@ export default function AboutPage() {
       />
 
       {/* Hero / Opening Statement — with image (replaces PageHeader + Section 1) */}
-      <section className="relative pt-28 pb-14 sm:pt-28 sm:pb-20 lg:pt-38 lg:pb-24 overflow-hidden">
+      <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
             src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80"
@@ -39,7 +39,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-background" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <Reveal direction="left">
               <div className="relative aspect-4/3 rounded-3xl overflow-hidden border border-border-subtle bg-linear-to-br from-primary/10 to-transparent">
                 <Image
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   with full visibility.
                 </span>
               </h1>
-              <p className="mt-6 text-base leading-relaxed text-muted max-w-xl">
+              <p className="mt-4 text-base leading-relaxed text-muted max-w-xl">
                 Fonder Digital is a Noida-based technology and AI development
                 agency founded in 2024. We help startups, entrepreneurs, and
                 established businesses across India, the USA, UK, and Canada
@@ -90,9 +90,9 @@ export default function AboutPage() {
       </section>
 
       {/* Section 2: Why We Exist — with image */}
-      <section className="py-14 sm:py-20 bg-surface/30">
+      <section className="py-9 sm:py-9 lg:py-12.5 bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <Reveal direction="left" delay={0.1} className="order-2 lg:order-1">
               <SectionHeader
                 eyebrow="Why We Exist"
@@ -129,7 +129,7 @@ export default function AboutPage() {
       </section>
 
       {/* Section 3: Our Principles — equal height cards with professional hover images */}
-      <section className="py-14 sm:py-20 relative overflow-hidden">
+      <section className="py-9 sm:py-9 lg:py-12.5 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-radial from-primary/5 via-transparent to-transparent" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -138,7 +138,7 @@ export default function AboutPage() {
             title="Four principles,"
             accent="on every project."
           />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {[
               {
                 icon: Target,
@@ -224,7 +224,7 @@ export default function AboutPage() {
       <AboutByTheNumbers />
 
       {/* Section 5: Leadership — The Core Team */}
-      <section className="relative py-14 sm:py-20 overflow-hidden">
+      <section className="relative py-9 sm:py-9 lg:py-12.5 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-[120px]" />
           <div className="absolute -right-32 bottom-1/4 h-80 w-80 rounded-full bg-accent-2/10 blur-[120px]" />
@@ -238,7 +238,7 @@ export default function AboutPage() {
             className="text-left md:text-center"
           />
 
-          <div className="mt-16 relative">
+          <div className="mt-7 relative">
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch relative z-10">
               {[
                 {
@@ -370,9 +370,9 @@ export default function AboutPage() {
       </section>
 
       {/* Section 6: The Team — with image */}
-      <section className="py-14 sm:py-20 bg-surface/30">
+      <section className="py-9 sm:py-9 lg:py-12.5 bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <Reveal direction="left">
               <div className="relative aspect-4/3 rounded-3xl overflow-hidden border border-border-subtle bg-linear-to-br from-primary/5 to-transparent">
                 <Image
@@ -432,10 +432,10 @@ export default function AboutPage() {
       </section>
 
       {/* Section 7: Who We Work With — with image */}
-      <section className="py-14 sm:py-20 relative overflow-hidden">
+      <section className="py-9 sm:py-9 lg:py-12.5 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-radial from-primary/3 via-transparent to-transparent" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <Reveal direction="left" className="order-2 lg:order-1">
               <SectionHeader
                 eyebrow="Who We Work With"
@@ -499,7 +499,7 @@ export default function AboutPage() {
       <AboutFaq />
 
       {/* Section 9: Closing CTA — Original Boxed Layout Restored */}
-      <section className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
+      <section className="py-9 sm:py-9 lg:py-12.5 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
             src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1200&q=80"
@@ -512,7 +512,7 @@ export default function AboutPage() {
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
           <Reveal className="text-center max-w-4xl mx-auto">
-            <div className="max-w-4xl mx-auto bg-linear-to-b from-primary/5 to-surface/50 rounded-3xl border border-primary/10 p-8 sm:p-12 lg:p-16">
+            <div className="max-w-4xl mx-auto bg-linear-to-b from-primary/5 to-surface/50 rounded-3xl border border-primary/10 p-6 sm:p-12 lg:p-16">
               <p className="mx-auto inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
                 Ready When You Are
@@ -531,7 +531,7 @@ export default function AboutPage() {
 
               <AboutCTAButtons />
 
-              <p className="mt-8 text-sm text-muted/60">
+              <p className="mt-7 text-sm text-muted/60">
                 No sales pressure. Just a clear conversation about what's
                 possible.
               </p>

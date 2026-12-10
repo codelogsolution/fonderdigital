@@ -1,11 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  motion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import type { ProcessStep } from "@/config/site";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import SectionHeader from "@/components/sections/SectionHeader";
@@ -31,7 +27,11 @@ export default function ServiceJourney({
   });
 
   return (
-    <section ref={sectionRef} aria-labelledby="service-process" className="relative py-14 sm:py-20">
+    <section
+      ref={sectionRef}
+      aria-labelledby="service-process"
+      className="relative py-9 sm:py-9 lg:py-12.5"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           className="mb-12 max-w-3xl sm:mb-16"
@@ -48,7 +48,9 @@ export default function ServiceJourney({
               <div>
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
                   <span>Project path</span>
-                  <span className="font-mono">0{activeStep + 1} / 0{steps.length}</span>
+                  <span className="font-mono">
+                    0{activeStep + 1} / 0{steps.length}
+                  </span>
                 </div>
                 <div className="mt-8 flex gap-4">
                   <div className="relative w-px self-stretch overflow-hidden bg-border-subtle">
@@ -60,11 +62,18 @@ export default function ServiceJourney({
                   </div>
                   <ol className="space-y-5">
                     {steps.map((step, index) => (
-                      <li key={step.step} className="flex min-h-8 items-center gap-3">
-                        <span className={`font-mono text-[10px] transition-colors duration-300 ${index === activeStep ? "text-primary" : "text-muted/60"}`}>
+                      <li
+                        key={step.step}
+                        className="flex min-h-8 items-center gap-3"
+                      >
+                        <span
+                          className={`font-mono text-[10px] transition-colors duration-300 ${index === activeStep ? "text-primary" : "text-muted/60"}`}
+                        >
                           0{index + 1}
                         </span>
-                        <span className={`text-sm font-semibold transition-colors duration-300 ${index === activeStep ? "text-foreground" : "text-muted/70"}`}>
+                        <span
+                          className={`text-sm font-semibold transition-colors duration-300 ${index === activeStep ? "text-foreground" : "text-muted/70"}`}
+                        >
                           {step.step}
                         </span>
                       </li>
@@ -85,21 +94,37 @@ export default function ServiceJourney({
                   onViewportEnter={() => setActiveStep(index)}
                   viewport={{ amount: 0.35, margin: "-18% 0px -26% 0px" }}
                   initial={false}
-                  animate={{ y: reducedMotion ? 0 : activeStep === index ? -2 : 0 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  animate={{
+                    y: reducedMotion ? 0 : activeStep === index ? -2 : 0,
+                  }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.35,
+                    ease: [0.21, 0.47, 0.32, 0.98],
+                  }}
                   className={`relative min-h-56 overflow-hidden rounded-3xl border p-6 transition-[border-color,background-color,box-shadow] duration-300 sm:min-h-64 sm:p-8 lg:min-h-76 ${activeStep === index ? "border-primary/40 bg-surface shadow-[0_22px_60px_-42px_var(--primary-glow)]" : "border-border-subtle bg-surface/60"}`}
                 >
-                  <span aria-hidden className="pointer-events-none absolute -right-2 -top-8 font-display text-[10rem] font-black leading-none tracking-[-0.09em] text-foreground/[0.035] sm:text-[13rem]">
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-2 -top-8 font-display text-[10rem] font-black leading-none tracking-[-0.09em] text-foreground/[0.035] sm:text-[13rem]"
+                  >
                     0{index + 1}
                   </span>
                   <div className="relative flex h-full flex-col justify-between gap-10">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/25 font-mono text-xs font-bold text-primary">0{index + 1}</span>
-                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{step.step}</span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/25 font-mono text-xs font-bold text-primary">
+                        0{index + 1}
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                        {step.step}
+                      </span>
                     </div>
                     <div className="max-w-xl">
-                      <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{step.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{step.description}</p>
+                      <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                        {step.description}
+                      </p>
                     </div>
                   </div>
                 </motion.article>

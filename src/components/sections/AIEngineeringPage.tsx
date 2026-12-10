@@ -227,7 +227,7 @@ function PipelineSection() {
   return (
     <section
       id="rag-architecture"
-      className="relative isolate overflow-hidden border-y border-border-subtle py-20 sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden border-y border-border-subtle py-20 sm:py-9 lg:py-12.5"
     >
       <div
         aria-hidden="true"
@@ -354,7 +354,7 @@ function ChatbotWalkthrough() {
   const example = chatbotExamples[active];
 
   return (
-    <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
+    <section className="relative isolate overflow-hidden py-20 sm:py-9 lg:py-12.5">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"

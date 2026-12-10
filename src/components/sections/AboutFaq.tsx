@@ -43,13 +43,13 @@ export default function AboutFaq() {
   const id = useId();
 
   return (
-    <section className="relative overflow-hidden bg-surface/30 py-14 sm:py-20">
+    <section className="relative overflow-hidden bg-surface/30 py-9 sm:py-9 lg:py-12.5">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-[100px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16">
+        <div className="grid gap-9 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16">
           <Reveal direction="left">
             <div className="lg:sticky lg:top-28">
               <SectionHeader
@@ -58,7 +58,7 @@ export default function AboutFaq() {
                 accent="straight answers."
                 lede="Everything we're asked most often, before we start working together."
               />
-              <div className="mt-8 rounded-2xl border border-border-subtle bg-background/50 p-5">
+              <div className="mt-6 rounded-2xl border border-border-subtle bg-background/50 p-5">
                 <p className="text-sm font-semibold text-foreground">
                   Still curious about something?
                 </p>

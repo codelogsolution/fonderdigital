@@ -30,7 +30,7 @@ export default function Footer() {
             "radial-gradient(600px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--primary-soft), transparent 60%)",
         }}
       />
-      <div className="mx-auto max-w-7xl px-4 py-13 sm:px-5 lg:px-8 lg:py-16 lg:pb-9">
+      <div className="mx-auto max-w-7xl px-4 py-9 sm:px-4 lg:px-8 lg:py-16 lg:pb-9">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link
@@ -118,7 +118,7 @@ export default function Footer() {
             <p className="text-sm font-bold uppercase tracking-widest text-foreground">
               Newsletter
             </p>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-silver-gray">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-silver-gray">
               Want occasional notes on design, engineering, and growth? This
               opens an email draft so you can request updates.
             </p>
@@ -164,7 +164,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-8 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-8 sm:flex-row">
           <p className="text-sm text-silver-gray text-center">
             <Copyright />
           </p>

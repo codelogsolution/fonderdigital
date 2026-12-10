@@ -14,7 +14,7 @@ export default function ServicePreview({ slug }: { slug: string }) {
   return (
     <section
       aria-labelledby={`${slug}-previews`}
-      className="relative overflow-hidden py-14 sm:py-20"
+      className="relative overflow-hidden py-9 sm:py-9 lg:py-12.5"
     >
       <div
         aria-hidden

@@ -127,7 +127,7 @@ export function ShowcaseFallback({
   height?: number;
 }) {
   return (
-    <section aria-hidden="true" className="py-16 sm:py-20">
+    <section aria-hidden="true" className="py-14 sm:py-20 lg:py-12.5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto h-4 w-36 rounded-full bg-surface motion-safe:animate-pulse" />
         <div className="mx-auto mt-4 h-8 w-64 rounded-lg bg-surface motion-safe:animate-pulse" />
