@@ -8,6 +8,25 @@ const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 const logoUrl = "https://fonderdigital.com/images/fonderdigital-logo.svg";
 
+// Managed Postgres pools can go cold; without this cap a timed-out
+// connection hangs the route for ~20s before the driver errors out.
+const DB_TIMEOUT_MS = 6000;
+
+function withTimeout<T>(
+  promise: Promise<T>,
+  ms: number,
+  label: string,
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error(`${label} timed out after ${ms}ms`)),
+      ms,
+    );
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -29,19 +48,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const booking = await db.orm.public.Booking.create({
-      name,
-      email,
-      phone: phone || null,
-      service,
-      website: website || null,
-      message: message || null,
-      bookingDate: new Date(bookingDate),
-      duration: parseInt(duration),
-      status: "pending",
-    });
-
-    console.log("New strategy session scheduled:", booking);
+    let booking;
+    try {
+      booking = await withTimeout(
+        db.orm.public.Booking.create({
+          name,
+          email,
+          phone: phone || null,
+          service,
+          website: website || null,
+          message: message || null,
+          bookingDate: new Date(bookingDate),
+          duration: parseInt(duration),
+          status: "pending",
+        }),
+        DB_TIMEOUT_MS,
+        "booking save",
+      );
+      console.log("New strategy session scheduled:", booking);
+    } catch (dbError) {
+      const errMsg =
+        dbError instanceof Error ? dbError.message : String(dbError);
+      console.warn("DB save failed for booking, sending email anyway:", errMsg);
+      booking = null;
+    }
 
     if (resend) {
       try {
@@ -93,7 +123,7 @@ export async function POST(request: NextRequest) {
                     : ""
                 }
 
-                <p style="margin: 24px 0 4px 0; font-size: 12px; color: #aaa;">Booking ID: ${booking.id} · ${new Date().toLocaleString()}</p>
+                <p style="margin: 24px 0 4px 0; font-size: 12px; color: #aaa;">Booking ID: ${booking?.id ?? "N/A"} · ${new Date().toLocaleString()}</p>
               </div>
 
               <div style="border-top: 1px solid #f0ebe4; padding: 16px 32px; text-align: center; font-size: 12px; color: #999;">
@@ -136,7 +166,7 @@ export async function POST(request: NextRequest) {
               </div>
 
               <div style="border-top: 1px solid #f0ebe4; padding: 16px 32px; text-align: center; font-size: 11px; color: #ccc;">
-                Reference: ${booking.id}
+                Reference: ${booking?.id ?? "N/A"}
               </div>
             </div>
           `,
@@ -157,7 +187,7 @@ export async function POST(request: NextRequest) {
         success: true,
         message:
           "Strategic session request received. We will contact you shortly.",
-        bookingId: booking.id,
+        bookingId: booking?.id ?? null,
       },
       { status: 201 },
     );

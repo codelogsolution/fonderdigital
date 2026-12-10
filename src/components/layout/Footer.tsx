@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig, type SocialLink } from "@/config/site";
-import { InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { InstagramIcon, LinkedInIcon, FacebookIcon, XIcon } from "@/components/ui/BrandIcons";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 import BrandMark from "@/components/ui/BrandMark";
 import Copyright from "@/components/layout/Copyright";
@@ -11,12 +11,14 @@ const socialIcons: Record<
   SocialLink["icon"],
   ComponentType<{ className?: string }>
 > = {
-  linkedin: LinkedInIcon,
+  facebook: FacebookIcon,
   instagram: InstagramIcon,
+  x: XIcon,
+  linkedin: LinkedInIcon,
 };
 
 export default function Footer() {
-  const phoneDisplay = "+91 99000 14600";
+  const phoneDisplay = "+91 (990) 001-4600";
   const phoneTel = `tel:${siteConfig.whatsappNumber.replace(/\D/g, "")}`;
 
   return (
@@ -48,21 +50,20 @@ export default function Footer() {
             </p>
 
             {siteConfig.socials.length > 0 && (
-              <div className="mt-8 grid max-w-xs grid-cols-2 gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 {siteConfig.socials.map((social) => {
                   const Icon = socialIcons[social.icon];
+                  if (!Icon) return null;
                   return (
                     <a
                       key={social.label}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 rounded-xl border border-border-subtle bg-surface-2/60 px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_24px_var(--primary-soft)]"
+                      aria-label={social.label}
+                      className="group flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-surface-2/60 text-silver-gray transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-[0_8px_24px_var(--primary-soft)]"
                     >
-                      <Icon className="h-5 w-5 shrink-0 text-silver-gray transition-colors duration-300 group-hover:text-primary" />
-                      <span className="text-sm font-semibold transition-colors duration-300 group-hover:text-primary">
-                        {social.label}
-                      </span>
+                      <Icon className="h-5 w-5" />
                     </a>
                   );
                 })}

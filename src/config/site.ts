@@ -48,7 +48,24 @@ export const siteConfig = {
     { label: "Work", href: "/work" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
-  socials: [] as SocialLink[],
+  socials: [
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/fonderdigital",
+      icon: "facebook",
+    },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/fonderdigital",
+      icon: "instagram",
+    },
+    { label: "X", href: "https://x.com/fonderdigital", icon: "x" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/fonder-digital",
+      icon: "linkedin",
+    },
+  ] as SocialLink[],
   footerServices: [
     { label: "AI Development", href: "/services/ai-development" },
     { label: "Web Development", href: "/services/web-dev" },
@@ -63,7 +80,7 @@ export const siteConfig = {
 export type SocialLink = {
   label: string;
   href: string;
-  icon: "linkedin" | "instagram";
+  icon: "facebook" | "instagram" | "x" | "linkedin";
 };
 
 export type HeroSlide = {

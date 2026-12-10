@@ -14,7 +14,7 @@ export const metadata = createPageMetadata({
   path: "/contact",
 });
 
-const whatsappDigits = siteConfig.whatsappNumber.replace(/\D/g, "");
+const whatsappDigits = "91" + siteConfig.whatsappNumber.replace(/\D/g, "");
 const whatsappHref = `https://wa.me/${whatsappDigits}`;
 
 export default function ContactPage() {

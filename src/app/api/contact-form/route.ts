@@ -6,6 +6,25 @@ const resendApiKey = process.env.RESEND_API_KEY;
 const infoEmail = process.env.INFO_EMAIL || "info@fonderdigital.com";
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
+// Managed Postgres pools can go cold; without this cap a timed-out
+// connection hangs the route for ~20s before the driver errors out.
+const DB_TIMEOUT_MS = 6000;
+
+function withTimeout<T>(
+  promise: Promise<T>,
+  ms: number,
+  label: string,
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error(`${label} timed out after ${ms}ms`)),
+      ms,
+    );
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -21,14 +40,18 @@ export async function POST(request: NextRequest) {
     // Save inquiry to database
     let inquiry;
     try {
-      inquiry = await db.orm.public.ContactInquiry.create({
-        name,
-        email,
-        phone: phone || null,
-        service,
-        website: website || null,
-        message,
-      });
+      inquiry = await withTimeout(
+        db.orm.public.ContactInquiry.create({
+          name,
+          email,
+          phone: phone || null,
+          service,
+          website: website || null,
+          message,
+        }),
+        DB_TIMEOUT_MS,
+        "inquiry save",
+      );
       console.log("New project inquiry submitted to DB:", inquiry.id);
     } catch (dbError) {
       const errMsg =
