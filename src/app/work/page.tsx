@@ -35,7 +35,10 @@ export default function WorkPage() {
       <WorkPortfolio />
       <WorkHighlights />
       <DeliveryShowcase />
-      <CallToAction secondaryLabel="View Our Services" secondaryHref="/services" />
+      <CallToAction
+        secondaryLabel="Get a free Quote"
+        secondaryHref="/services"
+      />
     </>
   );
 }

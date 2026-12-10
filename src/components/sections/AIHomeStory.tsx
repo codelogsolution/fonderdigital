@@ -222,7 +222,7 @@ export default function AIHomeStory() {
   return (
     <section
       id="ai-workflow"
-      className="relative isolate overflow-hidden border-t border-border-subtle py-5 sm:py-10"
+      className="relative isolate overflow-hidden border-t border-border-subtle py-9 sm:py-10 lg:py-[50px]"
     >
       <div
         aria-hidden="true"
@@ -231,7 +231,7 @@ export default function AIHomeStory() {
         <div className="absolute -right-48 top-1/2 h-128 w-lg -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[120px]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 md:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 md:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-6 lg:px-8">
         <Reveal direction="left" className="relative z-30">
           <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
             <span aria-hidden="true" className="h-px w-7 bg-primary/55" />

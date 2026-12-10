@@ -343,7 +343,7 @@ export default function WhyFonder() {
     <section
       id="why-fonder"
       aria-labelledby="why-fonder-heading"
-      className="relative isolate overflow-hidden py-14 sm:py-20"
+      className="relative isolate overflow-hidden py-9 sm:py-20 lg:py-[50px]"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-dots opacity-[0.06] mask-[radial-gradient(ellipse_at_center,black,transparent_72%)]" />

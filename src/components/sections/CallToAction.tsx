@@ -15,7 +15,7 @@ import SectionHeader from "@/components/sections/SectionHeader";
 import { ScheduleMeetingModal } from "@/components/booking/ScheduleMeetingModal";
 
 export default function CallToAction({
-  secondaryLabel = "View Our Work",
+  secondaryLabel = "Get a free Quote",
   secondaryHref = "/work",
   variant = "full",
 }: {
@@ -52,7 +52,10 @@ export default function CallToAction({
 
   return (
     <>
-      <section id="contact" className={`relative ${isBoxed ? "py-14 sm:py-20" : "py-12 sm:py-16"}`}>
+      <section
+        id="contact"
+        className={`relative ${isBoxed ? "py-10 sm:py-20 lg:py-[50px]" : "py-10 sm:py-16 lg:py-[50px]"}`}
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div style={{ perspective: 1600 }}>
@@ -62,7 +65,9 @@ export default function CallToAction({
                 onPointerLeave={resetPointer}
                 style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
                 className={`relative isolate overflow-hidden rounded-4xl border border-border-subtle bg-surface px-6 py-16 text-center sm:px-16 sm:py-24 ${
-                  isBoxed ? "bg-linear-to-b from-primary/5 to-surface/50 border-primary/10" : ""
+                  isBoxed
+                    ? "bg-linear-to-b from-primary/5 to-surface/50 border-primary/10"
+                    : ""
                 }`}
               >
                 <div className="absolute inset-0 -z-10 bg-grid opacity-50" />
@@ -92,18 +97,16 @@ export default function CallToAction({
                     lede="Book a free 30-minute discovery call. Come with an idea, a half-built product, or a problem. Leave with a clear plan — and an honest answer on whether we're the right fit for it."
                   />
                   <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                    <Button
-                      onClick={() => setIsModalOpen(true)}
-                      size="lg"
-                    >
-                      Reserve Your Slot <ArrowRight className="h-5 w-5" />
+                    <Button onClick={() => setIsModalOpen(true)} size="lg">
+                      Talk to us <ArrowRight className="h-5 w-5" />
                     </Button>
                     <Button href={secondaryHref} variant="outline" size="lg">
                       {secondaryLabel}
                     </Button>
                   </div>
                   <p className="mt-8 text-sm text-muted/60">
-                    No sales pressure. Just a clear conversation about what's possible.
+                    No sales pressure. Just a clear conversation about what's
+                    possible.
                   </p>
                 </motion.div>
               </motion.div>

@@ -2,12 +2,7 @@
 
 import { useRef, useState, useEffect, type CSSProperties } from "react";
 import { motion, useInView } from "framer-motion";
-import {
-  Globe2,
-  FolderKanban,
-  Layers,
-  MapPin,
-} from "lucide-react";
+import { Globe2, FolderKanban, Layers, MapPin } from "lucide-react";
 
 const SECTION_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -178,7 +173,7 @@ export default function ProvenResults() {
       onPointerMove={handlePointerMove}
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
-      className="band-dark relative isolate overflow-hidden pb-12 lg:pb-12 py-8 lg:py-15"
+      className="band-dark relative isolate overflow-hidden py-9 lg:py-12.5"
     >
       {/* Background decor */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -221,7 +216,7 @@ export default function ProvenResults() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1, ease: SECTION_EASE }}
-              className="mt-4 max-w-lg text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
+              className="mt-4 max-w-lg text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-5xl"
             >
               Trusted by growing businesses
               <span className="block bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent md:pt-2">

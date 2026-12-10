@@ -1,11 +1,18 @@
 import {
+  Bot,
+  Code,
   Compass,
+  FileText,
   Flame,
   LayoutTemplate,
   MonitorSmartphone,
+  Palette,
   PenTool,
   Radio,
+  Sparkles,
+  TrendingUp,
   Type,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -21,7 +28,6 @@ export const serviceAreas = [
   { city: "Manchester", region: "England", country: "United Kingdom" },
   { city: "Birmingham", region: "England", country: "United Kingdom" },
 ] as const;
-
 
 export const siteConfig = {
   name: "Fonder Digital",
@@ -187,13 +193,78 @@ export const heroServices: { label: string; href: string; icon: LucideIcon }[] =
       href: "/services/ai-development",
       icon: Flame,
     },
-    { label: "Web Development", href: "/services/web-dev", icon: LayoutTemplate },
-    { label: "App Development", href: "/services/app-dev", icon: MonitorSmartphone },
+    {
+      label: "Web Development",
+      href: "/services/web-dev",
+      icon: LayoutTemplate,
+    },
+    {
+      label: "App Development",
+      href: "/services/app-dev",
+      icon: MonitorSmartphone,
+    },
     { label: "SEO", href: "/services/seo", icon: Compass },
     { label: "Social Marketing", href: "/services/marketing", icon: Radio },
     { label: "Branding", href: "/services/branding", icon: PenTool },
     { label: "Content Writing", href: "/services/content", icon: Type },
   ];
+
+/* Full service list for the hero's bottom tag rail (banner). Each tag
+   links to the service page it belongs to. */
+export const heroRailServices: {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}[] = [
+  { label: "AI Development", href: "/services/ai-development", icon: Flame },
+  {
+    label: "Generative AI Development",
+    href: "/services/ai-development",
+    icon: Sparkles,
+  },
+  {
+    label: "Agentic AI Development",
+    href: "/services/ai-development",
+    icon: Bot,
+  },
+  {
+    label: "AI Automation and Integration",
+    href: "/services/ai-development",
+    icon: Zap,
+  },
+  {
+    label: "Custom Software Development",
+    href: "/services/web-dev",
+    icon: Code,
+  },
+  { label: "SEO & Growth", href: "/services/seo", icon: Compass },
+  {
+    label: "Web Application Development",
+    href: "/services/web-dev",
+    icon: LayoutTemplate,
+  },
+  {
+    label: "Mobile App Development",
+    href: "/services/app-dev",
+    icon: MonitorSmartphone,
+  },
+  {
+    label: "Content and Copywriting",
+    href: "/services/content",
+    icon: FileText,
+  },
+  { label: "Social Media Marketing", href: "/services/marketing", icon: Radio },
+  {
+    label: "Performance Marketing",
+    href: "/services/marketing",
+    icon: TrendingUp,
+  },
+  {
+    label: "UI/UX and Product Design",
+    href: "/services/branding",
+    icon: Palette,
+  },
+];
 
 export type ProcessStep = { step: string; title: string; description: string };
 
@@ -1040,7 +1111,8 @@ export const caseStudies: CaseStudy[] = [
       "Next.js",
       "TypeScript",
     ],
-    thumbnail: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+    thumbnail:
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80",
       "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80",
@@ -1083,7 +1155,8 @@ export const caseStudies: CaseStudy[] = [
       "Tailwind CSS",
       "Vercel",
     ],
-    thumbnail: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
+    thumbnail:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80",
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
@@ -1129,12 +1202,14 @@ export const caseStudies: CaseStudy[] = [
       "Firebase / Supabase",
       "Node.js Backend",
     ],
-    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80",
+    thumbnail:
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80",
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
     ],
-    liveUrl: "https://play.google.com/store/apps/details?id=com.goodmove&hl=en_IN",
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=com.goodmove&hl=en_IN",
   },
   {
     client: "Internal & Client Projects",
@@ -1176,7 +1251,8 @@ export const caseStudies: CaseStudy[] = [
       "Docker",
       "GitHub Actions",
     ],
-    thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    thumbnail:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",

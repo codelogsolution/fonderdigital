@@ -113,7 +113,7 @@ export default function MarqueeStrip() {
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
       aria-label="Services marquee"
-      className="band-dark relative isolate overflow-x-clip border-y border-border-subtle select-none py-9 sm:py-11"
+      className="band-dark relative isolate overflow-x-clip border-y border-border-subtle select-none py-5 sm:py-9"
     >
       {/* Atmospheric background — mouse-tracking glow + ambient orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -161,7 +161,7 @@ export default function MarqueeStrip() {
         <Row items={rowA} />
       </motion.div>
 
-      <motion.div style={{ y: rowBY }} className="mt-5 flex flex-col sm:mt-7">
+      <motion.div style={{ y: rowBY }} className="mt-2 flex flex-col sm:mt-7">
         <Row items={rowB} reverse />
       </motion.div>
     </section>

@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import Reveal from "@/components/motion/Reveal";
 import Tilt3D from "@/components/motion/Tilt3D";
 import HeroPreview from "@/components/sections/HeroPreview";
-import SectionHeader from "@/components/sections/SectionHeader";
 import { heroSlides } from "@/config/site";
 
 const ROTATE_MS = 7000;
@@ -31,14 +30,15 @@ export default function HomeShowcase() {
 
   const go = (direction: 1 | -1) => {
     setActive(
-      (current) => (current + direction + heroSlides.length) % heroSlides.length,
+      (current) =>
+        (current + direction + heroSlides.length) % heroSlides.length,
     );
   };
 
   return (
     <section
       aria-labelledby="home-showcase"
-      className="relative overflow-hidden py-6 sm:py-8 pb-3 sm:pb-6 lg:py-12 lg:pb-8"
+      className="relative overflow-hidden py-9 sm:py-8 sm:pb-6 lg:py-12.5"
     >
       <div
         aria-hidden
@@ -50,14 +50,16 @@ export default function HomeShowcase() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                What We Build
+                What we build
               </span>
               <h2
                 id="home-showcase"
                 className="mt-5 text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] lg:text-5xl"
               >
                 Websites, apps, and AI&nbsp;
-                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">— built as one product.</span>
+                <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
+                  — built as one product.
+                </span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
@@ -67,7 +69,6 @@ export default function HomeShowcase() {
           </div>
         </Reveal>
         <div className="mt-7 grid gap-6 sm:mt-9 sm:gap-8 lg:mt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-
           <div className="flex min-w-0 flex-col lg:self-start gap-4">
             <div className="group inline-flex items-center">
               <slide.icon className="h-3.5 w-3.5 text-primary-accessible" />
@@ -86,9 +87,11 @@ export default function HomeShowcase() {
                       ? { transition: { duration: 0.18 } }
                       : { y: -12, transition: { duration: 0.18 } }
                   }
-                  transition={{ duration: SWAP_S, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  transition={{
+                    duration: SWAP_S,
+                    ease: [0.21, 0.47, 0.32, 0.98],
+                  }}
                 >
-
                   <h3 className="first-letter:uppercase text-1xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
                     {slide.long}{" "}
                     <span className="text-muted-accessible">
@@ -99,10 +102,18 @@ export default function HomeShowcase() {
                     {slide.blurb}
                   </p>
                   <p className="mt-4 text-sm font-semibold">
-                    <span className="text-primary-accessible">{slide.stat}</span>{" "}
-                    <span className="font-normal text-muted-accessible">{slide.caption}</span>
+                    <span className="text-primary-accessible">
+                      {slide.stat}
+                    </span>{" "}
+                    <span className="font-normal text-muted-accessible">
+                      {slide.caption}
+                    </span>
                   </p>
-                  <div className="mt-6 flex gap-1.5" role="group" aria-label="Choose a service preview">
+                  <div
+                    className="mt-6 flex gap-1.5"
+                    role="group"
+                    aria-label="Choose a service preview"
+                  >
                     {heroSlides.map((item, index) => (
                       <button
                         type="button"
@@ -118,11 +129,15 @@ export default function HomeShowcase() {
                               className="home-showcase-progress block h-full rounded-full bg-primary"
                               style={{
                                 animationDuration: `${ROTATE_MS}ms`,
-                                animationPlayState: prefersReducedMotion ? "paused" : "running",
+                                animationPlayState: prefersReducedMotion
+                                  ? "paused"
+                                  : "running",
                               }}
                             />
                           )}
-                          {index < active && <span className="block h-full w-full bg-primary/40" />}
+                          {index < active && (
+                            <span className="block h-full w-full bg-primary/40" />
+                          )}
                         </span>
                       </button>
                     ))}
@@ -141,7 +156,8 @@ export default function HomeShowcase() {
               </Link>
               <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-background/65 py-1 pl-3 pr-1.5">
                 <span className="min-w-14 text-center font-mono text-[11px] text-muted-accessible">
-                  {String(active + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
+                  {String(active + 1).padStart(2, "0")} /{" "}
+                  {String(heroSlides.length).padStart(2, "0")}
                 </span>
                 <button
                   type="button"
@@ -163,7 +179,10 @@ export default function HomeShowcase() {
             </div>
           </div>
 
-          <Reveal delay={0.1} className="mx-auto w-full min-w-0 max-w-100 lg:max-w-112.5 lg:-translate-y-7">
+          <Reveal
+            delay={0.1}
+            className="mx-auto w-full min-w-0 max-w-100 lg:max-w-112.5 lg:-translate-y-7"
+          >
             <Tilt3D className="relative" max={6} rounded="rounded-3xl">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -171,19 +190,24 @@ export default function HomeShowcase() {
                   initial={prefersReducedMotion ? false : { scale: 0.98 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0.99, transition: { duration: 0.18 } }}
-                  transition={{ duration: SWAP_S, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  transition={{
+                    duration: SWAP_S,
+                    ease: [0.21, 0.47, 0.32, 0.98],
+                  }}
                 >
                   <HeroPreview slide={active % heroSlides.length} />
                 </motion.div>
               </AnimatePresence>
               <p className="mt-3 w-full truncate text-center text-[11px] text-muted">
-                Live preview of what we build
-                <span className="hidden sm:inline"> · heading opens {slide.service}</span>
+                Live preview of What we build
+                <span className="hidden sm:inline">
+                  {" "}
+                  · heading opens {slide.service}
+                </span>
               </p>
             </Tilt3D>
           </Reveal>
         </div>
-
       </div>
     </section>
   );

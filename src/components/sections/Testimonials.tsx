@@ -220,9 +220,9 @@ export default function Testimonials() {
   const isPreview = testimonials.length === 0;
   const reviews = isPreview ? previewReviews : testimonials;
   const total = reviews.length;
-  const average =
-    reviews.reduce((sum, review) => sum + (review.rating ?? 0), 0) /
-    Math.max(total, 1);
+  // const average =
+  //   reviews.reduce((sum, review) => sum + (review.rating ?? 0), 0) /
+  //   Math.max(total, 1);
 
   useEffect(() => {
     const updateVisibleCount = () => {
@@ -267,7 +267,7 @@ export default function Testimonials() {
         setIsSpotlit(true);
       }}
       onPointerLeave={() => setIsSpotlit(false)}
-      className="band-dark relative isolate overflow-hidden border-y border-border-subtle py-8 sm:py-10 lg:py-12"
+      className="band-dark relative isolate overflow-hidden border-y border-border-subtle py-9 sm:py-10 lg:py-[50px]"
     >
       <div
         aria-hidden="true"
@@ -292,7 +292,7 @@ export default function Testimonials() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
+            <div className="max-w-5xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/60" />
                 Client perspectives
@@ -301,18 +301,18 @@ export default function Testimonials() {
                 id="testimonials-heading"
                 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-foreground lg:text-5xl"
               >
-                Good work, told{" "}
+                Trusted by{" "}
                 <span className="bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
-                  in their words.
+                  Founders & Businesses worldwide
                 </span>
               </h2>
             </div>
-            <div className="flex items-center gap-3">
+            {/* <div className="flex items-center gap-3">
               <StarPill rating={average} size="md" />
               <span className="text-xs font-semibold text-muted-accessible">
                 {average.toFixed(1)} avg · {total} reviews
               </span>
-            </div>
+            </div> */}
           </div>
         </Reveal>
 

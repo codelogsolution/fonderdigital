@@ -3,7 +3,13 @@
 import Image from "next/image";
 import Reveal from "@/components/motion/Reveal";
 import { caseStudies, type CaseStudy } from "@/config/site";
-import { ExternalLink, LayoutDashboard, BotMessageSquare, Globe, Smartphone } from "lucide-react";
+import {
+  ExternalLink,
+  LayoutDashboard,
+  BotMessageSquare,
+  Globe,
+  Smartphone,
+} from "lucide-react";
 import Link from "next/link";
 
 const highlights: {
@@ -13,38 +19,51 @@ const highlights: {
   reverse: boolean;
 }[] = [
   {
-    study: caseStudies.find(s => s.client === "Yugibaba Health")!,
+    study: caseStudies.find((s) => s.client === "Yugibaba Health")!,
     icon: Globe,
     category: "Website",
     reverse: false,
   },
   {
-    study: caseStudies.find(s => s.client === "GoodMove")!,
+    study: caseStudies.find((s) => s.client === "GoodMove")!,
     icon: Smartphone,
     category: "Mobile App",
     reverse: true,
   },
   {
-    study: caseStudies.find(s => s.client === "Internal & Client Projects")!,
+    study: caseStudies.find((s) => s.client === "Internal & Client Projects")!,
     icon: LayoutDashboard,
     category: "Dashboard & Backend",
     reverse: false,
   },
   {
-    study: caseStudies.find(s => s.client === "Enterprise Client")!,
+    study: caseStudies.find((s) => s.client === "Enterprise Client")!,
     icon: BotMessageSquare,
     category: "AI Chat Assistant",
     reverse: true,
   },
 ];
 
-function HighlightCard({ highlight, index }: { highlight: typeof highlights[0]; index: number }) {
+function HighlightCard({
+  highlight,
+  index,
+}: {
+  highlight: (typeof highlights)[0];
+  index: number;
+}) {
   const { study, icon: Icon, category, reverse } = highlight;
   const imageUrl = study.gallery?.[0] ?? study.thumbnail!;
 
   return (
-    <Reveal key={study.client} direction={reverse ? "right" : "left"} delay={index * 0.06}>
-      <section aria-labelledby={`highlight-${index}`} className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+    <Reveal
+      key={study.client}
+      direction={reverse ? "right" : "left"}
+      delay={index * 0.06}
+    >
+      <section
+        aria-labelledby={`highlight-${index}`}
+        className="relative overflow-hidden py-9 sm:py-24 lg:py-28"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             className={`grid gap-10 lg:gap-16 items-start ${reverse ? "lg:grid-cols-[1fr_1.1fr]" : "lg:grid-cols-[1.1fr_1fr]"} lg:items-center`}
@@ -82,7 +101,9 @@ function HighlightCard({ highlight, index }: { highlight: typeof highlights[0]; 
             </div>
 
             {/* Content Column */}
-            <div className={`relative ${reverse ? "lg:order-1" : "lg:order-2"}`}>
+            <div
+              className={`relative ${reverse ? "lg:order-1" : "lg:order-2"}`}
+            >
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-primary">
                 <span aria-hidden className="h-px w-6 bg-primary/55" />
                 {index + 1}. {category}
@@ -149,10 +170,7 @@ function HighlightCard({ highlight, index }: { highlight: typeof highlights[0]; 
 
         {/* Divider between sections (except last) */}
         {index < highlights.length - 1 && (
-          <div
-            aria-hidden
-            className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-          >
+          <div aria-hidden className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
           </div>
         )}
@@ -165,7 +183,11 @@ export default function WorkHighlights() {
   return (
     <>
       {highlights.map((highlight, index) => (
-        <HighlightCard key={highlight.study.client} highlight={highlight} index={index} />
+        <HighlightCard
+          key={highlight.study.client}
+          highlight={highlight}
+          index={index}
+        />
       ))}
     </>
   );

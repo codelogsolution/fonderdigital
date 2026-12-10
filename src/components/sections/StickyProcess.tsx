@@ -362,7 +362,7 @@ export default function StickyProcess() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative isolate overflow-x-clip border-y border-border-subtle py-6 sm:py-8 lg:py-10"
+      className="relative isolate overflow-x-clip border-y border-border-subtle py-9 sm:py-9 lg:py-[50px]"
     >
       <div
         aria-hidden="true"
@@ -377,8 +377,8 @@ export default function StickyProcess() {
           <div className="flex flex-col gap-6 border-border-subtle pb-1 sm:flex-row sm:items-end sm:justify-between sm:pb-4">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />
-                A clear way to work
+                <span aria-hidden="true" className="h-px w-7 bg-primary/55" />A
+                clear way to work
               </span>
               <h2
                 id="process-heading"
@@ -417,7 +417,10 @@ export default function StickyProcess() {
 
                     <div className="flex items-center gap-4">
                       <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-surface shadow-[0_8px_20px_-10px_var(--primary-glow-strong)]">
-                        <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                        <Icon
+                          className="h-5 w-5 text-primary"
+                          aria-hidden="true"
+                        />
                         <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
                           0{index + 1}
                         </span>
@@ -443,7 +446,10 @@ export default function StickyProcess() {
                       {/* Checkpoints in mobile */}
                       <ul className="mt-5 grid gap-2">
                         {phase.checkpoints.map((checkpoint) => (
-                          <li key={checkpoint} className="flex items-start gap-2 text-xs text-foreground/80">
+                          <li
+                            key={checkpoint}
+                            className="flex items-start gap-2 text-xs text-foreground/80"
+                          >
                             <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary/70" />
                             <span>{checkpoint}</span>
                           </li>

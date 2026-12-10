@@ -136,7 +136,7 @@ export default function WorkPortfolio() {
     <>
       <section
         aria-labelledby="work-feature"
-        className="relative isolate overflow-hidden py-12 sm:py-18"
+        className="relative isolate overflow-hidden py-9 sm:py-18"
       >
         <div
           aria-hidden
@@ -162,8 +162,8 @@ export default function WorkPortfolio() {
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
               From AI assistants and e-commerce storefronts to mobile apps and
-              production backends — a look at the products we&apos;ve
-              delivered end to end, and the stack behind them.
+              production backends — a look at the products we&apos;ve delivered
+              end to end, and the stack behind them.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {[
@@ -217,10 +217,10 @@ export default function WorkPortfolio() {
 
       <section
         aria-labelledby="capabilities-heading"
-        className="relative overflow-hidden py-14 sm:py-20"
+        className="relative overflow-hidden py-9 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid gap-6 border-border-subtle pt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal className="grid gap-6 border-border-subtle lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 <span aria-hidden className="h-px w-7 bg-primary/55" />

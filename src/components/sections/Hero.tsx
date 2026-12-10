@@ -9,7 +9,7 @@ import SplitText from "@/components/motion/SplitText";
 import RotatingText from "@/components/motion/RotatingText";
 import HeroStage from "@/components/sections/hero/HeroStage";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
-import { heroServices, heroSlides } from "@/config/site";
+import { heroRailServices, heroSlides } from "@/config/site";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const heroWords = [
@@ -112,11 +112,11 @@ export default function Hero() {
             className="hero-cta mt-9 flex flex-wrap items-center gap-3"
           >
             <Button href="/contact" size="lg" className="btn-shine">
-              Discuss Your Project
+              Discuss your project
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button href="/services" variant="outline" size="lg">
-              What We Build
+              What we build
             </Button>
           </motion.div>
 
@@ -152,20 +152,21 @@ export default function Hero() {
         />
       </div>
 
-      <div className="hero-rail mx-auto w-full max-w-7xl shrink-0 px-4 pb-8 sm:px-6 lg:px-8 lg:pb-10 lg:pr-24">
+      <div className="hero-rail mx-auto w-full max-w-8xl shrink-0 px-4 pb-8 sm:px-6 lg:px-8 lg:pb-6 lg:pr-24">
         <div className="flex flex-col gap-6 border-t border-border-subtle pt-6 pb-3 lg:flex-row lg:items-center lg:justify-between">
-          <ul className="flex flex-wrap gap-2">
-            {heroServices.map((service, i) => (
+          <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            {heroRailServices.map((service, i) => (
               <motion.li
                 key={service.label}
                 initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.05, ease: EASE }}
+                className="flex"
               >
                 <Link
                   href={service.href}
-                  className="group inline-flex items-center gap-2 rounded-full border border-border-subtle bg-background/70 px-3.5 py-2 text-xs font-semibold text-muted backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-[0_10px_24px_-14px_rgba(180,83,9,0.35)]"
+                  className="group inline-flex w-full items-center gap-1.5 rounded-full border border-border-subtle bg-background/70 px-2.5 py-1.5 text-[10px] font-semibold text-muted backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-[0_10px_24px_-14px_rgba(180,83,9,0.35)] sm:gap-2 sm:w-auto sm:px-3.5 sm:py-2 sm:text-xs"
                 >
                   <service.icon className="h-3.5 w-3.5" />
                   {service.label}
