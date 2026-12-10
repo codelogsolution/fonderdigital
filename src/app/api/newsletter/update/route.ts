@@ -97,7 +97,7 @@ export async function PATCH(request: NextRequest) {
 `;
 
         await resend.emails.send({
-          from: "Fonder Digital <onboarding@resend.dev>",
+          from: "Fonder Digital <info@fonderdigital.com>",
           to: [email],
           subject: `${subscribed ? "Welcome" : "Goodbye"} — Fonder Digital Newsletter`,
           html: emailContent,
