@@ -54,6 +54,11 @@
   --primary-glow-strong: rgba(180, 83, 9, 0.65);
   --accent-2: #c2410c;
   --accent-2-soft: rgba(194, 65, 12, 0.1);
+
+  --card-visual-bg: #1c130c;
+  --card-visual-ink: #f4ede6;
+  --card-visual-muted: rgba(244, 237, 230, 0.68);
+  --card-visual-chip: rgba(244, 237, 230, 0.1);
 }
 
 [data-theme="azure"] {
@@ -77,6 +82,11 @@
   --primary-glow-strong: rgba(2, 132, 199, 0.62);
   --accent-2: #0891b2;
   --accent-2-soft: rgba(8, 145, 178, 0.1);
+
+  --card-visual-bg: #0b1e2e;
+  --card-visual-ink: #e6f0f8;
+  --card-visual-muted: rgba(230, 240, 248, 0.7);
+  --card-visual-chip: rgba(230, 240, 248, 0.1);
 }
 
 [data-theme="noir"] {
@@ -100,6 +110,11 @@
 
   --accent-2: #22d3ee;
   --accent-2-soft: rgba(34, 211, 238, 0.14);
+
+  --card-visual-bg: #101018;
+  --card-visual-ink: #f0f0f4;
+  --card-visual-muted: rgba(240, 240, 244, 0.65);
+  --card-visual-chip: rgba(240, 240, 244, 0.1);
 }
 
 .band-dark {
@@ -1005,6 +1020,54 @@ h6 {
 
 @media (prefers-reduced-motion: reduce) {
   .case-reel {
+    animation: none;
+  }
+}
+
+/* Why Fonder cards — a "running" copper border: a comet of theme color that
+   rotates around all four sides on desktop hover. Registering the angle as a
+   real <angle> property lets the rotation interpolate smoothly. When
+   @property is unsupported it degrades to a static (but still themed) comet. */
+@property --whyfonder-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes whyfonder-border-spin {
+  to {
+    --whyfonder-angle: 360deg;
+  }
+}
+
+.whyfonder-running-border {
+  --whyfonder-angle: 0deg;
+  background: conic-gradient(
+    from var(--whyfonder-angle),
+    transparent 0deg,
+    transparent 248deg,
+    var(--primary) 320deg,
+    var(--primary-on-dark) 360deg
+  );
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: whyfonder-border-spin 2.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.group:hover .whyfonder-running-border {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whyfonder-running-border {
     animation: none;
   }
 }

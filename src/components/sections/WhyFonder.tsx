@@ -289,20 +289,23 @@ function ValueCard({
       whileHover={{ y: -4 }}
       whileTap={{ y: 0 }}
     >
-      <div className="relative flex h-full flex-col rounded-3xl border border-primary/15 bg-surface overflow-hidden transition-all duration-300 group-hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)] sm:border-border-subtle">
+      <div className="relative flex h-full flex-col rounded-3xl bg-surface overflow-hidden transition-all duration-300 group-hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)]">
         {/* Mobile-only gradient accent ribbon along the card's top edge */}
         <span
           aria-hidden
-          className={`absolute inset-x-0 top-0 h-0.5 bg-linear-to-r sm:hidden ${CARD_ACCENT[num]}`}
+          className={`absolute inset-x-0 top-0 z-40 h-0.5 bg-linear-to-r lg:hidden ${CARD_ACCENT[num]}`}
         />
-        {/* Image section - upper 40% with UI graphic as base, and background image fading in on hover */}
-        <div className="relative h-[40%] min-h-50 sm:min-h-55 bg-linear-to-br from-surface via-surface/30 to-surface overflow-hidden shrink-0">
-          {/* Default UI Graphic (Always visible and fully sharp) */}
-          <div className="absolute inset-0 z-10">
+        {/* Image section - upper 40% (z-30 + 4px overlap onto the content
+            section so the running/static border's top edge hides seamlessly
+            behind the dark panel instead of leaving a faint gap) */}
+        <div className="relative z-30 -mb-1 h-[40%] min-h-50 sm:min-h-55 overflow-hidden shrink-0 bg-(--card-visual-bg)">
+          <div
+            aria-hidden
+            className="absolute inset-0 z-0 bg-linear-to-br from-(--card-visual-bg) to-(--card-visual-chip)/20"
+          />
+          <div className="absolute inset-0 z-10 [&_text]:fill-(--card-visual-ink)! [&_path]:stroke-(--card-visual-ink)! [&_rect]:stroke-(--card-visual-ink)!">
             <Visual />
           </div>
-
-          {/* Background Real-World Photo (Fades in very softly on hover, covered by a 95% surface backdrop so content is 100% sharp and readable) */}
           <div className="absolute inset-0 z-0 overflow-hidden">
             <Image
               src={bgImage}
@@ -311,24 +314,32 @@ function ValueCard({
               sizes="(min-width:1024px) 33vw, 100vw"
               className="object-cover scale-105 opacity-10 group-hover:opacity-30 group-hover:scale-100 transition-all duration-700 ease-[0.16,1,0.3,1]"
             />
-            {/* Surface backdrop balances photo visibility with content legibility — photo remains visible, text stays sharp and readable */}
-            <div className="absolute inset-0 bg-surface/80 group-hover:opacity-60 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-(--card-visual-bg)/80 group-hover:opacity-60 transition-opacity duration-500" />
           </div>
         </div>
 
-        {/* Content section - lower 60% */}
+        {/* Content section - lower 60% with the border attached here */}
         <div className="relative flex-1 flex flex-col p-6 sm:p-8 lg:p-8 min-h-75">
+          {/* Desktop: running border (left + right + bottom, top edge hidden behind dark panel) */}
+          <span
+            aria-hidden
+            className="whyfonder-running-border pointer-events-none absolute inset-0 z-20 hidden rounded-b-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block"
+          />
+          {/* Mobile: static border (left + right + bottom, top edge hidden behind dark panel) */}
+          <span
+            aria-hidden
+            className="absolute inset-0 z-20 rounded-b-3xl border-x border-b border-primary/40 lg:hidden"
+          />
+
           <div className="flex items-center justify-between">
             <span className="font-mono text-3xl font-black leading-none text-primary/10">
               {num}
             </span>
             <div className="w-10 h-px bg-linear-to-r from-primary/30 via-primary to-transparent rounded-full" />
           </div>
-
           <h3 className="mt-5 text-xl sm:text-2xl font-extrabold tracking-tight text-foreground leading-tight">
             {title}
           </h3>
-
           <p className="mt-3 text-base leading-relaxed text-muted flex-1">
             {copy}
           </p>
