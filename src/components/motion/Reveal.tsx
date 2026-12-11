@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 type RevealProps = {
@@ -8,6 +8,7 @@ type RevealProps = {
   delay?: number;
   className?: string;
   direction?: "up" | "left" | "right";
+  style?: CSSProperties;
 };
 
 export default function Reveal({
@@ -15,6 +16,7 @@ export default function Reveal({
   delay = 0,
   className,
   direction = "up",
+  style,
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotionSafe();
   const offset = direction === "left" ? -20 : direction === "right" ? 20 : 0;
@@ -22,6 +24,7 @@ export default function Reveal({
   return (
     <motion.div
       className={className}
+      style={style}
       initial={
         prefersReducedMotion
           ? false

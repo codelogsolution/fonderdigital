@@ -15,13 +15,13 @@ const stats = [
     accent: "primary",
   },
   {
-    value: "4",
-    label: "Countries served — India, USA, UK, Canada",
+    value: "7",
+    label: "Countries served — India, USA, UK, Canada & more",
     icon: Globe,
     accent: "primary",
   },
   {
-    value: "10",
+    value: "17",
     label: "Senior designers & engineers",
     icon: Users,
     accent: "primary",
@@ -165,7 +165,7 @@ function StatCardDesktop({
         </div>
 
         {/* Label */}
-        <p className="text-sm font-medium leading-snug text-muted/80 max-w-70">
+        <p className="text-sm font-medium leading-snug text-muted/80 max-w-85">
           {stat.label}
         </p>
 

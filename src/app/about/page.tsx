@@ -238,7 +238,7 @@ export default function AboutPage() {
             className="text-left md:text-center"
           />
 
-          <div className="mt-7 relative">
+          <div className="mt-5 relative">
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch relative z-10">
               {[
                 {

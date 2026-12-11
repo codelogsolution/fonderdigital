@@ -6,8 +6,6 @@ const resendApiKey = process.env.RESEND_API_KEY;
 const infoEmail = process.env.INFO_EMAIL || "info@fonderdigital.com";
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
-// Managed Postgres pools can go cold; without this cap a timed-out
-// connection hangs the route for ~20s before the driver errors out.
 const DB_TIMEOUT_MS = 6000;
 
 function withTimeout<T>(
@@ -37,7 +35,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Save inquiry to database
     let inquiry;
     try {
       inquiry = await withTimeout(
@@ -57,14 +54,11 @@ export async function POST(request: NextRequest) {
       const errMsg =
         dbError instanceof Error ? dbError.message : String(dbError);
       console.warn("DB save failed:", errMsg);
-      // Fall through — don't treat DB failure as complete failure since we attempted it
       inquiry = null;
     }
 
-    // Send confirmation emails via Resend (optional — won't break the flow if unavailable)
     if (resend) {
       try {
-        // Email to Fonder Digital team
         await resend.emails.send({
           from: "Fonder Digital <info@fonderdigital.com>",
           to: [infoEmail],
@@ -89,7 +83,6 @@ export async function POST(request: NextRequest) {
           `,
         });
 
-        // Confirmation email to the client
         await resend.emails.send({
           from: "Fonder Digital <info@fonderdigital.com>",
           to: [email],

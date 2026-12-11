@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig, type SocialLink } from "@/config/site";
-import { InstagramIcon, LinkedInIcon, FacebookIcon, XIcon } from "@/components/ui/BrandIcons";
+import { InstagramIcon, LinkedInIcon, BskyIcon } from "@/components/ui/BrandIcons";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 import BrandMark from "@/components/ui/BrandMark";
 import Copyright from "@/components/layout/Copyright";
@@ -11,10 +11,9 @@ const socialIcons: Record<
   SocialLink["icon"],
   ComponentType<{ className?: string }>
 > = {
-  facebook: FacebookIcon,
-  instagram: InstagramIcon,
-  x: XIcon,
   linkedin: LinkedInIcon,
+  instagram: InstagramIcon,
+  bsky: BskyIcon,
 };
 
 export default function Footer() {

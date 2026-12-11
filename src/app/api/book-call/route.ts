@@ -8,8 +8,6 @@ const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 const logoUrl = "https://fonderdigital.com/images/fonderdigital-logo.svg";
 
-// Managed Postgres pools can go cold; without this cap a timed-out
-// connection hangs the route for ~20s before the driver errors out.
 const DB_TIMEOUT_MS = 6000;
 
 function withTimeout<T>(
@@ -87,7 +85,6 @@ export async function POST(request: NextRequest) {
 
         const durationText = `${duration} minutes`;
 
-        // Email to Fonder Digital team
         await resend.emails.send({
           from: "Fonder Digital <info@fonderdigital.com>",
           to: [infoEmail],
@@ -133,7 +130,6 @@ export async function POST(request: NextRequest) {
           `,
         });
 
-        // Confirmation email to client
         await resend.emails.send({
           from: "Fonder Digital <info@fonderdigital.com>",
           to: [email],

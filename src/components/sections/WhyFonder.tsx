@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Reveal from "@/components/motion/Reveal";
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -41,8 +41,7 @@ function DashboardVisual() {
   ];
 
   return (
-    <div className="w-full h-full p-5 sm:p-7 flex flex-col justify-between">
-      {/* Header */}
+    <div className="w-full h-full p-4 sm:p-7 flex flex-col justify-between">
       <div className="flex items-center justify-between">
         <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
           Sprint 14 · Q3
@@ -58,14 +57,13 @@ function DashboardVisual() {
         </span>
       </div>
 
-      {/* Task rows */}
-      <div className="space-y-2">
+      <div className="space-y-2 py-2">
         {tasks.map((t) => (
           <div
             key={t.label}
             className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-background/90 px-3 py-2.5 backdrop-blur-md shadow-xs"
           >
-            <span className="min-w-0 truncate text-[11px] font-medium text-foreground/90">
+            <span className="min-w-0 truncate text-[11px] font-medium text-muted-accessible">
               {t.label}
             </span>
             <span
@@ -81,8 +79,6 @@ function DashboardVisual() {
           </div>
         ))}
       </div>
-
-      {/* Week strip */}
       <div>
         <div className="mb-2 flex items-center justify-between">
           <span className="text-[9px] font-bold uppercase tracking-widest text-muted">
@@ -122,7 +118,6 @@ function SupportVisual() {
 
   return (
     <div className="w-full h-full p-5 sm:p-7 flex flex-col items-center justify-center gap-6">
-      {/* Headline number */}
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-4xl font-black tracking-tight text-foreground sm:text-5xl">
           12
@@ -136,7 +131,6 @@ function SupportVisual() {
         </span>
       </div>
 
-      {/* Coverage timeline */}
       <div className="w-full max-w-xs">
         <div className="relative mb-3 h-1.5 rounded-full bg-foreground/10">
           <div className="absolute inset-y-0 left-0 w-3/4 rounded-full bg-linear-to-r from-primary to-accent-2" />
@@ -154,7 +148,6 @@ function SupportVisual() {
         </div>
       </div>
 
-      {/* Reassurance line */}
       <div className="flex items-center gap-2.5">
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-primary">
           <svg
@@ -191,7 +184,6 @@ function AIVisual() {
 
   return (
     <div className="w-full h-full p-5 sm:p-7 flex flex-col items-center justify-center gap-6">
-      {/* AI pipeline — nodes joined by a wire */}
       <div className="relative w-full max-w-60">
         <div
           aria-hidden
@@ -226,7 +218,7 @@ function AIVisual() {
                     />
                   </svg>
                 ) : (
-                  "…"
+                  "wait..."
                 )}
               </span>
               <span className="mt-1.5 text-[8px] font-bold uppercase tracking-widest text-muted">
@@ -237,7 +229,6 @@ function AIVisual() {
         </div>
       </div>
 
-      {/* Proof stat */}
       <div className="flex items-center gap-3">
         <span className="font-mono text-xl font-extrabold text-foreground">
           38%
@@ -260,13 +251,14 @@ const VISUALS: Record<string, () => ReactElement> = {
   "03": AIVisual,
 };
 
-/* Per-card gradient accents (mobile) — a unique color rhythm for each card,
-   in the same from-primary to-accent-2 language as the about-page chips */
 const CARD_ACCENT: Record<string, string> = {
   "01": "from-primary via-accent-2 to-transparent",
   "02": "from-transparent via-accent-2 to-primary",
   "03": "from-accent-2 via-primary to-transparent",
 };
+
+const STICK_BASE = 72;
+const STICK_STEP = 44;
 
 function ValueCard({
   num,
@@ -290,20 +282,19 @@ function ValueCard({
       whileTap={{ y: 0 }}
     >
       <div className="relative flex h-full flex-col rounded-3xl bg-surface overflow-hidden transition-all duration-300 group-hover:shadow-[0_30px_70px_-28px_var(--primary-glow-strong)]">
-        {/* Mobile-only gradient accent ribbon along the card's top edge */}
         <span
           aria-hidden
           className={`absolute inset-x-0 top-0 z-40 h-0.5 bg-linear-to-r lg:hidden ${CARD_ACCENT[num]}`}
         />
-        {/* Image section - upper 40% (z-30 + 4px overlap onto the content
-            section so the running/static border's top edge hides seamlessly
-            behind the dark panel instead of leaving a faint gap) */}
-        <div className="relative z-30 -mb-1 h-[40%] min-h-50 sm:min-h-55 overflow-hidden shrink-0 bg-(--card-visual-bg)">
+        <div
+          className="whyfonder-visual-scope relative z-30 -mb-1 h-[40%] min-h-50 sm:min-h-60 overflow-hidden shrink-0 bg-(--card-visual-bg)"
+          style={{ color: "var(--card-visual-ink)" }}
+        >
           <div
             aria-hidden
             className="absolute inset-0 z-0 bg-linear-to-br from-(--card-visual-bg) to-(--card-visual-chip)/20"
           />
-          <div className="absolute inset-0 z-10 [&_text]:fill-(--card-visual-ink)! [&_path]:stroke-(--card-visual-ink)! [&_rect]:stroke-(--card-visual-ink)!">
+          <div className="absolute inset-0 z-10">
             <Visual />
           </div>
           <div className="absolute inset-0 z-0 overflow-hidden">
@@ -312,27 +303,25 @@ function ValueCard({
               alt={bgAlt}
               fill
               sizes="(min-width:1024px) 33vw, 100vw"
+              loading="eager"
               className="object-cover scale-105 opacity-10 group-hover:opacity-30 group-hover:scale-100 transition-all duration-700 ease-[0.16,1,0.3,1]"
             />
             <div className="absolute inset-0 bg-(--card-visual-bg)/80 group-hover:opacity-60 transition-opacity duration-500" />
           </div>
         </div>
 
-        {/* Content section - lower 60% with the border attached here */}
-        <div className="relative flex-1 flex flex-col p-6 sm:p-8 lg:p-8 min-h-75">
-          {/* Desktop: running border (left + right + bottom, top edge hidden behind dark panel) */}
+        <div className="relative flex-1 flex flex-col p-6 sm:p-8 lg:p-8 lg:min-h-75">
           <span
             aria-hidden
             className="whyfonder-running-border pointer-events-none absolute inset-0 z-20 hidden rounded-b-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block"
           />
-          {/* Mobile: static border (left + right + bottom, top edge hidden behind dark panel) */}
           <span
             aria-hidden
             className="absolute inset-0 z-20 rounded-b-3xl border-x border-b border-primary/40 lg:hidden"
           />
 
           <div className="flex items-center justify-between">
-            <span className="font-mono text-3xl font-black leading-none text-primary/10">
+            <span className="font-mono text-3xl font-black leading-none text-primary/10 transition-colors duration-300 group-hover:text-primary-glow">
               {num}
             </span>
             <div className="w-10 h-px bg-linear-to-r from-primary/30 via-primary to-transparent rounded-full" />
@@ -354,16 +343,18 @@ export default function WhyFonder() {
     <section
       id="why-fonder"
       aria-labelledby="why-fonder-heading"
-      className="relative isolate overflow-hidden py-9 sm:py-20 lg:py-12.5"
+      className="relative isolate py-9 sm:py-20 lg:py-12.5"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
         <div className="absolute inset-0 bg-dots opacity-[0.06] mask-[radial-gradient(ellipse_at_center,black,transparent_72%)]" />
         <div className="absolute -left-16 top-1/4 h-40 w-40 rounded-full bg-primary/8 blur-[70px]" />
         <div className="absolute -right-12 bottom-0 h-32 w-32 rounded-full bg-accent-2/10 blur-[60px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header — tagline + heading left, paragraph right */}
         <div className="grid grid-cols-1 gap-6 border-border-subtle pb-2 lg:grid-cols-2 lg:items-end lg:gap-x-16">
           <div className="max-w-2xl">
             <Reveal>
@@ -397,9 +388,7 @@ export default function WhyFonder() {
           </div>
         </div>
 
-        {/* Three value cards in horizontal layout */}
         <div className="relative mx-auto mt-12 max-w-5xl">
-          {/* Tilted ghost wordmark — sits in the gap below the heading, peeks out above the cards as a faint background layer */}
           <p
             aria-hidden
             className="-top-11 sm:-top-13 lg:-top-29 pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 rotate-[-8deg] select-none whitespace-nowrap text-2xl font-black uppercase leading-none tracking-[0.16em] text-transparent sm:text-5xl lg:text-7xl"
@@ -407,9 +396,19 @@ export default function WhyFonder() {
           >
             Why Fonder Digital?
           </p>
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="relative z-10 space-y-6 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {CARDS.map((card, i) => (
-              <Reveal key={card.num} delay={0.1 + i * 0.1}>
+              <Reveal
+                key={card.num}
+                delay={0.1 + i * 0.1}
+                className="whyfonder-stack-card"
+                style={
+                  {
+                    "--sticker-top": `${STICK_BASE + i * STICK_STEP}px`,
+                    "--sticker-z": 50 + i,
+                  } as CSSProperties
+                }
+              >
                 <ValueCard
                   num={card.num}
                   title={card.title}

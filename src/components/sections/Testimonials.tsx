@@ -300,7 +300,7 @@ export default function Testimonials() {
               >
                 Trusted by{" "}
                 <span className="bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent">
-                  Founders & Businesses worldwide
+                  founders & businesses worldwide
                 </span>
               </h2>
             </div>

@@ -53,7 +53,7 @@ export default function SectionHeader({
       <Reveal delay={0.05}>
         <h2
           id={id}
-          className={`pb-2 mt-2 text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground lg:text-5xl ${
+          className={`pb-2 lg:pb-10 mt-2 text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground lg:text-5xl ${
             centered ? "mx-auto" : ""
           }`}
         >

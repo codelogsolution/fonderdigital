@@ -2,7 +2,14 @@
 
 import { useRef, useState, useEffect, type CSSProperties } from "react";
 import { motion, useInView } from "framer-motion";
-import { Globe2, FolderKanban, Layers, MapPin } from "lucide-react";
+import {
+  Globe2,
+  FolderKanban,
+  Layers,
+  MapPin,
+  ArrowUpRight,
+} from "lucide-react";
+import Link from "next/link";
 
 const SECTION_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -62,17 +69,23 @@ const STATS: StatItem[] = [
   },
   {
     label: "Countries Served",
-    value: 4,
+    value: 7,
     icon: Globe2,
     suffix: "",
-    description: "India · US · UK · Canada",
+    description: "India · US · UK · Canada · Australia · Germany · Singapore",
   },
 ];
 
-const COUNTRIES = ["India", "United States", "United Kingdom", "Canada"];
+const COUNTRIES = [
+  "India",
+  "United States",
+  "United Kingdom",
+  "Canada",
+  "Australia",
+  "Germany",
+  "Singapore",
+];
 
-/* Hanging rig geometry — rope length, sway rhythm and x position per stat.
-   Staggered lengths + desynced durations read as a gentle cargo swing. */
 const HANG = [
   {
     x: "20%",
@@ -100,8 +113,6 @@ const HANG = [
   },
 ];
 
-/* Stat plates are fixed-width; keep this in sync with the `w-*` on the
-   desktop plates so the x-centering math stays correct. */
 const PLATE_HALF_WIDTH = 120;
 
 function StatPlate({
@@ -116,12 +127,10 @@ function StatPlate({
     <div
       className={`group relative overflow-hidden rounded-xl border border-white/10 bg-linear-to-b from-white/8 to-white/3 px-4 py-3.5 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_18px_40px_-20px_var(--primary-glow-strong)] ${className ?? "w-60"}`}
     >
-      {/* Shimmer sweep */}
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/5 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
       />
-      {/* Top clip where the rope ties */}
       <span
         aria-hidden
         className="absolute left-1/2 top-0 h-1 w-7 -translate-x-1/2 rounded-b-md bg-primary/30"
@@ -163,8 +172,6 @@ export default function ProvenResults() {
     setSpotlightY(((e.clientY - bounds.top) / bounds.height) * 100);
   };
 
-  /* Pointer "wind": the whole rig tilts a fraction of a degree toward the
-     cursor, on top of each rope's idle sway. Returns to rest on leave. */
   const wind = isHovered ? (spotlightX - 50) * 0.05 : 0;
 
   return (
@@ -173,9 +180,8 @@ export default function ProvenResults() {
       onPointerMove={handlePointerMove}
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
-      className="band-dark relative isolate overflow-hidden py-9 lg:py-12.5"
+      className="band-dark relative isolate overflow-hidden py-9 lg:py-12.5 lg:pb-11"
     >
-      {/* Background decor */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div
           className="absolute left-[20%] top-1/4 h-160 w-160 -translate-x-1/2 opacity-25 blur-[120px]"
@@ -187,7 +193,6 @@ export default function ProvenResults() {
         <div className="absolute inset-0 bg-grid opacity-20 mask-[radial-gradient(ellipse_at_center,black_70%,transparent)]" />
         <div className="absolute inset-0 bg-noise opacity-[0.012] mix-blend-overlay" />
 
-        {/* Dynamic spotlight */}
         <div
           className="absolute inset-0 transition-opacity duration-700"
           style={{
@@ -199,7 +204,6 @@ export default function ProvenResults() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-          {/* Left — narrative + conversion */}
           <div className="relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -208,7 +212,7 @@ export default function ProvenResults() {
             >
               <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 <span aria-hidden="true" className="h-px w-7 bg-primary/60" />
-                Proven Results
+                Beyond the numbers
               </span>
             </motion.div>
 
@@ -218,9 +222,9 @@ export default function ProvenResults() {
               transition={{ duration: 0.6, delay: 0.1, ease: SECTION_EASE }}
               className="mt-4 max-w-lg text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-5xl"
             >
-              Trusted by growing businesses
+              Built on ideas,
               <span className="block bg-linear-to-r from-primary to-accent-2 bg-clip-text text-transparent md:pt-2">
-                across four countries
+                driven by results
               </span>
             </motion.h2>
 
@@ -236,12 +240,11 @@ export default function ProvenResults() {
               </strong>{" "}
               spanning generative AI, web and mobile applications, and digital
               marketing systems. Founded in 2024, our Noida-based team now
-              serves clients in India, the US, the UK, and Canada — helping
-              startups and established companies ship products that convert,
-              automate, and scale.
+              serves clients across 7 countries—including India, the US, the UK,
+              and Canada—helping startups and established companies ship
+              products that convert, automate, and scale.
             </motion.p>
 
-            {/* Country chips */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
@@ -262,9 +265,25 @@ export default function ProvenResults() {
                 ))}
               </div>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.55, ease: SECTION_EASE }}
+            >
+              <Link
+                href="/work"
+                className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-primary-accessible sm:mt-7"
+              >
+                View our work
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </motion.div>
           </div>
 
-          {/* Right — mobile fallback: simple stacked plates */}
           <div className="relative z-10 lg:hidden">
             <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.25em] text-muted/60">
               By the numbers
@@ -299,11 +318,7 @@ export default function ProvenResults() {
         </div>
       </div>
 
-      {/* Right — desktop: the hanging Trust Ledger. A beam runs out of the
-          section's top-right corner; three stat plates hang from wires at
-          staggered lengths and sway like a gentle cargo swing. */}
       <div className="pointer-events-none absolute right-0 top-0 hidden w-[52%] lg:block">
-        {/* Beam */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0 }}
           animate={inView ? { opacity: 1, scaleX: 1 } : {}}
@@ -311,7 +326,6 @@ export default function ProvenResults() {
           style={{ transformOrigin: "right center" }}
           className="relative h-12 shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)] mask-[linear-gradient(90deg,transparent,black_16%)]"
         >
-          {/* Ruler ticks */}
           <span
             aria-hidden
             className="absolute inset-x-0 top-0 h-2 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.16)_0_1px,transparent_1px_28px)] opacity-70"
@@ -328,7 +342,6 @@ export default function ProvenResults() {
               Est. 2024
             </span>
           </div>
-          {/* Attachment bolts under the beam at each rope x */}
           {HANG.map((h) => (
             <span
               key={h.x}
@@ -339,7 +352,6 @@ export default function ProvenResults() {
           ))}
         </motion.div>
 
-        {/* Wires + plates */}
         <div className="relative h-96">
           {STATS.map((stat, i) => {
             const hang = HANG[i];
@@ -362,7 +374,6 @@ export default function ProvenResults() {
                 className="absolute"
                 style={{ left: `calc(${hang.x} - ${PLATE_HALF_WIDTH}px)` }}
               >
-                {/* Wind tilt (pointer-reactive) wraps the idle sway */}
                 <div
                   className="hang-item pointer-events-auto"
                   style={{
@@ -372,7 +383,6 @@ export default function ProvenResults() {
                   }}
                 >
                   <div className="hang-sway" style={swayVars}>
-                    {/* Wire */}
                     <span
                       aria-hidden
                       className="mx-auto block h-1.5 w-1.5 rounded-full border border-primary/60 bg-(--band-bg)"
@@ -390,7 +400,6 @@ export default function ProvenResults() {
           })}
         </div>
 
-        {/* Grounding cluster — shifted down below rig */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -403,7 +412,7 @@ export default function ProvenResults() {
               Noida, India
             </span>
             <span aria-hidden className="h-1 w-1 rounded-full bg-muted/50" />
-            <span className="text-xs text-muted/80">serving 4 countries</span>
+            <span className="text-xs text-muted/80">serving 7 countries</span>
           </div>
 
           <div className="pointer-events-auto inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/3 px-4 py-2 backdrop-blur-sm">

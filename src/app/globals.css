@@ -179,7 +179,6 @@ html.theme-ready footer {
   }
 }
 
-/* Gentle pendulum sway for elements "hanging" on a wire/rope */
 @keyframes hang-sway {
   0%,
   100% {
@@ -196,7 +195,6 @@ html.theme-ready footer {
   transform-origin: top center;
 }
 
-/* Freeze a tag's sway while the user is interacting with it */
 .hang-item:hover .hang-sway {
   animation-play-state: paused;
 }
@@ -917,14 +915,6 @@ h6 {
   }
 }
 
-/* Phone "Request desktop site" mode (coarse pointer + wide emulated
-   viewport): the screen is wide but very TALL, so the pinned full-viewport
-   sticky journey leaves big empty bands above/below and the narrow panel
-   column clips its title. Instead of that pinned two-column journey, fall
-   back to the normal stacked phase flow so the section behaves like every
-   other section — no sticky, no empty space, no clipped text.
-   These rules apply ONLY in that mode; real desktop and phone-mobile keep
-   their original pinned-journey / stacked-flow split. */
 @media (pointer: coarse) and (min-width: 900px) {
   .process-scroll-story {
     display: none !important;
@@ -982,7 +972,6 @@ h6 {
   }
 }
 
-/* Vertical case-study reel (work banner) */
 @keyframes reel-scroll {
   from {
     transform: translateY(0);
@@ -1024,10 +1013,6 @@ h6 {
   }
 }
 
-/* Why Fonder cards — a "running" copper border: a comet of theme color that
-   rotates around all four sides on desktop hover. Registering the angle as a
-   real <angle> property lets the rotation interpolate smoothly. When
-   @property is unsupported it degrades to a static (but still themed) comet. */
 @property --whyfonder-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -1064,6 +1049,20 @@ h6 {
 
 .group:hover .whyfonder-running-border {
   animation-play-state: running;
+}
+
+.whyfonder-visual-scope {
+  --foreground: var(--card-visual-ink);
+  --muted: var(--card-visual-muted);
+  color: var(--card-visual-ink);
+}
+
+@media (max-width: 639px) {
+  .whyfonder-stack-card {
+    position: sticky;
+    top: var(--sticker-top, 72px);
+    z-index: var(--sticker-z, 50);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

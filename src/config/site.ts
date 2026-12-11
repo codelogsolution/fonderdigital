@@ -50,20 +50,19 @@ export const siteConfig = {
   ] satisfies NavItem[],
   socials: [
     {
-      label: "Facebook",
-      href: "https://www.facebook.com/fonderdigital",
-      icon: "facebook",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/fonder-digital",
+      icon: "linkedin",
     },
     {
       label: "Instagram",
       href: "https://www.instagram.com/fonderdigital",
       icon: "instagram",
     },
-    { label: "X", href: "https://x.com/fonderdigital", icon: "x" },
     {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/fonder-digital",
-      icon: "linkedin",
+      label: "Bluesky",
+      href: "https://bsky.app/profile/fonderdigital.bsky.social",
+      icon: "bsky",
     },
   ] as SocialLink[],
   footerServices: [
@@ -80,7 +79,7 @@ export const siteConfig = {
 export type SocialLink = {
   label: string;
   href: string;
-  icon: "facebook" | "instagram" | "x" | "linkedin";
+  icon: "linkedin" | "instagram" | "bsky";
 };
 
 export type HeroSlide = {
@@ -302,6 +301,64 @@ export type ServicePage = {
 
 export const servicePages: ServicePage[] = [
   {
+    slug: "ai-development",
+    title: "AI Development",
+    tagline:
+      "Grounded chatbots and AI workflows, built around your business data.",
+    description:
+      "Plan and build retrieval-augmented assistants and AI product features with an architecture scoped to your data, workflow, and review needs. Example technologies can include Python, FastAPI, LangChain, LangGraph, embeddings, chunking, PostgreSQL, and pgvector; the final stack depends on the project.",
+    icon: Flame,
+    image: "/images/ai-network-poster.jpg",
+    imageAlt: "Abstract copper data network used as an AI visual",
+    fitFor: [
+      "Your team needs answers grounded in approved internal documents or business content.",
+      "You want to explore an AI assistant with clear source references and a useful fallback path.",
+      "You need an AI feature or workflow that can be reviewed before it takes an action.",
+    ],
+    features: [
+      "Knowledge ingestion, document parsing, chunking, metadata, and embedding strategy",
+      "Retrieval-augmented generation using approved sources, with citations or source context where appropriate",
+      "Python and FastAPI endpoints for a web or app experience, with authentication and request boundaries scoped to the project",
+      "LangChain components for retrieval and model workflows; LangGraph when stateful routing, retries, or human handoffs are useful",
+      "PostgreSQL with pgvector or another suitable vector store, chosen around data, scale, and operational needs",
+      "Evaluation examples, fallback behavior, privacy review, and monitoring planned before production release",
+    ],
+    stats: [
+      { value: "RAG", label: "retrieve from approved knowledge" },
+      { value: "FastAPI", label: "serve scoped application endpoints" },
+      {
+        value: "LangGraph",
+        label: "orchestrate stateful workflows when useful",
+      },
+    ],
+    process: [
+      {
+        step: "Discover",
+        title: "Choose a real, bounded use case",
+        description:
+          "Map users, questions, source material, data permissions, failure risks, and the actions an assistant should never take. Agree the initial scope and evaluation examples before selecting models.",
+      },
+      {
+        step: "Prepare knowledge",
+        title: "Make approved content retrievable",
+        description:
+          "Parse the selected documents, split them into meaningful chunks, attach useful metadata, create embeddings, and store them in PostgreSQL with pgvector or another suitable retrieval system.",
+      },
+      {
+        step: "Build the assistant",
+        title: "Connect retrieval, generation, and controls",
+        description:
+          "Expose a project-scoped API with FastAPI. Compose retrieval and model calls with LangChain; use LangGraph when the workflow needs state, branching, retries, or a human approval step.",
+      },
+      {
+        step: "Evaluate & release",
+        title: "Test answers and failure paths before launch",
+        description:
+          "Review source relevance, answer quality, refusals, privacy boundaries, latency, and cost against agreed examples. Fix and retest issues, then release through the project's approved hosting and CI/CD process.",
+      },
+    ],
+  },
+  {
     slug: "web-dev",
     title: "Web Development",
     tagline: "Fast, purpose-built websites and web platforms.",
@@ -427,64 +484,6 @@ export const servicePages: ServicePage[] = [
         title: "Monitor and plan the next iteration",
         description:
           "Agree on handoff, crash monitoring, analytics, and post-launch support in the project scope. Use real product feedback to prioritize future fixes and features.",
-      },
-    ],
-  },
-  {
-    slug: "ai-development",
-    title: "AI Development",
-    tagline:
-      "Grounded chatbots and AI workflows, built around your business data.",
-    description:
-      "Plan and build retrieval-augmented assistants and AI product features with an architecture scoped to your data, workflow, and review needs. Example technologies can include Python, FastAPI, LangChain, LangGraph, embeddings, chunking, PostgreSQL, and pgvector; the final stack depends on the project.",
-    icon: Flame,
-    image: "/images/ai-network-poster.jpg",
-    imageAlt: "Abstract copper data network used as an AI visual",
-    fitFor: [
-      "Your team needs answers grounded in approved internal documents or business content.",
-      "You want to explore an AI assistant with clear source references and a useful fallback path.",
-      "You need an AI feature or workflow that can be reviewed before it takes an action.",
-    ],
-    features: [
-      "Knowledge ingestion, document parsing, chunking, metadata, and embedding strategy",
-      "Retrieval-augmented generation using approved sources, with citations or source context where appropriate",
-      "Python and FastAPI endpoints for a web or app experience, with authentication and request boundaries scoped to the project",
-      "LangChain components for retrieval and model workflows; LangGraph when stateful routing, retries, or human handoffs are useful",
-      "PostgreSQL with pgvector or another suitable vector store, chosen around data, scale, and operational needs",
-      "Evaluation examples, fallback behavior, privacy review, and monitoring planned before production release",
-    ],
-    stats: [
-      { value: "RAG", label: "retrieve from approved knowledge" },
-      { value: "FastAPI", label: "serve scoped application endpoints" },
-      {
-        value: "LangGraph",
-        label: "orchestrate stateful workflows when useful",
-      },
-    ],
-    process: [
-      {
-        step: "Discover",
-        title: "Choose a real, bounded use case",
-        description:
-          "Map users, questions, source material, data permissions, failure risks, and the actions an assistant should never take. Agree the initial scope and evaluation examples before selecting models.",
-      },
-      {
-        step: "Prepare knowledge",
-        title: "Make approved content retrievable",
-        description:
-          "Parse the selected documents, split them into meaningful chunks, attach useful metadata, create embeddings, and store them in PostgreSQL with pgvector or another suitable retrieval system.",
-      },
-      {
-        step: "Build the assistant",
-        title: "Connect retrieval, generation, and controls",
-        description:
-          "Expose a project-scoped API with FastAPI. Compose retrieval and model calls with LangChain; use LangGraph when the workflow needs state, branching, retries, or a human approval step.",
-      },
-      {
-        step: "Evaluate & release",
-        title: "Test answers and failure paths before launch",
-        description:
-          "Review source relevance, answer quality, refusals, privacy boundaries, latency, and cost against agreed examples. Fix and retest issues, then release through the project's approved hosting and CI/CD process.",
       },
     ],
   },

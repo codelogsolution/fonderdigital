@@ -7,7 +7,6 @@ import { serviceAreas, siteConfig } from "@/config/site";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import AssistantLauncher from "@/components/assistant/AssistantLauncher";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import CustomCursor from "@/components/motion/CustomCursor";
 import ThemeProvider from "@/components/theme/ThemeProvider";
@@ -132,7 +131,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
-            <AssistantLauncher />
             <CustomCursor />
           </SmoothScroll>
         </ThemeProvider>
