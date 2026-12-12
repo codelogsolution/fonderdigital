@@ -1295,7 +1295,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Honestly I was nervous hiring a dev team from India for a US based product. Time zone differences, communication gaps, you know the usual worries. But Fonder Digital made it pretty easy. What I appreciated most was the client dashboard — we could just open it and see what was going on instead of me constantly pinging them on email asking for updates. Weekly meetings were consistent, they stuck to the timeline we agreed on, and the app they delivered was genuinely well built. No drama, no scope creep. Would work with them again.",
-    name: "Abhay Raichand",
+    name: "Mason Lockwood",
     rating: 5,
   },
   {
