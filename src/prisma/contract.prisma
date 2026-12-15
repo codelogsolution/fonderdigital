@@ -26,3 +26,26 @@ model ContactInquiry {
   message   String
   createdAt DateTime @default(now())
 }
+
+model CareerApplication {
+  id        String   @id @onCreate(uuid())
+  fullName  String
+  email     String
+  phone     String?
+  jobSlug   String?
+
+  totalExperience String?
+  noticePeriod    String?
+  ctc             String?
+  companyName     String?
+  location        String?
+  skills          String?
+  linkedin        String?
+  coverNote       String?
+
+  resumeName       String
+  resumeContentType String
+  resumeData       String
+
+  createdAt DateTime @default(now())
+}

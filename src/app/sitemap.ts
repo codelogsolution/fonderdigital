@@ -3,7 +3,7 @@ import { servicePages, siteConfig } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const routes = ["", "/about", "/services", "/work", "/contact", "/privacy", "/terms"];
+  const routes = ["", "/about", "/career", "/services", "/work", "/contact", "/privacy", "/terms"];
 
   return [
     ...routes.map((route) => ({
