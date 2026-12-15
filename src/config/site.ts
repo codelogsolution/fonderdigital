@@ -48,6 +48,14 @@ export const siteConfig = {
     { label: "Work", href: "/work" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
+  footerNav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Work", href: "/work" },
+    { label: "Contact", href: "/contact" },
+    { label: "Career", href: "/career" },
+  ] satisfies NavItem[],
   socials: [
     {
       label: "LinkedIn",

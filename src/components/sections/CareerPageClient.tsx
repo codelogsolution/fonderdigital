@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
   Building2,
+  Check,
   CheckCircle2,
   Clock,
   MapPin,
-  Quote,
+  Search,
+  SlidersHorizontal,
   Sparkles,
   Users,
   X,
@@ -44,7 +46,7 @@ function JobCard({ job, onApply }: { job: JobPost; onApply: () => void }) {
     <article
       id={job.slug}
       className={cn(
-        "group relative flex flex-col rounded-3xl border bg-white/80 p-6 transition-all duration-300 sm:p-7",
+        "group relative flex flex-col rounded-3xl border bg-white/80 p-4 transition-all duration-300 sm:p-7",
         "border-border-subtle hover:-translate-y-1 hover:shadow-[0_20px_50px_-24px_rgba(23,19,15,0.35)]",
         isOpen && "border-primary/25 bg-primary-soft/40",
       )}
@@ -98,7 +100,7 @@ function JobCard({ job, onApply }: { job: JobPost; onApply: () => void }) {
         <button
           type="button"
           onClick={onApply}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_8px_24px_-8px_rgba(180,83,9,0.55)]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_8px_24px_-8px_var(--primary-glow)]"
         >
           Apply now
           <ArrowRight className="h-4 w-4" />
@@ -152,105 +154,89 @@ function HowItWorks() {
   );
 }
 
-function JobSplitView({ job, onBack }: { job: JobPost; onBack: () => void }) {
-  return (
-    <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
-      <button
-        type="button"
-        onClick={onBack}
-        className="group inline-flex items-center gap-2 py-6 text-sm font-semibold text-muted transition-colors hover:text-primary"
-      >
-        <ArrowRight className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-0.5" />
-        Back to all roles
-      </button>
-
-      <div className="grid gap-8 lg:grid-cols-[1fr_560px] lg:gap-10">
-        {/* Left — job description */}
-        <div className="order-2 lg:order-1">
-          <div className="rounded-3xl border border-border-subtle bg-white/80 p-6 sm:p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
-                  {job.department}
-                </p>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">
-                  {job.title}
-                </h2>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground/80" />
-                Now hiring
-              </span>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <MetaChip icon={MapPin}>{job.location}</MetaChip>
-              <MetaChip icon={Clock}>{job.type}</MetaChip>
-              <MetaChip icon={Users}>{job.experience}</MetaChip>
-            </div>
-
-            <p className="mt-6 text-sm leading-relaxed text-muted">
-              {job.overview}
-            </p>
-
-            <h3 className="mt-8 text-sm font-bold uppercase tracking-wider text-foreground">
-              What you'll do
-            </h3>
-            <ul className="mt-3 space-y-2.5">
-              {job.responsibilities.map((r) => (
-                <li
-                  key={r}
-                  className="flex items-start gap-2.5 text-sm text-muted"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span>{r}</span>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="mt-8 text-sm font-bold uppercase tracking-wider text-foreground">
-              Good to have
-            </h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {job.skills.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-primary/25 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6 rounded-3xl border border-primary/20 bg-primary-soft/60 p-6 sm:p-7">
-            <div className="flex items-start gap-4">
-              <Quote className="mt-1 h-5 w-5 shrink-0 text-primary" />
-              <p className="text-sm leading-relaxed text-muted">
-                We're a small, senior team — so your work goes out under your
-                name, not behind a big-agency logo. Every application is read
-                personally, and if you're a fit we'll reach out within{" "}
-                <strong className="text-foreground">3 business days</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Right — sticky form card */}
-        <div className="order-1 lg:order-2">
-          <div className="lg:sticky lg:top-24">
-            <CareerForm initialJobSlug={job.slug} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
   const router = useRouter();
-  const deepJob = jobSlug ? getJob(jobSlug) : undefined;
-  const [applyJob, setApplyJob] = useState<JobPost | null>(null);
+  const [applyJob, setApplyJob] = useState<JobPost | null>(() => {
+    return jobSlug ? getJob(jobSlug) || null : null;
+  });
+
+  const handleSetApplyJob = (job: JobPost | null) => {
+    setApplyJob(job);
+    if (job) {
+      router.push(`/career?job=${job.slug}`, { scroll: false });
+    } else {
+      router.push("/career", { scroll: false });
+    }
+  };
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [skillInput, setSkillInput] = useState("");
+  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [selectedLocations, setSelectedLocations] = useState<string[]>([]);
+  const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const handleSkillKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if ((e.key === "Enter" || e.key === "Tab") && skillInput.trim()) {
+      e.preventDefault();
+      const tag = skillInput.trim().toLowerCase();
+      if (!selectedSkills.includes(tag)) {
+        setSelectedSkills([...selectedSkills, tag]);
+      }
+      setSkillInput("");
+    }
+  };
+
+  const removeSkillTag = (tagToRemove: string) => {
+    setSelectedSkills(selectedSkills.filter((t) => t !== tagToRemove));
+  };
+
+  const toggleLocation = (loc: string) => {
+    if (selectedLocations.includes(loc)) {
+      setSelectedLocations(selectedLocations.filter((l) => l !== loc));
+    } else {
+      setSelectedLocations([...selectedLocations, loc]);
+    }
+  };
+
+  const toggleExperience = (exp: string) => {
+    if (selectedExperiences.includes(exp)) {
+      setSelectedExperiences(selectedExperiences.filter((e) => e !== exp));
+    } else {
+      setSelectedExperiences([...selectedExperiences, exp]);
+    }
+  };
+
+  const filteredJobs = jobs.filter((job) => {
+    const matchesSearch =
+      searchQuery === "" ||
+      job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      job.department.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      job.blurb.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesLocation =
+      selectedLocations.length === 0 ||
+      selectedLocations.includes(job.location);
+
+    const matchesExperience =
+      selectedExperiences.length === 0 ||
+      selectedExperiences.includes(job.experience);
+
+    const matchesSkills =
+      selectedSkills.length === 0 ||
+      selectedSkills.some((skill) =>
+        job.skills.some((s) => s.toLowerCase().includes(skill)),
+      );
+
+    return (
+      matchesSearch && matchesLocation && matchesExperience && matchesSkills
+    );
+  });
+
+  const availableLocations = Array.from(new Set(jobs.map((j) => j.location)));
+  const availableExperiences = Array.from(
+    new Set(jobs.map((j) => j.experience)),
+  );
 
   const hero = (
     <section className="relative overflow-hidden pt-32 sm:pt-28 lg:pt-36">
@@ -286,7 +272,7 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#roles"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_10px_30px_-10px_rgba(180,83,9,0.6)]"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_10px_30px_-10px_var(--primary-glow)]"
             >
               View open roles
               <ArrowRight className="h-4 w-4" />
@@ -302,16 +288,6 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
       </div>
     </section>
   );
-
-  // Deep-linked job view (e.g. /career?job=ai-engineer — the LinkedIn share link)
-  if (deepJob) {
-    return (
-      <>
-        {hero}
-        <JobSplitView job={deepJob} onBack={() => router.push("/career")} />
-      </>
-    );
-  }
 
   return (
     <>
@@ -380,13 +356,216 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
           </div>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {jobs.map((job, i) => (
-            <Reveal key={job.slug} delay={(i % 2) * 0.1}>
-              <JobCard job={job} onApply={() => setApplyJob(job)} />
-            </Reveal>
-          ))}
-        </div>
+        {/* Search & Filter Toolbar */}
+        <Reveal delay={0.1}>
+          <div className="mb-8">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              {/* Search input */}
+              <div className="relative flex-1">
+                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <input
+                  type="text"
+                  placeholder="Search roles, skills, or departments..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-border-subtle bg-white/70 pl-10 pr-4 text-sm font-medium text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+                />
+              </div>
+
+              {/* Filter toggle button */}
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(!filtersOpen)}
+                aria-expanded={filtersOpen}
+                className={cn(
+                  "inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-sm font-bold transition-all",
+                  filtersOpen
+                    ? "border-primary bg-primary text-primary-foreground shadow-[0_8px_24px_-8px_var(--primary-glow)]"
+                    : "border-border-subtle bg-white/70 text-foreground hover:border-primary/40 hover:text-primary",
+                )}
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                Filter
+                {(selectedLocations.length > 0 ||
+                  selectedExperiences.length > 0 ||
+                  selectedSkills.length > 0) && (
+                  <span
+                    className={cn(
+                      "ml-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold",
+                      filtersOpen
+                        ? "bg-primary-foreground/20 text-primary-foreground"
+                        : "bg-primary text-primary-foreground",
+                    )}
+                  >
+                    {selectedLocations.length +
+                      selectedExperiences.length +
+                      selectedSkills.length}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {/* Filter panel */}
+            <AnimatePresence>
+              {filtersOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  className="mt-3 overflow-hidden"
+                >
+                  <div className="rounded-2xl border border-border-subtle bg-white/60 p-5 sm:p-6">
+                    {/* Skills - dedicated wrapper */}
+                    <div className="mb-6">
+                      <label className="mb-2.5 block text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                        Skills
+                      </label>
+                      <div className="flex flex-wrap gap-2 mb-3">
+                        {selectedSkills.map((tag) => (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary"
+                          >
+                            {tag}
+                            <button
+                              type="button"
+                              onClick={() => removeSkillTag(tag)}
+                              className="rounded-full p-0.5 transition-colors hover:bg-primary/20"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Type a skill, press Tab or Enter to add"
+                        value={skillInput}
+                        onChange={(e) => setSkillInput(e.target.value)}
+                        onKeyDown={handleSkillKeyDown}
+                        className="h-10 w-full rounded-lg border border-dashed border-border-subtle bg-white/50 px-3 py-2 text-sm text-foreground placeholder:text-muted/70 focus:border-primary focus:outline-none"
+                      />
+                    </div>
+
+                    {/* Location & Experience checkboxes */}
+                    <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                          Location
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {availableLocations.map((loc) => (
+                            <button
+                              key={loc}
+                              type="button"
+                              onClick={() => toggleLocation(loc)}
+                              aria-pressed={selectedLocations.includes(loc)}
+                              className={cn(
+                                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
+                                selectedLocations.includes(loc)
+                                  ? "border-primary bg-primary text-primary-foreground shadow-[0_4px_12px_-4px_var(--primary-glow)]"
+                                  : "border-border-subtle bg-white/70 text-muted hover:border-primary/40 hover:text-foreground",
+                              )}
+                            >
+                              {selectedLocations.includes(loc) && (
+                                <Check className="h-3 w-3" />
+                              )}
+                              {loc}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                          Experience
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {availableExperiences.map((exp) => (
+                            <button
+                              key={exp}
+                              type="button"
+                              onClick={() => toggleExperience(exp)}
+                              aria-pressed={selectedExperiences.includes(exp)}
+                              className={cn(
+                                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
+                                selectedExperiences.includes(exp)
+                                  ? "border-primary bg-primary text-primary-foreground shadow-[0_4px_12px_-4px_var(--primary-glow)]"
+                                  : "border-border-subtle bg-white/70 text-muted hover:border-primary/40 hover:text-foreground",
+                              )}
+                            >
+                              {selectedExperiences.includes(exp) && (
+                                <Check className="h-3 w-3" />
+                              )}
+                              {exp}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Active skill tags (always visible outside panel too) */}
+            {/* {selectedSkills.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {selectedSkills.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary"
+                  >
+                    {tag}
+                    <button
+                      type="button"
+                      onClick={() => removeSkillTag(tag)}
+                      aria-label={`Remove ${tag}`}
+                      className="rounded-full p-0.5 transition-colors hover:bg-primary/20"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )} */}
+          </div>
+        </Reveal>
+
+        {/* No results state */}
+        {filteredJobs.length === 0 ? (
+          <Reveal>
+            <div className="rounded-3xl border border-dashed border-border-subtle bg-surface/40 py-16 text-center">
+              <p className="text-lg font-bold text-foreground">
+                No roles match your filters
+              </p>
+              <p className="mt-1 text-sm text-muted mb-6">
+                Try adjusting your search or clearing some filters to see all
+                available opportunities.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedSkills([]);
+                  setSelectedLocations([]);
+                  setSelectedExperiences([]);
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary-accessible"
+              >
+                Clear all filters
+              </button>
+            </div>
+          </Reveal>
+        ) : (
+          <div className="grid gap-5 md:grid-cols-2">
+            {filteredJobs.map((job, i) => (
+              <Reveal key={job.slug} delay={(i % 2) * 0.1}>
+                <JobCard job={job} onApply={() => handleSetApplyJob(job)} />
+              </Reveal>
+            ))}
+          </div>
+        )}
 
         <Reveal delay={0.15}>
           <div className="mt-8 rounded-3xl border border-dashed border-primary/30 bg-primary-soft/50 p-6 text-center sm:p-8">
@@ -413,7 +592,7 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
       <AnimatePresence>
         <Modal
           isOpen={!!applyJob}
-          onClose={() => setApplyJob(null)}
+          onClose={() => handleSetApplyJob(null)}
           labelledBy="apply-modal-title"
           panelClassName="w-full max-w-6xl"
         >
@@ -434,7 +613,7 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
             </div>
             <button
               type="button"
-              onClick={() => setApplyJob(null)}
+              onClick={() => handleSetApplyJob(null)}
               aria-label="Close"
               className="rounded-full bg-surface-2 p-2 text-muted transition-colors hover:bg-primary hover:text-primary-foreground"
             >

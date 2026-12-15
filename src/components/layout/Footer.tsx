@@ -2,7 +2,11 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig, type SocialLink } from "@/config/site";
-import { InstagramIcon, LinkedInIcon, BskyIcon } from "@/components/ui/BrandIcons";
+import {
+  InstagramIcon,
+  LinkedInIcon,
+  BskyIcon,
+} from "@/components/ui/BrandIcons";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 import BrandMark from "@/components/ui/BrandMark";
 import Copyright from "@/components/layout/Copyright";
@@ -97,7 +101,7 @@ export default function Footer() {
               Company
             </p>
             <ul className="mt-5 space-y-3">
-              {siteConfig.nav.map((item) => (
+              {siteConfig.footerNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -111,18 +115,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/career"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-on-dark"
-                >
-                  <span
-                    aria-hidden
-                    className="h-px w-3 bg-primary transition-all duration-300 group-hover:w-5"
-                  />
-                  Careers — join the team
-                </Link>
-              </li>
             </ul>
           </div>
 

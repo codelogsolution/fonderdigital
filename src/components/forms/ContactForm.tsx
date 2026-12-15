@@ -519,6 +519,24 @@ export default function ContactForm({ className }: { className?: string }) {
               {renderError("message")}
             </div>
 
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="mt-1 inline-flex h-12 w-full appearance-none items-center justify-center gap-2 rounded-2xl bg-primary px-7 text-sm font-bold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_var(--primary-glow)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25 disabled:opacity-50 disabled:cursor-not-allowed sm:w-fit sm:min-w-52"
+            >
+              {status === "submitting" ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  Submit inquiry
+                  <ArrowUpRight className="h-4 w-4" />
+                </>
+              )}
+            </button>
+
             {/* What Happens Next */}
             <div className="rounded-2xl border border-border-subtle bg-surface/50 p-4">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
@@ -567,24 +585,6 @@ export default function ContactForm({ className }: { className?: string }) {
                 ))}
               </div>
             </div>
-
-            <button
-              type="submit"
-              disabled={status === "submitting"}
-              className="mt-1 inline-flex h-12 w-full appearance-none items-center justify-center gap-2 rounded-2xl bg-primary px-7 text-sm font-bold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_var(--primary-glow)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25 disabled:opacity-50 disabled:cursor-not-allowed sm:w-fit sm:min-w-52"
-            >
-              {status === "submitting" ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  Submit inquiry
-                  <ArrowUpRight className="h-4 w-4" />
-                </>
-              )}
-            </button>
           </motion.form>
         )}
       </AnimatePresence>

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useScrollLock } from "@/lib/useScrollLock";
@@ -37,6 +37,12 @@ export default function Modal({
   panelClassName,
   children,
 }: ModalProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useScrollLock(isOpen);
 
   useEffect(() => {
@@ -48,7 +54,7 @@ export default function Modal({
     return () => window.removeEventListener("keydown", handle);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
   return createPortal(
     <div

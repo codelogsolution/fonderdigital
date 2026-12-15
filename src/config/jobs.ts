@@ -82,7 +82,7 @@ export const jobs: JobPost[] = [
     title: "AI Engineer",
     department: "AI & Data",
     type: "Full-time · Remote (IST)",
-    experience: "1+ year or strong portfolio",
+    experience: "3+ years or strong portfolio",
     location: "Remote — India / UK",
     blurb:
       "Ship real AI features: grounded assistants, RAG pipelines and workflow automations clients actually use.",
@@ -157,3 +157,39 @@ export const jobs: JobPost[] = [
 export function getJob(slug: string | null | undefined): JobPost | undefined {
   return jobs.find((job) => job.slug === slug);
 }
+
+/** Curated roles offered in the application form's Designation dropdown. */
+const curatedRoles = [
+  "Software Developer (Frontend)",
+  "Software Developer (Backend)",
+  "GenAI Engineer",
+  "Full Stack Developer",
+  "GenAI / RAG Engineer",
+  "Agentic AI Developer",
+  "Node.js (Express) Developer",
+  "React Developer",
+  "React Native Developer",
+  "Mobile App Developer (React Native / Flutter)",
+  "Android Developer",
+  "iOS Developer",
+  "Python Developer",
+  "Angular Developer",
+  "Web Designing",
+  "Web Development",
+  "Laravel Framework Developer",
+];
+
+/** Designation choices: curated roles + active postings, deduped. */
+export const designationOptions: string[] = [
+  ...new Set([
+    ...curatedRoles,
+    ...jobs.map((job) => job.title),
+    "Other / Open application",
+  ]),
+];
+
+/** Relevant-experience screening options (years, 1–10). */
+export const relevantExperienceOptions: string[] = Array.from(
+  { length: 10 },
+  (_, i) => `${i + 1} year${i === 0 ? "" : "s"}`,
+);
