@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Script from "next/script";
 import {
   ArrowRight,
   CheckCircle2,
@@ -20,16 +19,6 @@ import {
   relevantExperienceOptions,
 } from "@/config/jobs";
 
-declare global {
-  interface Window {
-    grecaptcha?: {
-      ready: (cb?: () => void) => void;
-      execute: (siteKey: string, params: { action: string }) => Promise<string>;
-    };
-  }
-}
-
-const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const RESUME_ACCEPT =
   "application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -138,7 +127,7 @@ function Field({
     <div className={className}>
       <label className={labelCls}>
         {label}
-        {required && <span className="ml-0.5 text-primary">*</span>}
+        {required && <span className="ml-0.5 text-rose-600">*</span>}
       </label>
       {children}
       {error ? <p className="mt-1 text-xs text-rose-600">{error}</p> : null}
@@ -246,14 +235,6 @@ export default function CareerForm({
     return Object.keys(e).length === 0;
   }
 
-  async function readToken(): Promise<string> {
-    if (!RECAPTCHA_SITE_KEY || !window.grecaptcha) return "";
-    await window.grecaptcha.ready();
-    return window.grecaptcha.execute(RECAPTCHA_SITE_KEY, {
-      action: "career_application",
-    });
-  }
-
   async function handleSubmit(ev: React.FormEvent) {
     ev.preventDefault();
     if (status === "submitting") return;
@@ -276,8 +257,7 @@ export default function CareerForm({
         });
       }
 
-      const recaptchaToken = await readToken();
-
+      // reCAPTCHA disabled temporarily - submit without token
       const payload = {
         fullName: form.fullName.trim(),
         email: form.email.trim(),
@@ -297,7 +277,6 @@ export default function CareerForm({
         resumeName: resumeFile?.name ?? "",
         resumeContentType: resumeFile?.type ?? "application/pdf",
         resumeData: resumeBase64,
-        recaptchaToken,
       };
 
       const res = await fetch("/api/career-application", {
@@ -588,6 +567,7 @@ export default function CareerForm({
               </Field>
               <Field label="Gender">
                 <select
+                  id="gender"
                   className={fieldCls}
                   value={form.gender}
                   onChange={(e) => set("gender", e.target.value)}
@@ -677,7 +657,7 @@ export default function CareerForm({
                     <Upload className="h-5 w-5 text-primary" />
                     <p className="text-sm font-medium text-foreground">
                       Please upload your CV / Resume{" "}
-                      <span className="text-primary">*</span>
+                      <span className="text-rose-600">*</span>
                     </p>
                     <p className="text-xs text-muted">
                       PDF, DOC or DOCX · up to 5 MB
@@ -772,7 +752,7 @@ export default function CareerForm({
 
                 <button
                   type="submit"
-                  disabled={status === "submitting" || !RECAPTCHA_SITE_KEY}
+                  disabled={status === "submitting"}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_10px_30px_-10px_var(--primary-glow-strong)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "submitting" ? (
@@ -788,55 +768,21 @@ export default function CareerForm({
                   )}
                 </button>
               </div>
-
-              {errors.math ? (
-                <p className="mt-1.5 text-xs text-rose-600">{errors.math}</p>
-              ) : null}
-
-              {RECAPTCHA_SITE_KEY ? (
-                <div className="mt-4">
-                  <RecaptchaBadge />
-                </div>
-              ) : null}
             </div>
 
-            <Script
-              src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`}
-              strategy="afterInteractive"
-            />
+            {errors.math ? (
+              <p className="mt-1.5 text-xs text-rose-600">{errors.math}</p>
+            ) : null}
+
+            {/* reCAPTCHA disabled temporarily */}
+            {/*
+            <div className="mt-4">
+              <RecaptchaBadge />
+            </div>
+            */}
           </form>
         )}
       </div>
-    </div>
-  );
-}
-
-function RecaptchaBadge() {
-  return (
-    <div className="mt-3 flex justify-center">
-      <p className="text-[11px] text-muted">
-        <span className="font-medium text-foreground/70">
-          Protected by reCAPTCHA
-        </span>
-        <span className="mx-1">·</span>
-        <a
-          href="https://policies.google.com/privacy"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-foreground/70 underline-offset-2 hover:underline"
-        >
-          Privacy
-        </a>
-        <span className="mx-1">·</span>
-        <a
-          href="https://policies.google.com/terms"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-foreground/70 underline-offset-2 hover:underline"
-        >
-          Terms
-        </a>
-      </p>
     </div>
   );
 }

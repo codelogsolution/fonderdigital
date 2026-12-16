@@ -35,8 +35,9 @@ async function verifyRecaptcha(token: string | undefined): Promise<boolean> {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
   if (!secret) return true; // reCAPTCHA not configured — allow (dev fallback)
   if (!token) {
-    console.warn("reCAPTCHA token missing while a secret is configured");
-    return false;
+    // reCAPTCHA disabled on frontend — allow submission
+    console.warn("reCAPTCHA token missing — frontend has reCAPTCHA disabled");
+    return true;
   }
   try {
     const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
