@@ -608,7 +608,7 @@ function AISubSections() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/[0.06] blur-3xl transition-colors group-hover:bg-primary/[0.12]"
+                    className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/6 blur-3xl transition-colors group-hover:bg-primary/12"
                   />
                   <div className="relative">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">

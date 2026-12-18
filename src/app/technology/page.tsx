@@ -59,7 +59,7 @@ export default function TechnologyPage() {
                 <span aria-hidden className="h-px w-7 bg-primary/55" />
                 How we build
               </span>
-              <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-[1.0] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-none tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]">
                 The stack we know{" "}
                 <span className="block bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text pb-1 text-transparent">
                   inside out.
@@ -92,7 +92,11 @@ export default function TechnologyPage() {
             {techGroups.map((group, index) => {
               const CatIcon = techCategoryIcons[group.category as TechCategory];
               return (
-                <Reveal key={group.category} delay={(index % 3) * 0.06} className="h-full">
+                <Reveal
+                  key={group.category}
+                  delay={(index % 3) * 0.06}
+                  className="h-full"
+                >
                   <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-surface/70 p-6 transition-[border-color,background-color] duration-300 hover:border-primary/40 hover:bg-surface sm:p-7">
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -133,7 +137,7 @@ export default function TechnologyPage() {
                           <Link
                             key={item.name}
                             href={href}
-                            className="group/item flex items-center gap-3 rounded-xl border border-border-subtle bg-background px-3 py-2 transition-colors duration-200 hover:border-primary/40 hover:bg-primary/[0.03]"
+                            className="group/item flex items-center gap-3 rounded-xl border border-border-subtle bg-background px-3 py-2 transition-colors duration-200 hover:border-primary/40 hover:bg-primary/3"
                           >
                             {inner}
                           </Link>
@@ -157,16 +161,13 @@ export default function TechnologyPage() {
 
       {/* How we choose — image + principles */}
       <section className="relative isolate overflow-hidden bg-surface/30 py-9 sm:py-9 lg:py-12.5">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-48 top-1/3 h-96 w-96 rounded-full bg-primary/8 blur-[120px]" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
             <Reveal direction="left">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border-subtle">
+              <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-border-subtle">
                 <Image
                   src="/images/photo-1461749280684.webp"
                   alt="Engineer reviewing architecture across two monitors"
@@ -206,7 +207,9 @@ export default function TechnologyPage() {
                       </span>
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-foreground">{title}</p>
+                      <p className="text-sm font-bold text-foreground">
+                        {title}
+                      </p>
                       <p className="mt-1 text-sm leading-relaxed text-muted">
                         {text}
                       </p>

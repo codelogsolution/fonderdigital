@@ -58,7 +58,9 @@ export default function TechDetailPage({ slug }: { slug: string }) {
 
   const prev = (() => {
     const i = techDetailSlugs.indexOf(slug);
-    return techDetails[(i - 1 + techDetailSlugs.length) % techDetailSlugs.length];
+    return techDetails[
+      (i - 1 + techDetailSlugs.length) % techDetailSlugs.length
+    ];
   })();
   const next = (() => {
     const i = techDetailSlugs.indexOf(slug);
@@ -74,7 +76,7 @@ export default function TechDetailPage({ slug }: { slug: string }) {
       <section className="relative py-9 sm:py-9 lg:py-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-grid opacity-35 mask-[linear-gradient(to_bottom,black,transparent_85%)]" />
-          <div className="absolute -right-40 top-8 h-112 w-112 rounded-full bg-primary/10 blur-[120px]" />
+          <div className="absolute -right-40 top-8 h-112 w-md rounded-full bg-primary/10 blur-[120px]" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
@@ -165,11 +167,9 @@ export default function TechDetailPage({ slug }: { slug: string }) {
               Where it fits
             </div>
             <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-              {tech.usedFor.join(
-                " · ",
-              )}
-              . We choose it against the product, the data, and the team that
-              will keep it running — not because it is fashionable.
+              {tech.usedFor.join(" · ")}. We choose it against the product, the
+              data, and the team that will keep it running — not because it is
+              fashionable.
             </p>
           </Reveal>
         </div>

@@ -46,8 +46,7 @@ const capabilities = [
 ];
 
 function serviceIcons(services: string[]) {
-  const has = (k: string) =>
-    services.some((s) => s.toLowerCase().includes(k));
+  const has = (k: string) => services.some((s) => s.toLowerCase().includes(k));
   const icons: LucideIcon[] = [];
   if (has("web") || has("website")) icons.push(Globe);
   if (has("mobile") || has("app")) icons.push(Smartphone);
@@ -74,7 +73,7 @@ function ReelCard({ study }: { study: CaseStudy }) {
             alt={study.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-            className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-1400 ease-out group-hover:scale-105"
           />
         ) : (
           <div className="absolute inset-0 bg-linear-to-br from-primary/25 via-transparent to-accent-2/15" />
@@ -82,7 +81,7 @@ function ReelCard({ study }: { study: CaseStudy }) {
         {WatermarkIcon && (
           <WatermarkIcon
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-[70%] text-white/20 transition-transform duration-700 group-hover:scale-110"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 translate-y-[-70%] text-white/20 transition-transform duration-700 group-hover:scale-110"
           />
         )}
         <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/20 to-transparent" />

@@ -13,15 +13,13 @@ import {
 import Reveal from "@/components/motion/Reveal";
 import type { CaseStudy } from "@/config/site";
 
-type CaseStudyDetailProps = { study: CaseStudy; prev?: CaseStudy; next?: CaseStudy };
+type CaseStudyDetailProps = {
+  study: CaseStudy;
+  prev?: CaseStudy;
+  next?: CaseStudy;
+};
 
-function InfoTile({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
+function InfoTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-border-subtle bg-surface/70 p-4 sm:p-5">
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
@@ -34,17 +32,22 @@ function InfoTile({
   );
 }
 
-export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailProps) {
-  const images = study.gallery?.length ? study.gallery : study.thumbnail ? [study.thumbnail] : [];
+export default function CaseStudyDetail({
+  study,
+  prev,
+  next,
+}: CaseStudyDetailProps) {
+  const images = study.gallery?.length
+    ? study.gallery
+    : study.thumbnail
+      ? [study.thumbnail]
+      : [];
 
   return (
     <>
       {/* Case header */}
       <section className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -131,7 +134,9 @@ export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailPr
                   <div
                     key={src + i}
                     className={`relative overflow-hidden rounded-3xl border border-border-subtle bg-surface/50 ${
-                      images.length === 1 ? "aspect-[16/9]" : "aspect-[16/9] sm:aspect-[4/3]"
+                      images.length === 1
+                        ? "aspect-video"
+                        : "aspect-video sm:aspect-4/3"
                     }`}
                   >
                     <Image
@@ -186,10 +191,7 @@ export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailPr
 
       {/* What was built + stack */}
       <section className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-48 top-1/3 h-96 w-96 rounded-full bg-primary/8 blur-[120px]" />
         </div>
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">

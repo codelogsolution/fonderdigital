@@ -201,7 +201,11 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
               const done = isDone(index);
 
               return (
-                <Reveal key={step.label} delay={index * 0.12} className="h-full">
+                <Reveal
+                  key={step.label}
+                  delay={index * 0.12}
+                  className="h-full"
+                >
                   <div className="group relative flex flex-col items-center text-center">
                     {/* Node marker that sits on the connector line */}
                     <motion.div
@@ -214,8 +218,8 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
                         active
                           ? "border-primary shadow-[0_0_0_6px_var(--primary-glow)]"
                           : done
-                          ? "border-primary/50 shadow-[0_0_0_4px_var(--primary-glow)]"
-                          : "border-border-subtle"
+                            ? "border-primary/50 shadow-[0_0_0_4px_var(--primary-glow)]"
+                            : "border-border-subtle"
                       }`}
                     >
                       <AnimatePresence mode="wait">
@@ -254,7 +258,7 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
                     {/* Card body */}
                     <div className="mt-6 w-full">
                       <div
-                        className={`mx-auto max-w-[240px] rounded-2xl border p-5 transition-all duration-500 ${
+                        className={`mx-auto max-w-60 rounded-2xl border p-5 transition-all duration-500 ${
                           active
                             ? "border-primary/40 bg-surface shadow-[0_18px_40px_-18px_var(--primary-glow)] -translate-y-0.5"
                             : "border-border-subtle bg-surface/60"
@@ -294,7 +298,9 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
               <span className="relative flex h-2.5 w-2.5">
                 <span
                   className={`absolute inline-flex h-full w-full rounded-full ${
-                    activeStep > 0 ? "animate-ping bg-primary/60" : "bg-primary/40"
+                    activeStep > 0
+                      ? "animate-ping bg-primary/60"
+                      : "bg-primary/40"
                   }`}
                 />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
