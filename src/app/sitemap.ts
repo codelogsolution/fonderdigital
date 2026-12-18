@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { caseStudies, servicePages, siteConfig } from "@/config/site";
+import { techDetails } from "@/config/technologies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -15,6 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/services/${service.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...techDetails.map((tech) => ({
+      url: `${base}/technologies/${tech.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...caseStudies.map((study) => ({
       url: `${base}/case-studies/${study.slug}`,

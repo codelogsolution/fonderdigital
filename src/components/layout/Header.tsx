@@ -9,7 +9,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import BrandMark from "@/components/ui/BrandMark";
 import { serviceMenu, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,6 @@ import { useScrollLock } from "@/lib/useScrollLock";
 import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
 import HeaderBookingButton from "@/components/layout/HeaderBookingButton";
 import { useLenis } from "@/components/motion/SmoothScroll";
-
 
 function NavLink({
   label,
@@ -59,16 +58,16 @@ function NavLink({
             active ? "opacity-100" : "opacity-0",
           )}
         />
+        <span
+          aria-hidden
+          className={cn(
+            "absolute -bottom-1.5 left-0 h-px w-full bg-linear-to-r from-primary to-transparent transition-transform duration-300 ease-out",
+            active
+              ? "origin-left scale-x-100"
+              : "origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100",
+          )}
+        />
       </span>
-      <span
-        aria-hidden
-        className={cn(
-          "absolute -bottom-1.5 left-0 h-px w-full bg-linear-to-r from-primary to-transparent transition-transform duration-300 ease-out",
-          active
-            ? "origin-left scale-x-100"
-            : "origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100",
-        )}
-      />
     </Link>
   );
 }
@@ -93,7 +92,7 @@ export default function Header() {
   const closeServices = () => {
     servicesCloseTimer.current = window.setTimeout(
       () => setServicesOpen(false),
-      140,
+      220,
     );
   };
 
@@ -133,14 +132,6 @@ export default function Header() {
       window.removeEventListener("resize", onResize);
     };
   }, [menuOpen]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && servicesOpen) setServicesOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [servicesOpen]);
 
   useEffect(
     () => () => {
@@ -224,12 +215,17 @@ export default function Header() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
-                        transition={{ duration: 0.22, ease: [0.21, 0.47, 0.32, 0.98] }}
-                        onMouseEnter={openServices}
-                        onMouseLeave={closeServices}
-                        className="fixed left-1/2 top-20 z-50 w-full max-w-7xl -translate-x-1/2 pt-2 sm:pt-4"
+                        transition={{
+                          duration: 0.22,
+                          ease: [0.21, 0.47, 0.32, 0.98],
+                        }}
+                        className="fixed left-1/2 top-16 z-50 w-full max-w-7xl -translate-x-1/2 pt-4"
                       >
-                        <div className="glass overflow-hidden rounded-2xl shadow-[0_32px_90px_-20px_rgba(2,6,23,0.28)]">
+                        <div
+                          onMouseEnter={openServices}
+                          onMouseLeave={closeServices}
+                          className="glass overflow-hidden rounded-2xl shadow-[0_32px_90px_-20px_rgba(2,6,23,0.28)]"
+                        >
                           <div className="grid grid-cols-2 gap-x-6 gap-y-8 p-6 sm:p-8 lg:grid-cols-4">
                             {serviceMenu.map((group) => (
                               <div key={group.label}>
@@ -273,15 +269,6 @@ export default function Header() {
                               >
                                 All services
                               </Link>
-                              <a
-                                href={siteConfig.googleBookingUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
-                              >
-                                Book a Call
-                                <ArrowUpRight className="h-3.5 w-3.5" />
-                              </a>
                             </div>
                           </div>
                         </div>
@@ -330,137 +317,123 @@ export default function Header() {
             </AnimatePresence>
           </button>
         </div>
+      </motion.header>
 
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.nav
-              data-lenis-prevent
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain border-t-[0.5px] border-border-subtle bg-background shadow-[0_16px_32px_rgba(2,6,23,0.08)] lg:hidden"
-              aria-label="Mobile"
-            >
-              <div
-                className="flex flex-col gap-1 px-4 py-4"
-              >
-                {siteConfig.nav.map((item) => {
-                  const active = isActive(item.href);
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            data-lenis-prevent
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain border-t-[0.5px] border-border-subtle bg-background shadow-[0_16px_32px_rgba(2,6,23,0.08)] lg:hidden"
+            aria-label="Mobile"
+          >
+            <div className="flex flex-col gap-1 px-4 py-4">
+              {siteConfig.nav.map((item) => {
+                const active = isActive(item.href);
 
-                  if (item.label === "Services") {
-                    return (
-                      <div key={item.href}>
-                        <button
-                          type="button"
-                          onClick={() => setServicesOpen((open) => !open)}
-                          aria-expanded={servicesOpen}
-                          className={cn(
-                            "flex w-full appearance-none items-center justify-between rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors",
-                            active
-                              ? "border-primary/30 bg-primary/5 text-primary"
-                              : "border-transparent text-muted hover:bg-surface-2 hover:text-foreground",
-                          )}
-                        >
-                          {item.label}
-                          <ChevronDown
-                            className={cn(
-                              "h-4 w-4 transition-transform duration-300",
-                              servicesOpen && "rotate-180",
-                            )}
-                          />
-                        </button>
-                        <AnimatePresence initial={false}>
-                          {servicesOpen && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.25, ease: "easeInOut" }}
-                              className="overflow-hidden"
-                            >
-                              <div className="mt-1 space-y-3 pl-3">
-                                {serviceMenu.map((group) => (
-                                  <div key={group.label}>
-                                    <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
-                                      {group.label}
-                                    </p>
-                                    <div className="space-y-0.5">
-                                      {group.items.map((item) => {
-                                        const active = isActive(item.href);
-                                        return (
-                                          <Link
-                                            key={`${group.label}-${item.label}`}
-                                            href={item.href}
-                                            onClick={() => {
-                                              setServicesOpen(false);
-                                              setMenuOpen(false);
-                                            }}
-                                            className={cn(
-                                              "block rounded-lg px-3 py-2 text-sm transition-colors",
-                                              active
-                                                ? "bg-primary/5 font-semibold text-primary"
-                                                : "text-muted hover:bg-surface-2 hover:text-primary",
-                                            )}
-                                          >
-                                            {item.label}
-                                          </Link>
-                                        );
-                                      })}
-                                    </div>
-                                  </div>
-                                ))}
-                                <Link
-                                  href="/services"
-                                  onClick={() => {
-                                    setServicesOpen(false);
-                                    setMenuOpen(false);
-                                  }}
-                                  className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary"
-                                >
-                                  View all services
-                                </Link>
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  }
-
+                if (item.label === "Services") {
                   return (
                     <div key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
+                      <button
+                        type="button"
+                        onClick={() => setServicesOpen((open) => !open)}
+                        aria-expanded={servicesOpen}
                         className={cn(
-                          "block rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors",
+                          "flex w-full appearance-none items-center justify-between rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors",
                           active
                             ? "border-primary/30 bg-primary/5 text-primary"
                             : "border-transparent text-muted hover:bg-surface-2 hover:text-foreground",
                         )}
                       >
                         {item.label}
-                      </Link>
+                        <ChevronDown
+                          className={cn(
+                            "h-4 w-4 transition-transform duration-300",
+                            servicesOpen && "rotate-180",
+                          )}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {servicesOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25, ease: "easeInOut" }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-1 space-y-3 pl-3">
+                              {serviceMenu.map((group) => (
+                                <div key={group.label}>
+                                  <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                                    {group.label}
+                                  </p>
+                                  <div className="space-y-0.5">
+                                    {group.items.map((item) => {
+                                      const active = isActive(item.href);
+                                      return (
+                                        <Link
+                                          key={`${group.label}-${item.label}`}
+                                          href={item.href}
+                                          onClick={() => {
+                                            setServicesOpen(false);
+                                            setMenuOpen(false);
+                                          }}
+                                          className={cn(
+                                            "block rounded-lg px-3 py-2 text-sm transition-colors",
+                                            active
+                                              ? "bg-primary/5 font-semibold text-primary"
+                                              : "text-muted hover:bg-surface-2 hover:text-primary",
+                                          )}
+                                        >
+                                          {item.label}
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   );
-                })}
-                <div
-                  className="mt-3 flex items-center gap-3"
-                >
-                  <div className="lg:hidden">
-                    <ThemeSwitcher />
+                }
+
+                return (
+                  <div key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={cn(
+                        "block rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors",
+                        active
+                          ? "border-primary/30 bg-primary/5 text-primary"
+                          : "border-transparent text-muted hover:bg-surface-2 hover:text-foreground",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
                   </div>
-                  <div className="flex-1">
-                    <HeaderBookingButton />
-                  </div>
+                );
+              })}
+              <div className="mt-3 flex items-center gap-3">
+                <div className="lg:hidden">
+                  <ThemeSwitcher />
+                </div>
+                <div className="flex-1">
+                  <HeaderBookingButton />
                 </div>
               </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </motion.header>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </>
   );
 }

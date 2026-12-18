@@ -1,6 +1,7 @@
 import {
   Bot,
   Code,
+  Code2,
   Compass,
   Database,
   FileText,
@@ -413,6 +414,128 @@ export const servicePages: ServicePage[] = [
         title: "Monitor and plan the next iteration",
         description:
           "Agree on handoff, crash monitoring, analytics, and post-launch support in the project scope. Use real product feedback to prioritize future fixes and features.",
+      },
+    ],
+  },
+  {
+    slug: "custom-software",
+    title: "Custom Software Development",
+    tagline: "Purpose-built software around the way your business actually runs.",
+    description:
+      "We design and build custom software systems tailored to your workflows, data, and team — not off-the-shelf tools forced to fit your business. From internal platforms and admin systems to client-facing products, each build is scoped, tested, and handed over as a maintainable system your team can own.",
+    h1: "Custom Software Development for Real Workflows",
+    icon: Code2,
+    image: "/images/photo-1461749280684.webp",
+    imageAlt: "Engineer building custom software across two monitors",
+    fitFor: [
+      "Your core operations live in tools that no longer fit the way you work.",
+      "You need an internal system that connects data your teams touch every day.",
+      "An off-the-shelf product falls short and you need something purpose-built.",
+    ],
+    features: [
+      "Workflow-first scoping: we map how your team actually works before designing the system",
+      "Data models built around your real entities, permissions, and audit needs",
+      "Role-based access, workflow states, and integrations with the tools you already use",
+      "Modular architecture so features can be added, changed, or removed without rework",
+      "Automated tests and reviewed pull requests as a habit, not a one-time pass",
+      "Documentation and a clean handoff your engineers can continue with confidence",
+    ],
+    stats: [
+      { value: "Workflow", label: "scoping before a single screen" },
+      { value: "Modular", label: "architecture built to change" },
+      { value: "Documented", label: "handoff your team can own" },
+    ],
+    process: [
+      {
+        step: "Discover",
+        title: "Map the real workflow",
+        description:
+          "We start with how your team actually does the work today: the data, the roles, the approvals, and where the current tools break. This becomes the scope, not an idealized version.",
+      },
+      {
+        step: "Design",
+        title: "Model data and permissions",
+        description:
+          "We define the entities, relationships, and access rules that the system must hold, then choose the stack that fits the data shape, the load, and the team that will maintain it.",
+      },
+      {
+        step: "Build",
+        title: "Deliver in reviewed increments",
+        description:
+          "Work ships in small, tested increments behind pull requests and automated checks. You see usable software early, and the design stays honest because each step is reviewed.",
+      },
+      {
+        step: "Integrate",
+        title: "Connect the tools you use",
+        description:
+          "We wire the system into the services your business already depends on, with clear boundaries, retry handling, and audit trails so integrations stay reliable.",
+      },
+      {
+        step: "Hand over",
+        title: "Document and transfer ownership",
+        description:
+          "The build is finished when your team can run and extend it. We hand over working documentation, environments, and monitoring — not a source dump.",
+      },
+    ],
+  },
+  {
+    slug: "backend-development",
+    title: "Backend Development",
+    tagline: "Reliable APIs, data, and integrations that hold under load.",
+    description:
+      "We design and build the backend that powers your product: clean APIs, secure data models, and integrations that stay dependable as traffic and complexity grow. Whether it is a new service or a modernization of an existing system, the goal is a backend your team understands and trusts.",
+    h1: "Backend & API Development You Can Trust",
+    icon: Server,
+    image: "/images/photo-1558494949.webp",
+    imageAlt: "Developer working on backend services and APIs",
+    fitFor: [
+      "You need a new API layer to power a web, mobile, or third-party product.",
+      "Your existing backend is hard to change, scale, or safely monitor.",
+      "You must connect multiple systems, data sources, or services reliably.",
+    ],
+    features: [
+      "Clean REST or GraphQL APIs with versioned, documented contracts",
+      "Data modeling with proper constraints, indexing, and safe migrations",
+      "Authentication, authorization, and least-privilege access by default",
+      "Background jobs, queues, and event-driven work for anything slow",
+      "Observability: structured logs, metrics, and tracing on the hot paths",
+      "CI/CD with tested, repeatable deploys and clear rollback paths",
+    ],
+    stats: [
+      { value: "Typed", label: "API contracts at every boundary" },
+      { value: "Observable", label: "logs, metrics, and tracing" },
+      { value: "CI/CD", label: "tested, repeatable deploys" },
+    ],
+    process: [
+      {
+        step: "Architect",
+        title: "Define the service boundaries",
+        description:
+          "We map the data ownership, API contracts, and integration points before coding, so each service has one clear responsibility and a clean boundary.",
+      },
+      {
+        step: "Data layer",
+        title: "Model what the product must hold",
+        description:
+          "We design schemas, constraints, and indexes around the real queries, then plan safe migrations so schema changes never become a production incident.",
+      },
+      {
+        step: "Implement",
+        title: "Build typed, tested services",
+        description:
+          "Handlers stay thin, domain logic is explicit and tested, and the whole layer is typed so the next engineer inherits a codebase that explains itself.",
+      },
+      {
+        step: "Harden",
+        title: "Secure and make it observable",
+        description:
+          "We add authentication, rate limits, structured logging, and the metrics that will matter under load, before the first real users arrive.",
+      },
+      {
+        step: "Ship & scale",
+        title: "Deploy behind a pipeline",
+        description:
+          "Releases run through CI/CD with health checks and rollback. As traffic grows we add caching, queues, and horizontal scale where the load actually demands it.",
       },
     ],
   },

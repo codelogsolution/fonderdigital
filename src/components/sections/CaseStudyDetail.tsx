@@ -40,7 +40,7 @@ export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailPr
   return (
     <>
       {/* Case header */}
-      <section className="relative isolate overflow-hidden py-14 sm:py-20 lg:py-24">
+      <section className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10"
@@ -159,7 +159,7 @@ export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailPr
 
       {/* Metrics */}
       {study.metrics.length > 0 && (
-        <section className="relative border-y border-border-subtle bg-surface/40 py-12 sm:py-16">
+        <section className="relative border-y border-border-subtle bg-surface/40 py-9 sm:py-9 lg:py-12.5">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
@@ -185,7 +185,7 @@ export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailPr
       )}
 
       {/* What was built + stack */}
-      <section className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-24">
+      <section className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10"
@@ -269,7 +269,7 @@ export default function CaseStudyDetail({ study, prev, next }: CaseStudyDetailPr
 
       {/* Prev / next */}
       {(prev || next) && (
-        <section className="border-t border-border-subtle py-10">
+        <section className="border-t border-border-subtle py-9 sm:py-9 lg:py-12.5">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             {prev ? (
               <Link

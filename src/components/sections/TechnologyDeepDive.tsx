@@ -8,7 +8,7 @@ export default function TechnologyDeepDive() {
   return (
     <section
       aria-labelledby="deep-dive-heading"
-      className="relative isolate overflow-hidden py-6 sm:py-10 lg:py-16"
+      className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid opacity-25 mask-[linear-gradient(to_bottom,black,transparent_90%)]" />
