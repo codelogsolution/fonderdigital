@@ -4,6 +4,7 @@ import { ShowcaseFallback } from "@/components/sections/ShowcaseCard";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
+import ServiceFramework from "@/components/sections/ServiceFramework";
 
 const WebShowcase = dynamic(() => import("@/components/sections/WebShowcase"), {
   loading: () => <ShowcaseFallback cards={2} height={520} />,
@@ -23,6 +24,7 @@ export default function WebDevPage() {
       <ServiceJsonLd slug="web-dev" />
       <ServiceDetail slug="web-dev">
         <WebShowcase />
+        <ServiceFramework slug="web-dev" />
       </ServiceDetail>
     </>
   );

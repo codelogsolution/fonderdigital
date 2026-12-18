@@ -4,6 +4,7 @@ import Image from "next/image";
 import Reveal from "@/components/motion/Reveal";
 import { caseStudies, type CaseStudy } from "@/config/site";
 import {
+  ArrowUpRight,
   ExternalLink,
   LayoutDashboard,
   BotMessageSquare,
@@ -148,15 +149,24 @@ function HighlightCard({
               </div>
 
               <div className="mt-10 flex items-center gap-4">
-                <a
-                  href={study.liveUrl || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={`/case-studies/${study.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   View case study
-                  <ExternalLink className="h-4 w-4" aria-hidden />
-                </a>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </Link>
+                {study.liveUrl && (
+                  <a
+                    href={study.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-5 py-3 text-sm font-bold text-foreground/80 transition-all hover:border-primary/50 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  >
+                    Visit live
+                    <ExternalLink className="h-4 w-4" aria-hidden />
+                  </a>
+                )}
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-5 py-3 text-sm font-bold text-foreground/80 transition-all hover:border-primary/50 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"

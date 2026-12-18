@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -9,9 +9,9 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import BrandMark from "@/components/ui/BrandMark";
-import { servicePages, siteConfig } from "@/config/site";
+import { serviceMenu, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useScrollLock } from "@/lib/useScrollLock";
 import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
@@ -78,8 +78,32 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesCloseTimer = useRef<number | null>(null);
   const { scrollY } = useScroll();
   const { stop, start } = useLenis();
+
+  const openServices = () => {
+    if (servicesCloseTimer.current) {
+      window.clearTimeout(servicesCloseTimer.current);
+      servicesCloseTimer.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const closeServices = () => {
+    servicesCloseTimer.current = window.setTimeout(
+      () => setServicesOpen(false),
+      140,
+    );
+  };
+
+  const closeServicesNow = () => {
+    if (servicesCloseTimer.current) {
+      window.clearTimeout(servicesCloseTimer.current);
+      servicesCloseTimer.current = null;
+    }
+    setServicesOpen(false);
+  };
 
   useScrollLock(menuOpen);
 
@@ -109,6 +133,22 @@ export default function Header() {
       window.removeEventListener("resize", onResize);
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && servicesOpen) setServicesOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [servicesOpen]);
+
+  useEffect(
+    () => () => {
+      if (servicesCloseTimer.current)
+        window.clearTimeout(servicesCloseTimer.current);
+    },
+    [],
+  );
 
   const isActive = (href: string) =>
     href === "/"
@@ -160,7 +200,7 @@ export default function Header() {
           </Link>
 
           <nav
-            className="hidden items-center gap-9 lg:flex"
+            className="hidden items-center gap-7 lg:flex"
             aria-label="Primary"
           >
             {siteConfig.nav.map((item) =>
@@ -168,8 +208,8 @@ export default function Header() {
                 <div
                   key={item.href}
                   className="relative"
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  onMouseEnter={openServices}
+                  onMouseLeave={closeServices}
                 >
                   <NavLink
                     label={item.label}
@@ -181,42 +221,69 @@ export default function Header() {
                   <AnimatePresence>
                     {servicesOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="absolute left-1/2 top-full z-50 w-152 -translate-x-1/2 pt-3"
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.22, ease: [0.21, 0.47, 0.32, 0.98] }}
+                        onMouseEnter={openServices}
+                        onMouseLeave={closeServices}
+                        className="fixed left-1/2 top-20 z-50 w-full max-w-7xl -translate-x-1/2 pt-2 sm:pt-4"
                       >
-                        <div className="glass rounded-2xl p-3 shadow-[0_24px_64px_rgba(2,6,23,0.14)]">
-                          <div className="grid grid-cols-2 gap-1">
-                            {servicePages.map((service) => (
-                              <Link
-                                key={service.slug}
-                                href={`/services/${service.slug}`}
-                                onClick={() => setServicesOpen(false)}
-                                className="group flex items-start gap-3 rounded-xl p-3 transition-colors duration-200 hover:bg-surface-2/70"
-                              >
-                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                  <service.icon className="h-4.5 w-4.5" />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
-                                    {service.title}
-                                  </span>
-                                  <span className="mt-0.5 block truncate text-xs text-muted">
-                                    {service.tagline}
-                                  </span>
-                                </span>
-                              </Link>
+                        <div className="glass overflow-hidden rounded-2xl shadow-[0_32px_90px_-20px_rgba(2,6,23,0.28)]">
+                          <div className="grid grid-cols-2 gap-x-6 gap-y-8 p-6 sm:p-8 lg:grid-cols-4">
+                            {serviceMenu.map((group) => (
+                              <div key={group.label}>
+                                <div className="flex items-center gap-3 border-b border-border-subtle pb-3">
+                                  <span
+                                    aria-hidden
+                                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_12px_var(--primary-glow)]"
+                                  />
+                                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-foreground">
+                                    {group.label}
+                                  </p>
+                                </div>
+                                <ul className="mt-4 space-y-1">
+                                  {group.items.map((svc) => (
+                                    <li key={svc.label}>
+                                      <Link
+                                        href={svc.href}
+                                        onClick={closeServicesNow}
+                                        className="group/item flex items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors duration-200 hover:bg-surface-2/80"
+                                      >
+                                        <svc.icon className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 group-hover/item:scale-110" />
+                                        <span className="text-[13px] font-medium text-foreground transition-colors duration-200 group-hover/item:text-primary">
+                                          {svc.label}
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
                             ))}
                           </div>
-                          <Link
-                            href="/services"
-                            onClick={() => setServicesOpen(false)}
-                            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-surface-2/70 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-surface-2"
-                          >
-                            View all services <ArrowRight className="h-4 w-4" />
-                          </Link>
+                          <div className="flex items-center justify-between gap-4 border-t border-border-subtle bg-surface-2/50 px-6 py-4 sm:px-8">
+                            <p className="text-sm font-medium text-foreground">
+                              Looking for something specific?
+                            </p>
+                            <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+                              <Link
+                                href="/services"
+                                onClick={closeServicesNow}
+                                className="text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                              >
+                                All services
+                              </Link>
+                              <a
+                                href={siteConfig.googleBookingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
+                              >
+                                Book a Call
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            </div>
+                          </div>
                         </div>
                       </motion.div>
                     )}
@@ -312,29 +379,37 @@ export default function Header() {
                               transition={{ duration: 0.25, ease: "easeInOut" }}
                               className="overflow-hidden"
                             >
-                              <div className="mt-1 space-y-0.5 pl-3">
-                                {servicePages.map((service) => {
-                                  const serviceHref = `/services/${service.slug}`;
-                                  const active = isActive(serviceHref);
-                                  return (
-                                    <Link
-                                      key={service.slug}
-                                      href={serviceHref}
-                                      onClick={() => {
-                                        setServicesOpen(false);
-                                        setMenuOpen(false);
-                                      }}
-                                      className={cn(
-                                        "block rounded-lg px-3 py-2 text-sm transition-colors",
-                                        active
-                                          ? "bg-primary/5 text-primary font-semibold"
-                                          : "text-muted hover:bg-surface-2 hover:text-primary",
-                                      )}
-                                    >
-                                      {service.title}
-                                    </Link>
-                                  );
-                                })}
+                              <div className="mt-1 space-y-3 pl-3">
+                                {serviceMenu.map((group) => (
+                                  <div key={group.label}>
+                                    <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                                      {group.label}
+                                    </p>
+                                    <div className="space-y-0.5">
+                                      {group.items.map((item) => {
+                                        const active = isActive(item.href);
+                                        return (
+                                          <Link
+                                            key={`${group.label}-${item.label}`}
+                                            href={item.href}
+                                            onClick={() => {
+                                              setServicesOpen(false);
+                                              setMenuOpen(false);
+                                            }}
+                                            className={cn(
+                                              "block rounded-lg px-3 py-2 text-sm transition-colors",
+                                              active
+                                                ? "bg-primary/5 font-semibold text-primary"
+                                                : "text-muted hover:bg-surface-2 hover:text-primary",
+                                            )}
+                                          >
+                                            {item.label}
+                                          </Link>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                ))}
                                 <Link
                                   href="/services"
                                   onClick={() => {

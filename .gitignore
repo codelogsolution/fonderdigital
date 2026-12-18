@@ -51,6 +51,7 @@ next-env.d.ts
 .claude/
 .cursor/
 .devin/
+AGENTS.md
 
 # Prisma
 prisma-8.md

@@ -4,6 +4,7 @@ import { ShowcaseFallback } from "@/components/sections/ShowcaseCard";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
+import ServiceFramework from "@/components/sections/ServiceFramework";
 
 const ServicePreview = dynamic(() => import("@/components/sections/ServicePreview"), {
   loading: () => <ShowcaseFallback cards={3} height={510} />,
@@ -23,6 +24,7 @@ export default function BrandingPage() {
       <ServiceJsonLd slug="branding" />
       <ServiceDetail slug="branding">
         <ServicePreview slug="branding" />
+        <ServiceFramework slug="branding" />
       </ServiceDetail>
     </>
   );

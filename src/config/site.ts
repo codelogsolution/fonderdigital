@@ -2,6 +2,7 @@ import {
   Bot,
   Code,
   Compass,
+  Database,
   FileText,
   Flame,
   LayoutTemplate,
@@ -9,6 +10,7 @@ import {
   Palette,
   PenTool,
   Radio,
+  Server,
   Sparkles,
   TrendingUp,
   Type,
@@ -45,6 +47,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Technology", href: "/technology" },
     { label: "Work", href: "/work" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
@@ -210,88 +213,6 @@ export const heroSlides: HeroSlide[] = [
   },
 ];
 
-export const heroServices: { label: string; href: string; icon: LucideIcon }[] =
-  [
-    {
-      label: "AI Development",
-      href: "/services/ai-development",
-      icon: Flame,
-    },
-    {
-      label: "Web Development",
-      href: "/services/web-dev",
-      icon: LayoutTemplate,
-    },
-    {
-      label: "App Development",
-      href: "/services/app-dev",
-      icon: MonitorSmartphone,
-    },
-    { label: "SEO", href: "/services/seo", icon: Compass },
-    { label: "Social Marketing", href: "/services/marketing", icon: Radio },
-    { label: "Branding", href: "/services/branding", icon: PenTool },
-    { label: "Content Writing", href: "/services/content", icon: Type },
-  ];
-
-/* Full service list for the hero's bottom tag rail (banner). Each tag
-   links to the service page it belongs to. */
-export const heroRailServices: {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-}[] = [
-  { label: "AI Development", href: "/services/ai-development", icon: Flame },
-  {
-    label: "Generative AI Development",
-    href: "/services/ai-development",
-    icon: Sparkles,
-  },
-  {
-    label: "Agentic AI Development",
-    href: "/services/ai-development",
-    icon: Bot,
-  },
-  {
-    label: "AI Automation and Integration",
-    href: "/services/ai-development",
-    icon: Zap,
-  },
-  {
-    label: "Custom Software Development",
-    href: "/services/web-dev",
-    icon: Code,
-  },
-  { label: "SEO & Growth", href: "/services/seo", icon: Compass },
-  {
-    label: "Web Application Development",
-    href: "/services/web-dev",
-    icon: LayoutTemplate,
-  },
-  {
-    label: "Mobile App Development",
-    href: "/services/app-dev",
-    icon: MonitorSmartphone,
-  },
-  {
-    label: "Content and Copywriting",
-    href: "/services/content",
-    icon: FileText,
-  },
-  { label: "Social Media Marketing", href: "/services/marketing", icon: Radio },
-  {
-    label: "Performance Marketing",
-    href: "/services/marketing",
-    icon: TrendingUp,
-  },
-  {
-    label: "UI/UX and Product Design",
-    href: "/services/branding",
-    icon: Palette,
-  },
-];
-
-export type ProcessStep = { step: string; title: string; description: string };
-
 export type ServicePage = {
   slug: string;
   title: string;
@@ -356,7 +277,7 @@ export const servicePages: ServicePage[] = [
         step: "Build the assistant",
         title: "Connect retrieval, generation, and controls",
         description:
-          "Expose a project-scoped API with FastAPI. Compose retrieval and model calls with LangChain; use LangGraph when the workflow needs state, branching, retries, or a human approval step.",
+          "Expose a project-scoped API with FastAPI. Compose retrieval and model calls with LangChain; use LangGraph when the workflow needs stateful routing, retries, or human handoffs are useful.",
       },
       {
         step: "Evaluate & release",
@@ -521,7 +442,7 @@ export const servicePages: ServicePage[] = [
       { value: "Crawl & index", label: "help search engines access key pages" },
       {
         value: "Useful content",
-        label: "answer the audience’s real questions",
+        label: "answer the audience's real questions",
       },
       {
         value: "Measure & refine",
@@ -728,18 +649,16 @@ export const servicePages: ServicePage[] = [
   },
 ];
 
-export function getServicePage(slug: string): ServicePage | undefined {
-  return servicePages.find((service) => service.slug === slug);
-}
+export type ProcessStep = { step: string; title: string; description: string };
 
-export interface ServicePreviewItem {
+export type ServicePreviewItem = {
   id: string;
   title: string;
   subtitle: string;
   domain: string;
   kind: "app" | "web" | "ai" | "seo" | "brand" | "marketing" | "content";
   entries: string[];
-}
+};
 
 type PreviewSeed = [ServicePreviewItem["kind"], string, string, string[]];
 
@@ -1064,6 +983,10 @@ const servicePreviewSeeds: Record<string, PreviewSeed[]> = {
   ],
 };
 
+export function getServicePage(slug: string): ServicePage | undefined {
+  return servicePages.find((service) => service.slug === slug);
+}
+
 export function getServicePreviewItems(slug: string): ServicePreviewItem[] {
   if (!getServicePage(slug)) return [];
   return (servicePreviewSeeds[slug] ?? []).map(
@@ -1088,10 +1011,13 @@ export type CaseStudy = {
   industry: string;
   period: string;
   title: string;
+  slug: string;
   summary: string;
   services: string[];
   metrics: CaseMetric[];
   features?: string[];
+  techBadges?: string[];
+  categoryBadge?: string;
   techStack?: string[];
   thumbnail?: string;
   gallery?: string[];
@@ -1104,6 +1030,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "AI Engineering · RAG Assistant",
     period: "2025",
     title: "AI-Powered Knowledge Assistant with RAG",
+    slug: "ai-powered-knowledge-assistant-with-rag",
     summary:
       "Built a production-grade AI assistant that answers questions from the company's private knowledge base using Retrieval-Augmented Generation. Implemented end-to-end: data ingestion pipeline, vector search, and conversational interface with source citations.",
     services: [
@@ -1147,6 +1074,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "E-commerce · Health & Fitness",
     period: "2025",
     title: "E-commerce Storefront for Health & Gym Products",
+    slug: "e-commerce-storefront-for-health-gym-products",
     summary:
       "Designed and developed a complete e-commerce platform for selling health supplements (whey protein, mass gainers, pre-workouts) with integrated health guidance content. Built for performance, conversion, and seamless checkout experience.",
     services: [
@@ -1192,6 +1120,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Mobile App · Events & Wellness",
     period: "2024",
     title: "Events & Wellness Platform with Health Integrations",
+    slug: "events-wellness-platform-with-health-integrations",
     summary:
       "Built a comprehensive event management and wellness tracking app for GoodMove. Features live/upcoming/past event listings, activity logging (swimming, cycling, volleyball), Apple Health & Fitbit connectivity, and invitation-only access with OTP authentication.",
     services: [
@@ -1282,6 +1211,7 @@ export const caseStudies: CaseStudy[] = [
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
     ],
     liveUrl: "https://bsmresworkbook.com/",
+    slug: "admin-dashboards-rest-apis-for-web-products",
   },
 ];
 
@@ -1296,7 +1226,7 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "I came to Fonder Digital with basically nothing, just a rough idea of what I wanted for my ecommerce store and a logo I was never satisfied with. They ended up doing the whole thing — the site, the logo refresh, copywriting, even the SEO setup. What I didn’t expect was how much the copywriting made a difference. I thought that part was ‘just writing words’ but they really understood how to talk to my customers. The site launched on time and honestly looked way better than what I had been sketching out in my head. But the thing that sealed it for me was about 9 months in. I noticed my product pages weren’t ranking the way they should have been and my first thought was, oh no, they’re gone now. I reached out and they jumped on a call within a day and sorted it out at no extra charge. I’ve worked with agencies before that would have just said ‘that’s out of scope.’ They didn’t. The one year support promise was actually real.",
+      "I came to Fonder Digital with basically nothing, just a rough idea of what I wanted for my ecommerce store and a logo I was never satisfied with. They ended up doing the whole thing — the site, the logo refresh, copywriting, even the SEO setup. What I didn't expect was how much the copywriting made a difference. I thought that part was 'just writing words' but they really understood how to talk to my customers. The site launched on time and honestly looked way better than what I had been sketching out in my head. But the thing that sealed it for me was about 9 months in. I noticed my product pages weren't ranking the way they should have been and my first thought was, oh no, they're gone now. I reached out and they jumped on a call within a day and sorted it out at no extra charge. I've worked with agencies before that would have just said 'that's out of scope.' They didn't. The one year support promise was actually real.",
     name: "Nadia Boulos",
     rating: 5,
   },
@@ -1308,13 +1238,19 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "I love this company. Their job in designing is perfection. They know what they’re doing and get your job done with satisfaction.",
+      "I love this company. Their job in designing is perfection. They know what they're doing and get your job done with satisfaction.",
     name: "Kynsaai",
     rating: 5,
   },
   {
     quote:
-      "Fonder’s UI/UX team designed our app beautifully. The interface is so smooth and user-friendly that our customers have already started praising it. Their understanding of user experience is remarkable!",
+      "I love this company. Their job in designing is perfection. They know what they're doing and get your job done with satisfaction.",
+    name: "Kynsaai",
+    rating: 5,
+  },
+  {
+    quote:
+      "Fonder's UI/UX team designed our app beautifully. The interface is so smooth and user-friendly that our customers have already started praising it. Their understanding of user experience is remarkable!",
     name: "Programmer Aadi",
     rating: 5,
   },
@@ -1326,13 +1262,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "I got to know about Fonder through a friend, and they didn’t disappoint! Their SEO services boosted our website traffic drastically. We are now ranking on the first page for most keywords. Totally worth it!",
-    name: "Dipesh Dhingra",
-    rating: 5,
-  },
-  {
-    quote:
-      "I found Fonder online and approached them for social media content. Their team is creative and professional, and the posts they’ve been designing are getting excellent engagement. Really happy with the results!",
+      "I found Fonder online and approached them for social media content. Their team is creative and professional, and the posts they've been designing are getting excellent engagement. Really happy with the results!",
     name: "Saurabh Kandari",
     rating: 5,
   },
@@ -1341,5 +1271,248 @@ export const testimonials: Testimonial[] = [
       "I was unsure about hiring an agency for our website redesign, but Fonder proved me wrong! They gave our site a modern and classy look while making it more user-friendly. Excellent service!",
     name: "Rishabh Yadav",
     rating: 5,
+  },
+];
+
+export type TechnologyDeepDive = {
+  name: string;
+  icon: string;
+  role: string;
+  how: string;
+  seenIn: string[];
+  description: string;
+};
+
+export const technologyDeepDives: TechnologyDeepDive[] = [
+  {
+    name: "LangChain",
+    icon: "langchain",
+    role: "Framework for building context-aware language model applications",
+    how: "Pipeline: document ingestion → chunking → embeddings → vector search → LLM generation",
+    seenIn: ["AI Development", "RAG Assistants", "Enterprise Knowledge Bases"],
+    description: "Framework for building context-aware language model applications.",
+  },
+  {
+    name: "LangGraph",
+    icon: "langgraph",
+    role: "Stateful multi-actor orchestration",
+    how: "Graph-based workflow: nodes as agents, edges as message passing, persistence for resuming",
+    seenIn: ["AI Development", "Complex Workflows", "Agentic Systems"],
+    description: "Library for building stateful, multi-actor applications with LLMs.",
+  },
+  {
+    name: "Azure AI Foundry",
+    icon: "azure",
+    role: "Enterprise AI platform",
+    how: "Model selection, prompt flow, and evaluation in a unified Azure portal",
+    seenIn: ["AI Development", "Microsoft Ecosystem", "Large-scale AI"],
+    description: "Microsoft platform for building AI solutions at enterprise scale.",
+  },
+  {
+    name: "PostgreSQL + pgvector",
+    icon: "postgresql",
+    role: "Vector database for RAG",
+    how: "Store embeddings in PostgreSQL, use pgvector for cosine similarity search",
+    seenIn: ["AI Development", "Database", "RAG Systems"],
+    description: "Relational database with vector similarity search for RAG.",
+  },
+];
+
+export type ServiceFramework = {
+  eyebrow: string;
+  heading: string;
+  headingAccent: string;
+  lede: string;
+  stack: string[];
+  flow: { step: string; title: string; description: string; id: string; label: string; detail: string }[];
+  lenses: {
+    title: string;
+    label: string;
+    icon: string;
+    description: string;
+    items: string[];
+  }[];
+  notes: {
+    title: string;
+    text: string;
+    image: string;
+    tag: string;
+  }[];
+};
+
+export const serviceFramework: ServiceFramework = {
+  eyebrow: "Our Approach",
+  heading: "How we build digital products",
+  headingAccent: "End-to-end",
+  lede:
+    "From strategy and design to development and deployment, we follow a proven process that delivers measurable results for every client.",
+  stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Prisma"],
+  flow: [
+    { step: "Discover", title: "Choose a real, bounded use case", description: "Map users, questions, source material, data permissions, failure risks, and the actions an assistant should never take.", id: "1", label: "Discover", detail: "Research and analysis" },
+    { step: "Prepare knowledge", title: "Make approved content retrievable", description: "Parse the selected documents, split them into meaningful chunks, attach useful metadata, create embeddings, and store them in PostgreSQL with pgvector or another suitable retrieval system.", id: "2", label: "Prepare", detail: "Ingestion and embeddings" },
+    { step: "Build the assistant", title: "Connect retrieval, generation, and controls", description: "Expose a project-scoped API with FastAPI. Compose retrieval and model calls with LangChain; use LangGraph when the workflow needs state, branching, retries, or a human approval step.", id: "3", label: "Build", detail: "Development and API" },
+    { step: "Evaluate & release", title: "Test answers and failure paths before launch", description: "Review source relevance, answer quality, refusals, privacy boundaries, latency, and cost against agreed examples. Fix and retest issues, then release through the project's approved hosting and CI/CD process.", id: "4", label: "Evaluate", detail: "Testing and release" },
+  ],
+  lenses: [
+    { title: "Strategy", label: "Strategic", icon: "compass", description: "Define vision and goals", items: ["Research", "Analysis", "Roadmap"] },
+    { title: "Design", label: "Design", icon: "palette", description: "Create user-centered interfaces", items: ["Wireframes", "Prototyping", "Design System"] },
+    { title: "Development", label: "Dev", icon: "code", description: "Build scalable architectures", items: ["Coding", "Testing", "CI/CD"] },
+    { title: "Deployment", label: "Deploy", icon: "cloud", description: "Controlled production releases", items: ["Monitoring", "Rollback", "Launch"] },
+  ],
+  notes: [
+    {
+      title: "Discovery",
+      text:
+        "We start by understanding your business goals, audience, and constraints. Research and analysis inform the roadmap.",
+      image: "/images/photo-1557804506.webp",
+      tag: "Strategy",
+    },
+    {
+      title: "Design",
+      text:
+        "We create wireframes, prototypes, and visual designs that put users first. Accessibility and brand consistency are built in.",
+      image: "/images/photo-1561070791.webp",
+      tag: "Design",
+    },
+    {
+      title: "Development",
+      text:
+        "Clean, maintainable code with automated testing and CI/CD. We build scalable architectures that grow with your business.",
+      image: "/images/photo-1461749280684.webp",
+      tag: "Development",
+    },
+    {
+      title: "Deployment",
+      text:
+        "Controlled production releases with monitoring and rollback plans. We ensure your launch is smooth and reliable.",
+      image: "/images/photo-1460925895917.webp",
+      tag: "Deployment",
+    },
+  ],
+};
+
+export function getServiceFramework(slug: string): ServiceFramework | undefined {
+  return serviceFramework;
+}
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((study) => study.slug === slug);
+}
+
+export const heroServices: {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}[] = [
+  { label: "AI Development", href: "/services/ai-development", icon: Flame },
+  {
+    label: "Web Development",
+    href: "/services/web-dev",
+    icon: LayoutTemplate,
+  },
+  {
+    label: "App Development",
+    href: "/services/app-dev",
+    icon: MonitorSmartphone,
+  },
+  { label: "SEO", href: "/services/seo", icon: Compass },
+  { label: "Social Marketing", href: "/services/marketing", icon: Radio },
+  { label: "Branding", href: "/services/branding", icon: PenTool },
+  { label: "Content Writing", href: "/services/content", icon: Type },
+];
+
+export const heroRailServices: {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}[] = [
+  { label: "AI Development", href: "/services/ai-development", icon: Flame },
+  {
+    label: "Generative AI Development",
+    href: "/services/ai-development",
+    icon: Sparkles,
+  },
+  {
+    label: "Agentic AI Development",
+    href: "/services/ai-development",
+    icon: Bot,
+  },
+  {
+    label: "AI Automation and Integration",
+    href: "/services/ai-development",
+    icon: Zap,
+  },
+  {
+    label: "Custom Software Development",
+    href: "/services/web-dev",
+    icon: Code,
+  },
+  { label: "SEO & Growth", href: "/services/seo", icon: Compass },
+  {
+    label: "Web Application Development",
+    href: "/services/web-dev",
+    icon: LayoutTemplate,
+  },
+  {
+    label: "Mobile App Development",
+    href: "/services/app-dev",
+    icon: MonitorSmartphone,
+  },
+  {
+    label: "Content and Copywriting",
+    href: "/services/content",
+    icon: FileText,
+  },
+  { label: "Social Media Marketing", href: "/services/marketing", icon: Radio },
+  {
+    label: "Performance Marketing",
+    href: "/services/marketing",
+    icon: TrendingUp,
+  },
+  {
+    label: "UI/UX and Product Design",
+    href: "/services/branding",
+    icon: Palette,
+  },
+];
+
+export const serviceMenu: {
+  label: string;
+  items: { label: string; href: string; icon: LucideIcon }[];
+}[] = [
+  {
+    label: "AI & Automation",
+    items: [
+      { label: "AI Development", href: "/services/ai-development", icon: Flame },
+      { label: "Generative AI", href: "/services/ai-development#generative-ai", icon: Sparkles },
+      { label: "Agentic AI", href: "/services/ai-development#agentic-ai", icon: Bot },
+      { label: "RAG Implementation", href: "/services/ai-development#rag", icon: Database },
+      { label: "AI Automation", href: "/services/ai-development#ai-automation", icon: Zap },
+    ],
+  },
+  {
+    label: "Software & Platforms",
+    items: [
+      { label: "Web Development", href: "/services/web-dev", icon: LayoutTemplate },
+      { label: "App Development", href: "/services/app-dev", icon: MonitorSmartphone },
+      { label: "Custom Software", href: "/services/custom-software", icon: Code },
+      { label: "Backend Development", href: "/services/backend-development", icon: Server },
+    ],
+  },
+  {
+    label: "Digital Growth & Marketing",
+    items: [
+      { label: "SEO & Growth", href: "/services/seo", icon: Compass },
+      { label: "Social Media Marketing", href: "/services/marketing#social-media", icon: Radio },
+      { label: "Performance Marketing", href: "/services/marketing", icon: TrendingUp },
+      { label: "Content & Copywriting", href: "/services/content", icon: FileText },
+    ],
+  },
+  {
+    label: "Brand & Design",
+    items: [
+      { label: "Branding & Design", href: "/services/branding", icon: PenTool },
+      { label: "UI/UX Design", href: "/services/branding", icon: Palette },
+    ],
   },
 ];

@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowUpRight,
   BrainCircuit,
   Code2,
+  Globe,
   Search,
+  Server,
   Smartphone,
-  ExternalLink,
+  type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
+import TechIcon from "@/components/ui/TechIcon";
 import Reveal from "@/components/motion/Reveal";
 import { caseStudies, type CaseStudy } from "@/config/site";
 
@@ -41,92 +44,107 @@ const capabilities = [
   },
 ];
 
-function ReelCard({ study, index }: { study: CaseStudy; index: number }) {
+function serviceIcons(services: string[]) {
+  const has = (k: string) =>
+    services.some((s) => s.toLowerCase().includes(k));
+  const icons: LucideIcon[] = [];
+  if (has("web") || has("website")) icons.push(Globe);
+  if (has("mobile") || has("app")) icons.push(Smartphone);
+  if (has("backend") || has("api")) icons.push(Server);
+  if (has("ai") || has("ml")) icons.push(BrainCircuit);
+  return icons;
+}
+
+function ReelCard({ study }: { study: CaseStudy }) {
+  const svcIcons = serviceIcons(study.services).slice(0, 3);
+  const primaryMetric = study.metrics?.[0];
+
   return (
     <article
-      className="relative w-full overflow-hidden rounded-2xl border border-border-subtle bg-surface p-4 shadow-[0_18px_50px_-30px_var(--primary-glow-strong)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_var(--primary-glow-strong)] sm:p-5"
+      className="group relative w-full overflow-hidden rounded-3xl border border-border-subtle bg-surface shadow-[0_20px_50px_-25px_var(--primary-glow)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_30px_60px_-20px_var(--primary-glow)] sm:p-0"
       aria-label={study.title}
     >
-      <div className="relative mb-4 aspect-video overflow-hidden rounded-xl border border-border-subtle bg-surface-2/60">
-        <Image
-          src={study.gallery?.[0] ?? study.thumbnail!}
-          alt={`${study.title} preview`}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 45vw, 30vw"
-          style={{ width: "100%", height: "100%" }}
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-surface/50 via-transparent to-transparent" />
-        <span className="absolute left-3 top-3 rounded-full border border-primary/30 bg-surface/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-primary backdrop-blur-sm">
-          {study.industry}
-        </span>
-        {study.liveUrl && (
-          <a
-            href={study.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-transform hover:scale-105"
-            aria-label={`Visit ${study.title} live`}
-          >
-            <ExternalLink className="h-4 w-4" />
-          </a>
+      {/* 30% image strip up top — real thumbnail, not a flat gradient block */}
+      <div className="relative h-44 overflow-hidden bg-surface-2">
+        {study.thumbnail ? (
+          <Image
+            src={study.thumbnail}
+            alt={study.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
+            className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-linear-to-br from-primary/25 via-transparent to-accent-2/15" />
         )}
-      </div>
-
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-base font-extrabold leading-snug tracking-tight sm:text-lg">
-          {study.title}
-        </h3>
-        <span className="shrink-0 text-[10px] font-bold text-muted">
-          0{index + 1}
-        </span>
-      </div>
-
-      <p className="mt-2 text-xs leading-relaxed text-muted/80 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
-        {study.summary}
-      </p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] text-muted/70">
-        <span className="font-semibold text-foreground/80">{study.client}</span>
-        <span aria-hidden>·</span>
-        <span>{study.period}</span>
-      </div>
-
-      {study.metrics && study.metrics.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {study.metrics.map((metric) => (
-            <span
-              key={metric.label}
-              className="flex items-baseline gap-1.5 rounded-lg border border-primary/15 bg-primary/5 px-2.5 py-1.5"
-            >
-              <span className="text-xs font-extrabold text-primary">
-                {metric.value}
-              </span>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.08em] text-muted">
-                {metric.label}
-              </span>
-            </span>
+        <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/25 to-transparent" />
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4">
+          <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
+            {study.categoryBadge ?? study.industry}
+          </span>
+          <span className="rounded-full border border-white/25 bg-black/40 px-2.5 py-1 text-[10px] font-semibold text-white/80 backdrop-blur-md">
+            {study.period}
+          </span>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-2 p-4">
+          {study.techStack?.slice(0, 5).map((tech) => (
+            <TechIcon key={tech} name={tech} size="sm" />
           ))}
         </div>
-      )}
+      </div>
 
-      {study.techStack && study.techStack.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {study.techStack.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-medium text-primary"
-            >
-              {tech}
-            </span>
-          ))}
-          {study.techStack.length > 4 && (
-            <span className="rounded-full bg-surface-2/60 px-2 py-0.5 text-[9px] font-medium text-muted">
-              +{study.techStack.length - 4}
-            </span>
+      {/* 70% content */}
+      <div className="p-6 sm:p-7">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+            {study.client}
+          </p>
+          {svcIcons.length > 0 && (
+            <div className="flex gap-2 text-muted/60">
+              {svcIcons.map((Icon, i) => (
+                <Icon key={i} className="h-4 w-4" aria-hidden />
+              ))}
+            </div>
           )}
         </div>
-      )}
+        <h3 className="mt-2 text-xl font-extrabold tracking-tight">
+          {study.title}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">
+          {study.summary}
+        </p>
+
+        {primaryMetric && (
+          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-border-subtle bg-surface-2/60 px-4 py-3">
+            <span className="text-2xl font-extrabold tracking-tight text-foreground">
+              {primaryMetric.value}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted">
+              {primaryMetric.label}
+            </span>
+          </div>
+        )}
+
+        <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-5">
+          <Link
+            href={`/case-studies/${study.slug}`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-primary transition-colors hover:text-foreground"
+          >
+            View case study
+            <ArrowUpRight aria-hidden className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          {study.liveUrl && (
+            <a
+              href={study.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-semibold text-muted transition-colors hover:text-foreground"
+            >
+              Live
+            </a>
+          )}
+        </div>
+      </div>
     </article>
   );
 }
@@ -200,12 +218,8 @@ export default function WorkPortfolio() {
               <div className="lg:-rotate-2">
                 <div className="case-reel-mask overflow-hidden">
                   <div className="case-reel flex flex-col gap-5 pb-5">
-                    {[...caseStudies, ...caseStudies].map((study, i) => (
-                      <ReelCard
-                        key={i}
-                        study={study}
-                        index={i % caseStudies.length}
-                      />
+                    {caseStudies.map((study) => (
+                      <ReelCard key={study.slug} study={study} />
                     ))}
                   </div>
                 </div>

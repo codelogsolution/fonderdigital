@@ -226,8 +226,8 @@ function PipelineSection() {
 
   return (
     <section
-      id="rag-architecture"
-      className="relative isolate overflow-hidden border-y border-border-subtle py-20 sm:py-9 lg:py-12.5"
+      id="rag"
+      className="relative isolate scroll-mt-20 overflow-hidden border-y border-border-subtle py-20 sm:py-9 lg:py-12.5"
     >
       <div
         aria-hidden="true"
@@ -522,6 +522,151 @@ const deliveryChecks = [
   },
 ];
 
+const capGroup: Record<string, string> = {
+  "generative-ai": "What's included",
+  "agentic-ai": "How agents are built",
+  "ai-automation": "What's included",
+};
+
+const capabilities: {
+  id: string;
+  icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  description: string;
+  points: string[];
+}[] = [
+  {
+    id: "generative-ai",
+    icon: Sparkles,
+    eyebrow: "Generative AI development",
+    title: "Generation built for your business context",
+    description:
+      "We wire large language models into your product so they produce useful, on-brand output — not generic answers. The model, prompts, and safety rails are chosen around your use case, your data, and the people who review the output.",
+    points: [
+      "Product features: assistants, summaries, drafts, and recommendations grounded in your content",
+      "Prompt design and evaluation: agreed example sets, quality checks, and review before release",
+      "Model selection: cloud, open-weight, or hybrid, matched to latency, cost, and data constraints",
+      "Human review paths where the action is consequential, with clear fallback behavior",
+    ],
+  },
+  {
+    id: "agentic-ai",
+    icon: Bot,
+    eyebrow: "Agentic AI development",
+    title: "Agents that plan, act, and hand off to humans",
+    description:
+      "An agent does not just answer — it plans a sequence of steps, uses tools, and adapts to the results. We design agent workflows around what they may and may not do, with state, retries, and approval gates built in from the start.",
+    points: [
+      "Task decomposition: the work an agent owns, the steps it can plan, and where a human takes over",
+      "Tool use: API calls, search, and integrations scoped by role, with audit logs of every action",
+      "Stateful orchestration with LangGraph-style flows: branches, retries, and checkpoints",
+      "Guardrails: spending and permission limits, refusals, and escalation to your team",
+    ],
+  },
+  {
+    id: "ai-automation",
+    icon: Workflow,
+    eyebrow: "AI automation & integration",
+    title: "AI that connects to the systems you already run",
+    description:
+      "The value of AI shows up when it works with your CRM, your docs, and your queues — not in a demo. We integrate models and agents into real workflows, so a task starts where your team starts it and finishes where your data lives.",
+    points: [
+      "Workflow automation: triggers, approvals, and handoffs mapped to how your team actually works",
+      "Integrations: CRMs, document stores, tickets, and internal APIs wired in with retry and error handling",
+      "Monitoring: latency, cost, answer quality, and failure paths tracked after launch",
+      "Human-in-the-loop review where mistakes are expensive, with clean audit trails",
+    ],
+  },
+];
+
+function AICapabilities() {
+  return (
+    <section
+      id="ai-capabilities"
+      aria-label="AI capabilities"
+      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-28"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-30 mask-[linear-gradient(to_bottom,black,transparent_90%)]"
+      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 max-w-2xl">
+          <Reveal>
+            <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <span aria-hidden className="h-px w-7 bg-primary/55" />
+              AI capabilities
+            </span>
+            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+              From generative AI to agents, built{" "}
+              <span className="bg-linear-to-r from-foreground via-primary to-accent-2 bg-clip-text text-transparent">
+                around your data.
+              </span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Each of these is a real build, scoped to your data and workflow —
+              not a template. Pick one to start, or combine them across a single
+              product.
+            </p>
+          </Reveal>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+          {capabilities.map(
+            (
+              { id, icon: Icon, eyebrow, title, description, points },
+              index,
+            ) => (
+              <Reveal key={id} delay={index * 0.07} className="h-full">
+                <article
+                  id={id}
+                  className="group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface/70 p-6 transition-colors duration-300 hover:border-primary/40 sm:p-7"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/6 blur-2xl transition-colors duration-300 group-hover:bg-primary/13"
+                  />
+                  <div className="relative flex items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform duration-300 group-hover:-translate-y-0.5">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                      {eyebrow}
+                    </span>
+                  </div>
+                  <h3 className="relative mt-5 text-lg font-bold tracking-tight sm:text-xl">
+                    {title}
+                  </h3>
+                  <p className="relative mt-3 text-sm leading-relaxed text-muted">
+                    {description}
+                  </p>
+                  <p className="relative mt-6 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+                    {capGroup[id]}
+                  </p>
+                  <ul className="relative mt-3 space-y-2.5">
+                    {points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 text-sm text-foreground/85"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ),
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function AIEngineeringPage() {
   return (
     <main>
@@ -571,7 +716,7 @@ export default function AIEngineeringPage() {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="#rag-architecture"
+                href="#rag"
                 className="group inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-[0_12px_30px_-16px_var(--primary-glow-strong)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Explore the architecture
@@ -640,6 +785,7 @@ export default function AIEngineeringPage() {
 
       <PipelineSection />
       <ChatbotWalkthrough />
+      <AICapabilities />
 
       <section className="relative isolate overflow-hidden border-y border-border-subtle py-20 sm:py-24 lg:py-28">
         <div

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AIEngineeringPage from "@/components/sections/AIEngineeringPage";
+import ServiceFramework from "@/components/sections/ServiceFramework";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
@@ -17,6 +18,7 @@ export default function AIDevelopmentPage() {
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "AI Chatbot & RAG Development", path: "/services/ai-development" }]} />
       <ServiceJsonLd slug="ai-development" />
       <AIEngineeringPage />
+      <ServiceFramework slug="ai-development" />
     </>
   );
 }

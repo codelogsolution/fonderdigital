@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { servicePages, siteConfig } from "@/config/site";
+import { caseStudies, servicePages, siteConfig } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const routes = ["", "/about", "/career", "/services", "/work", "/contact", "/privacy", "/terms"];
+  const routes = ["", "/about", "/career", "/services", "/technology", "/work", "/contact", "/privacy", "/terms"];
 
   return [
     ...routes.map((route) => ({
@@ -15,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/services/${service.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...caseStudies.map((study) => ({
+      url: `${base}/case-studies/${study.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }
