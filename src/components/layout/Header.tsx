@@ -317,12 +317,11 @@ export default function Header() {
             </AnimatePresence>
           </button>
         </div>
-      </motion.header>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            data-lenis-prevent
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              data-lenis-prevent
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -434,6 +433,7 @@ export default function Header() {
           </motion.nav>
         )}
       </AnimatePresence>
+      </motion.header>
     </>
   );
 }
