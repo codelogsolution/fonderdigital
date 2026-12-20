@@ -896,7 +896,7 @@ export default function CareerForm({
 
               <div className="mt-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3 rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5">
+                  <div className="w-max flex items-center gap-3 rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5">
                     <span className="text-[13px] font-bold text-foreground tabular-nums">
                       {math.a} {math.op} {math.b} =
                     </span>
