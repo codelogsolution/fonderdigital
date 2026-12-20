@@ -45,9 +45,10 @@ const ALLOWED_GENDERS = new Set([
 const MAX_ADDITIONAL_LINKS = 10;
 
 async function removeStoredResume(
-  supabase: ReturnType<typeof getSupabaseAdmin>,
+  supabase: ReturnType<typeof getSupabaseAdmin> | null,
   storageKey: string,
 ): Promise<void> {
+  if (!supabase) return;
   const { error } = await supabase.storage
     .from(RESUME_BUCKET)
     .remove([storageKey]);
@@ -361,36 +362,28 @@ export async function POST(request: NextRequest) {
           : "docx";
     const resumeStorageKey = `applications/${applicationId}/resume.${resumeExtension}`;
 
-    let supabase;
+    let supabase: ReturnType<typeof getSupabaseAdmin> | null = null;
+    let storedResumeKey: string | null = null;
     try {
       supabase = getSupabaseAdmin();
-    } catch (storageConfigError) {
-      console.error("Supabase storage configuration failed:", storageConfigError);
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Resume storage is unavailable. Please try again later.",
-        },
-        { status: 500 },
-      );
-    }
+      const { error: uploadError } = await supabase.storage
+        .from(RESUME_BUCKET)
+        .upload(resumeStorageKey, resumeBuffer, {
+          contentType: resumeContentType,
+          upsert: false,
+        });
 
-    const { error: uploadError } = await supabase.storage
-      .from(RESUME_BUCKET)
-      .upload(resumeStorageKey, resumeBuffer, {
-        contentType: resumeContentType,
-        upsert: false,
-      });
-
-    if (uploadError) {
-      console.error("Resume storage upload failed:", uploadError);
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Resume upload failed. Please try again.",
-        },
-        { status: 500 },
+      if (uploadError) {
+        console.warn("Resume storage upload failed; using database fallback:", uploadError);
+      } else {
+        storedResumeKey = resumeStorageKey;
+      }
+    } catch (storageError) {
+      console.warn(
+        "Supabase storage unavailable; using database fallback:",
+        storageError,
       );
+      supabase = null;
     }
 
     let application;
@@ -416,8 +409,8 @@ export async function POST(request: NextRequest) {
           coverNote: coverNote || null,
           resumeName,
           resumeContentType,
-          resumeData: "",
-          resumeStorageKey,
+          resumeData: storedResumeKey ? "" : resumeData,
+          resumeStorageKey: storedResumeKey,
         }),
         DB_TIMEOUT_MS,
         "application save",
@@ -427,7 +420,9 @@ export async function POST(request: NextRequest) {
       const errMsg =
         dbError instanceof Error ? dbError.message : String(dbError);
       console.warn("DB save failed:", errMsg);
-      await removeStoredResume(supabase, resumeStorageKey);
+      if (storedResumeKey) {
+        await removeStoredResume(supabase, storedResumeKey);
+      }
       if (
         /CareerApplication_phone_key|unique constraint failed.*phone|phone.*unique constraint/i.test(
           errMsg,
