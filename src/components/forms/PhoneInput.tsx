@@ -501,9 +501,6 @@ export function PhoneInput({
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Derive code + national number from the value on every render — no
-  // internal state to drift out of sync (value format: "+91 9876543210"
-  // or legacy "+91" / bare "9876543210").
   const sortedCodes = [...countryCodes].sort(
     (a, b) => b.code.length - a.code.length,
   );
@@ -512,10 +509,8 @@ export function PhoneInput({
         (c) => value.startsWith(c.code + " ") || value === c.code,
       )
     : undefined;
-  const selectedCode = match?.code ?? defaultCountryCode ?? "+91";
 
-  // Strip the code prefix and any accidentally duplicated code inside the
-  // remainder so the number field only holds the national number.
+  const selectedCode = match?.code ?? defaultCountryCode ?? "+91";
   const rawNumber = match ? value.slice(match.code.length).trim() : value;
   const phoneNumber = rawNumber.replace(
     new RegExp(`^(?:\\+${selectedCode.slice(1)})\\s*`),
@@ -587,6 +582,7 @@ export function PhoneInput({
               <div className="relative mb-2 px-1 pt-1">
                 <Search className="absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
                 <input
+                  id="search"
                   ref={searchInputRef}
                   type="text"
                   placeholder="Search country or code..."
