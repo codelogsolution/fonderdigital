@@ -14,6 +14,7 @@ import {
 import { PhoneInput } from "@/components/forms/PhoneInput";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
+import { Toast, useToast } from "@/components/ui/Toast";
 
 const inputBaseClasses =
   "h-12 w-full rounded-2xl bg-background/70 px-2 text-sm text-foreground placeholder:text-muted/60 transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/10";
@@ -102,10 +103,17 @@ const validateField = (field: FormField, value: string): string | undefined => {
   }
 };
 
-export default function ContactForm({ className }: { className?: string }) {
+export default function ContactForm({
+  className,
+  defaultCountryCode,
+}: {
+  className?: string;
+  defaultCountryCode?: string;
+}) {
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
+  const { toast, showToast, dismissToast } = useToast();
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -210,10 +218,21 @@ export default function ContactForm({ className }: { className?: string }) {
         }),
       });
 
-      if (!response.ok) throw new Error("Failed to submit");
+      const data = (await response.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to submit");
+      }
       setStatus("success");
-    } catch {
+      showToast("Your inquiry has been submitted", "success");
+    } catch (error) {
       setStatus("error");
+      showToast(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
     }
   };
 
@@ -246,7 +265,9 @@ export default function ContactForm({ className }: { className?: string }) {
     ) : null;
 
   return (
-    <div className={cn("relative", className)}>
+    <>
+      <Toast toast={toast} onClose={dismissToast} />
+      <div className={cn("relative", className)}>
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <motion.div
@@ -468,6 +489,7 @@ export default function ContactForm({ className }: { className?: string }) {
                       ? inputErrorClasses
                       : inputIdleClasses,
                   )}
+                  defaultCountryCode={defaultCountryCode}
                 />
                 {renderError("phone")}
               </div>
@@ -596,6 +618,7 @@ export default function ContactForm({ className }: { className?: string }) {
           </motion.form>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </>
   );
 }

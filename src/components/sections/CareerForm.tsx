@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Loader2,
   Lock,
+  Plus,
   RotateCcw,
   Upload,
   X,
@@ -14,6 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { getJob, type JobPost } from "@/config/jobs";
+import { Toast, useToast } from "@/components/ui/Toast";
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const RESUME_ACCEPT =
@@ -74,6 +76,7 @@ type FormState = {
   skills: string;
   coverNote: string;
   linkedin: string;
+  additionalLinks: string[];
   consent: boolean;
 };
 
@@ -90,6 +93,7 @@ function emptyForm(): FormState {
     skills: "",
     coverNote: "",
     linkedin: "",
+    additionalLinks: [],
     consent: false,
   };
 }
@@ -103,6 +107,31 @@ const selectArrowCls =
 type ValidationErrors = Partial<
   Record<keyof FormState | "resumeFile" | "math", string>
 >;
+
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function isValidLinkedInUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    const isLinkedIn =
+      host === "linkedin.com" || host.endsWith(".linkedin.com");
+    return (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      isLinkedIn &&
+      /^\/in\/[^/]+\/?$/.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
 
 function Field({
   label,
@@ -134,9 +163,11 @@ function Field({
 export default function CareerForm({
   initialJobSlug,
   className,
+  defaultCountryCode,
 }: {
   initialJobSlug?: string;
   className?: string;
+  defaultCountryCode?: string;
 }) {
   const initialJob: JobPost | undefined = getJob(initialJobSlug);
   const [form, setForm] = useState<FormState>(() => emptyForm());
@@ -150,6 +181,8 @@ export default function CareerForm({
   >("idle");
   const [serverError, setServerError] = useState("");
   const [appId, setAppId] = useState<string | null>(null);
+  const [linkErrors, setLinkErrors] = useState<string[]>([]);
+  const { toast, showToast, dismissToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -157,6 +190,35 @@ export default function CareerForm({
     if (errors[key]) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     }
+  }
+
+  function setAdditionalLink(index: number, value: string) {
+    setForm((prev) => ({
+      ...prev,
+      additionalLinks: prev.additionalLinks.map((link, i) =>
+        i === index ? value : link,
+      ),
+    }));
+    setLinkErrors((prev) => prev.map((error, i) => (i === index ? "" : error)));
+    if (errors.additionalLinks) {
+      setErrors((prev) => ({ ...prev, additionalLinks: undefined }));
+    }
+  }
+
+  function addAdditionalLink() {
+    setForm((prev) => ({
+      ...prev,
+      additionalLinks: [...prev.additionalLinks, ""],
+    }));
+    setLinkErrors((prev) => [...prev, ""]);
+  }
+
+  function removeAdditionalLink(index: number) {
+    setForm((prev) => ({
+      ...prev,
+      additionalLinks: prev.additionalLinks.filter((_, i) => i !== index),
+    }));
+    setLinkErrors((prev) => prev.filter((_, i) => i !== index));
   }
 
   /** Declarative validation runner */
@@ -228,6 +290,17 @@ export default function CareerForm({
         msg: "Enter your key skills",
       },
       {
+        field: "linkedin",
+        test: () => isValidLinkedInUrl(form.linkedin.trim()),
+        msg: "Enter a valid LinkedIn profile URL",
+      },
+      {
+        field: "additionalLinks",
+        test: () =>
+          form.additionalLinks.every((link) => isValidHttpUrl(link.trim())),
+        msg: "Enter a valid URL for every additional link",
+      },
+      {
         field: "resumeFile",
         test: () => !!resumeFile,
         msg: "Upload your CV / resume",
@@ -250,6 +323,12 @@ export default function CareerForm({
         e[rule.field] = rule.msg;
       }
     });
+
+    setLinkErrors(
+      form.additionalLinks.map((link) =>
+        isValidHttpUrl(link.trim()) ? "" : "Enter a valid URL",
+      ),
+    );
 
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -288,6 +367,9 @@ export default function CareerForm({
         companyName: form.company.trim(),
         location: form.location.trim(),
         skills: form.skills.trim(),
+        gender: form.gender,
+        linkedin: form.linkedin.trim(),
+        links: form.additionalLinks.map((link) => link.trim()).filter(Boolean),
         coverNote: form.coverNote.trim(),
         resumeName: resumeFile?.name ?? "",
         resumeContentType: resumeFile?.type ?? "application/pdf",
@@ -302,20 +384,23 @@ export default function CareerForm({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setStatus("error");
-        setServerError(
-          data.message || "Something went wrong. Please try again.",
-        );
+        const message =
+          data.message || "Something went wrong. Please try again.";
+        setServerError(message);
+        showToast(message);
         return;
       }
       setStatus("success");
       setAppId(data.applicationId ?? null);
+      showToast("Application submitted successfully", "success");
     } catch {
       setStatus("error");
-      setServerError(
+      const message =
         "Could not submit right now. Please email your CV to " +
-          siteConfig.infoEmail +
-          " instead.",
-      );
+        siteConfig.infoEmail +
+        " instead.";
+      setServerError(message);
+      showToast(message);
     }
   }
 
@@ -342,12 +427,14 @@ export default function CareerForm({
   }
 
   return (
-    <div
-      className={cn(
-        "grid overflow-hidden rounded-[28px] border border-border-subtle bg-surface/50 shadow-[0_24px_70px_-30px_rgba(23,19,15,0.35)] lg:grid-cols-[minmax(320px,420px)_1fr]",
-        className,
-      )}
-    >
+    <>
+      <Toast toast={toast} onClose={dismissToast} />
+      <div
+        className={cn(
+          "grid overflow-hidden rounded-[28px] border border-border-subtle bg-surface/50 shadow-[0_24px_70px_-30px_rgba(23,19,15,0.35)] lg:grid-cols-[minmax(320px,420px)_1fr]",
+          className,
+        )}
+      >
       {/* Left panel — company / trust */}
       <aside className="relative flex flex-col gap-10 bg-(--card-visual-bg) p-8 text-(--card-visual-ink) lg:p-10">
         <div
@@ -513,6 +600,7 @@ export default function CareerForm({
                   value={form.phone}
                   onChange={(val) => set("phone", val)}
                   placeholder="98765 43210"
+                  defaultCountryCode={defaultCountryCode}
                 />
               </Field>
               <Field
@@ -626,6 +714,73 @@ export default function CareerForm({
                   placeholder="e.g. React, Next.js, TypeScript, RAG"
                 />
               </Field>
+            </div>
+
+            <div className="mt-4">
+              <Field
+                label="LinkedIn URL"
+                required
+                htmlFor="linkedin"
+                error={errors.linkedin}
+              >
+                <input
+                  id="linkedin"
+                  type="url"
+                  className={fieldCls}
+                  value={form.linkedin}
+                  onChange={(e) => set("linkedin", e.target.value)}
+                  placeholder="Add URL: e.g. https://linkedin.com/in/username"
+                  autoComplete="url"
+                />
+              </Field>
+
+              {form.additionalLinks.map((link, index) => (
+                <div key={index} className="mt-3 flex items-start gap-2">
+                  <div className="min-w-0 flex-1">
+                    <label
+                      htmlFor={`additional-link-${index}`}
+                      className={labelCls}
+                    >
+                      Additional Link {index + 1}
+                    </label>
+                    <input
+                      id={`additional-link-${index}`}
+                      type="url"
+                      className={fieldCls}
+                      value={link}
+                      onChange={(e) => setAdditionalLink(index, e.target.value)}
+                      placeholder="e.g. https://github.com/username, https://portfolio.com, etc."
+                    />
+                    {linkErrors[index] ? (
+                      <p className="mt-1 text-xs text-rose-600">
+                        {linkErrors[index]}
+                      </p>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeAdditionalLink(index)}
+                    className="mt-6.5 rounded-xl border border-border-subtle p-3 text-muted transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                    aria-label={`Remove additional link ${index + 1}`}
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+
+              <button
+                type="button"
+                onClick={addAdditionalLink}
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80"
+              >
+                <Plus className="h-4 w-4" />
+                Add another link
+              </button>
+              {errors.additionalLinks ? (
+                <p className="mt-1 text-xs text-rose-600">
+                  {errors.additionalLinks}
+                </p>
+              ) : null}
             </div>
 
             <div className="mt-4">
@@ -826,7 +981,8 @@ export default function CareerForm({
           </form>
         )}
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 

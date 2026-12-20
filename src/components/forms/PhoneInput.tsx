@@ -483,6 +483,7 @@ interface PhoneInputProps {
   inputClassName?: string;
   placeholder?: string;
   disabled?: boolean;
+  defaultCountryCode?: string;
 }
 
 export function PhoneInput({
@@ -494,6 +495,7 @@ export function PhoneInput({
   inputClassName,
   placeholder: customPlaceholder,
   disabled = false,
+  defaultCountryCode,
 }: PhoneInputProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -510,7 +512,7 @@ export function PhoneInput({
         (c) => value.startsWith(c.code + " ") || value === c.code,
       )
     : undefined;
-  const selectedCode = match?.code ?? "+91";
+  const selectedCode = match?.code ?? defaultCountryCode ?? "+91";
 
   // Strip the code prefix and any accidentally duplicated code inside the
   // remainder so the number field only holds the national number.

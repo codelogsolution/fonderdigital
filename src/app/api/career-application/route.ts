@@ -3,6 +3,7 @@ import { db } from "@/prisma/db";
 import { Resend } from "resend";
 import { siteConfig } from "@/config/site";
 import { getJob } from "@/config/jobs";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
 const resendApiKey = process.env.RESEND_API_KEY;
 const infoEmail = process.env.INFO_EMAIL || siteConfig.infoEmail;
@@ -10,11 +11,106 @@ const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 const DB_TIMEOUT_MS = 30000;
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB, like PwC/Appinventiv
+const RESUME_BUCKET = "career-resumes";
 const ALLOWED_RESUME_TYPES = new Set([
   "application/pdf",
   "application/msword",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ]);
+const ALLOWED_EXPERIENCE = new Set([
+  "Fresher",
+  "1-2 years",
+  "3-5 years",
+  "6-8 years",
+  "8-10 years",
+  "10+ years",
+]);
+const ALLOWED_NOTICE_PERIODS = new Set([
+  "Immediate",
+  "15 days",
+  "30 days",
+  "45 days",
+  "60+ days",
+]);
+const ALLOWED_GENDERS = new Set([
+  "Prefer not to say",
+  "Female",
+  "Male",
+  "Other",
+]);
+const MAX_ADDITIONAL_LINKS = 10;
+
+async function removeStoredResume(
+  supabase: ReturnType<typeof getSupabaseAdmin>,
+  storageKey: string,
+): Promise<void> {
+  const { error } = await supabase.storage
+    .from(RESUME_BUCKET)
+    .remove([storageKey]);
+  if (error) {
+    console.error("Resume storage cleanup failed:", error);
+  }
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function readString(body: Record<string, unknown>, key: string): string {
+  const value = body[key];
+  return typeof value === "string" ? value : "";
+}
+
+function readStringArray(
+  body: Record<string, unknown>,
+  key: string,
+): string[] | null {
+  const value = body[key];
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+    return null;
+  }
+  return value;
+}
+
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function isValidLinkedInUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    return (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      (host === "linkedin.com" || host.endsWith(".linkedin.com")) &&
+      /^\/in\/[^/]+\/?$/.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isValidPhone(value: string): boolean {
+  const match = value.match(/^\+\d{1,3} ([0-9 ]{6,15})$/);
+  return Boolean(match && match[1].replace(/\s/g, "").length >= 6);
+}
+
+function normalizePhone(value: string): string {
+  const match = value.match(/^\+(\d{1,3}) ([0-9 ]{6,15})$/);
+  if (!match) return value;
+  return `+${match[1]} ${match[2].replace(/\s/g, "")}`;
+}
+
+function isValidBase64(value: string): boolean {
+  if (!value || value.length % 4 !== 0) return false;
+  return /^[A-Za-z0-9+/]*={0,2}$/.test(value);
+}
 
 function withTimeout<T>(
   promise: Promise<T>,
@@ -71,28 +167,35 @@ function escapeHtml(value: string): string {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const {
-      fullName,
-      email,
-      phone,
-      jobSlug,
-      totalExperience,
-      noticePeriod,
-      ctc,
-      companyName,
-      location,
-      skills,
-      linkedin,
-      coverNote,
-      resumeName,
-      resumeContentType,
-      resumeData,
-      recaptchaToken,
-    } = body as Record<string, string | undefined>;
+    if (!isObject(body)) {
+      return NextResponse.json(
+        { success: false, message: "Invalid request" },
+        { status: 400 },
+      );
+    }
+
+    const fullName = readString(body, "fullName").trim();
+    const email = readString(body, "email").trim().toLowerCase();
+    const phone = normalizePhone(readString(body, "phone").trim());
+    const jobSlug = readString(body, "jobSlug").trim();
+    const totalExperience = readString(body, "totalExperience").trim();
+    const noticePeriod = readString(body, "noticePeriod").trim();
+    const ctc = readString(body, "ctc").trim();
+    const companyName = readString(body, "companyName").trim();
+    const location = readString(body, "location").trim();
+    const skills = readString(body, "skills").trim();
+    const gender = readString(body, "gender").trim();
+    const linkedin = readString(body, "linkedin").trim();
+    const links = readStringArray(body, "links");
+    const coverNote = readString(body, "coverNote").trim();
+    const resumeName = readString(body, "resumeName").trim();
+    const resumeContentType = readString(body, "resumeContentType").trim();
+    const resumeData = readString(body, "resumeData").trim();
+    const recaptchaToken = readString(body, "recaptchaToken").trim();
 
     if (
-      !fullName?.trim() ||
-      !email?.trim() ||
+      !fullName ||
+      !email ||
       !totalExperience ||
       !resumeName ||
       !resumeContentType ||
@@ -104,9 +207,117 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (
+      fullName.length < 2 ||
+      fullName.length > 200 ||
+      companyName.length < 2 ||
+      companyName.length > 200 ||
+      location.length < 2 ||
+      location.length > 200 ||
+      skills.length < 2 ||
+      skills.length > 1000 ||
+      coverNote.length > 2000
+    ) {
+      return NextResponse.json(
+        { success: false, message: "One or more fields are invalid" },
+        { status: 400 },
+      );
+    }
+
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       return NextResponse.json(
         { success: false, message: "Enter a valid email address" },
+        { status: 400 },
+      );
+    }
+
+    try {
+      const existingApplication =
+        await db.orm.public.CareerApplication.where({ email }).first();
+      if (existingApplication) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "An application with this email already exists",
+          },
+          { status: 409 },
+        );
+      }
+    } catch (dbError) {
+      console.error("Duplicate email check failed:", dbError);
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Could not verify the email. Please try again.",
+        },
+        { status: 500 },
+      );
+    }
+
+    if (!isValidPhone(phone)) {
+      return NextResponse.json(
+        { success: false, message: "Enter a valid mobile number" },
+        { status: 400 },
+      );
+    }
+
+    try {
+      const existingApplication =
+        await db.orm.public.CareerApplication.where({ phone }).first();
+      if (existingApplication) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "An application with this mobile number already exists",
+          },
+          { status: 409 },
+        );
+      }
+    } catch (dbError) {
+      console.error("Duplicate mobile check failed:", dbError);
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Could not verify the mobile number. Please try again.",
+        },
+        { status: 500 },
+      );
+    }
+
+    if (
+      !ALLOWED_EXPERIENCE.has(totalExperience) ||
+      !ALLOWED_NOTICE_PERIODS.has(noticePeriod) ||
+      !ALLOWED_GENDERS.has(gender)
+    ) {
+      return NextResponse.json(
+        { success: false, message: "One or more selections are invalid" },
+        { status: 400 },
+      );
+    }
+
+    if (!isValidLinkedInUrl(linkedin)) {
+      return NextResponse.json(
+        { success: false, message: "Enter a valid LinkedIn profile URL" },
+        { status: 400 },
+      );
+    }
+
+    if (
+      links === null ||
+      links.length > MAX_ADDITIONAL_LINKS ||
+      links.some((link) => !isValidHttpUrl(link.trim()))
+    ) {
+      return NextResponse.json(
+        { success: false, message: "One or more link URLs are invalid" },
+        { status: 400 },
+      );
+    }
+
+    const normalizedLinks = links.map((link) => link.trim()).filter(Boolean);
+
+    if (jobSlug && !getJob(jobSlug)) {
+      return NextResponse.json(
+        { success: false, message: "Invalid job selection" },
         { status: 400 },
       );
     }
@@ -117,6 +328,13 @@ export async function POST(request: NextRequest) {
           success: false,
           message: "Resume must be PDF, DOC or DOCX",
         },
+        { status: 400 },
+      );
+    }
+
+    if (!isValidBase64(resumeData)) {
+      return NextResponse.json(
+        { success: false, message: "Resume data is malformed" },
         { status: 400 },
       );
     }
@@ -145,29 +363,73 @@ export async function POST(request: NextRequest) {
     }
 
     const job = jobSlug ? getJob(jobSlug) : undefined;
+    const applicationId = crypto.randomUUID();
+    const resumeExtension =
+      resumeContentType === "application/pdf"
+        ? "pdf"
+        : resumeContentType === "application/msword"
+          ? "doc"
+          : "docx";
+    const resumeStorageKey = `applications/${applicationId}/resume.${resumeExtension}`;
+
+    let supabase;
+    try {
+      supabase = getSupabaseAdmin();
+    } catch (storageConfigError) {
+      console.error("Supabase storage configuration failed:", storageConfigError);
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Resume storage is unavailable. Please try again later.",
+        },
+        { status: 500 },
+      );
+    }
+
+    const { error: uploadError } = await supabase.storage
+      .from(RESUME_BUCKET)
+      .upload(resumeStorageKey, resumeBuffer, {
+        contentType: resumeContentType,
+        upsert: false,
+      });
+
+    if (uploadError) {
+      console.error("Resume storage upload failed:", uploadError);
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Resume upload failed. Please try again.",
+        },
+        { status: 500 },
+      );
+    }
 
     // Persist
     let application;
     try {
       application = await withTimeout(
         db.orm.public.CareerApplication.create({
-          fullName: fullName.slice(0, 200),
-          email: email.slice(0, 200),
-          phone: phone?.trim() ? phone.slice(0, 50) : null,
+          id: applicationId,
+          fullName,
+          email,
+          phone,
           jobSlug: jobSlug ? jobSlug.slice(0, 100) : null,
-          totalExperience: totalExperience.slice(0, 100),
-          noticePeriod: noticePeriod ? noticePeriod.slice(0, 100) : null,
-          ctc: ctc ? ctc.slice(0, 100) : null,
-          companyName: companyName?.trim()
-            ? companyName.slice(0, 200)
+          totalExperience,
+          noticePeriod,
+          ctc: ctc || null,
+          companyName,
+          location,
+          skills,
+          gender,
+          linkedin,
+          links: normalizedLinks.length
+            ? JSON.stringify(normalizedLinks)
             : null,
-          location: location?.trim() ? location.slice(0, 200) : null,
-          skills: skills?.trim() ? skills.slice(0, 1000) : null,
-          linkedin: linkedin?.trim() ? linkedin.slice(0, 500) : null,
-          coverNote: coverNote?.trim() ? coverNote.slice(0, 2000) : null,
-          resumeName: resumeName.slice(0, 255),
-          resumeContentType: resumeContentType.slice(0, 100),
-          resumeData: String(resumeData),
+          coverNote: coverNote || null,
+          resumeName,
+          resumeContentType,
+          resumeData: "",
+          resumeStorageKey,
         }),
         DB_TIMEOUT_MS,
         "application save",
@@ -177,6 +439,33 @@ export async function POST(request: NextRequest) {
       const errMsg =
         dbError instanceof Error ? dbError.message : String(dbError);
       console.warn("DB save failed:", errMsg);
+      await removeStoredResume(supabase, resumeStorageKey);
+      if (
+        /CareerApplication_phone_key|unique constraint failed.*phone|phone.*unique constraint/i.test(
+          errMsg,
+        )
+      ) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "An application with this mobile number already exists",
+          },
+          { status: 409 },
+        );
+      }
+      if (
+        /CareerApplication_email_key|unique constraint failed.*email|email.*unique constraint/i.test(
+          errMsg,
+        )
+      ) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "An application with this email already exists",
+          },
+          { status: 409 },
+        );
+      }
       application = null;
     }
 
@@ -191,7 +480,11 @@ export async function POST(request: NextRequest) {
           ["Current / last company", companyName?.trim() || "—"],
           ["Location", location?.trim() || "—"],
           ["Key skills", skills?.trim() || "—"],
-          ["LinkedIn", linkedin?.trim() || "—"],
+          ["LinkedIn", linkedin],
+          [
+            "Additional links",
+            normalizedLinks.length ? normalizedLinks.join(", ") : "—",
+          ],
         ];
 
         const rowsHtml = rows

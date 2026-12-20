@@ -195,6 +195,13 @@
                   "kind": "scalar"
                 }
               },
+              "gender": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -210,6 +217,13 @@
                 }
               },
               "linkedin": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "links": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -271,6 +285,13 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              },
+              "resumeStorageKey": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {},
@@ -294,6 +315,9 @@
                 "fullName": {
                   "column": "fullName"
                 },
+                "gender": {
+                  "column": "gender"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -302,6 +326,9 @@
                 },
                 "linkedin": {
                   "column": "linkedin"
+                },
+                "links": {
+                  "column": "links"
                 },
                 "location": {
                   "column": "location"
@@ -326,6 +353,9 @@
                 },
                 "totalExperience": {
                   "column": "totalExperience"
+                },
+                "resumeStorageKey": {
+                  "column": "resumeStorageKey"
                 }
               },
               "namespaceId": "public",
@@ -555,6 +585,11 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "gender": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -566,6 +601,11 @@
                   "nullable": true
                 },
                 "linkedin": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "links": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -609,6 +649,11 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
+                },
+                "resumeStorageKey": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 }
               },
               "foreignKeys": [],
@@ -618,7 +663,18 @@
                   "id"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "email"
+                  ]
+                },
+                {
+                  "columns": [
+                    "phone"
+                  ]
+                }
+              ]
             },
             "ContactInquiry": {
               "columns": {
@@ -685,7 +741,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4baa623137679b50c4056a7a17f76d21e5249d59563865f0cbb57e2da11b39c4"
+    "storageHash": "e1387001655f059a4ad7115bbe5124a00e9eaf83d8274fadf8e6e3b5b1c3d2ca"
   },
   "execution": {
     "executionHash": "9c8728284c694c8793105386ed87fd5175353abced693f2af297a040e37611f7",

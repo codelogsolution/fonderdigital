@@ -1,6 +1,7 @@
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import CareerPageClient from "@/components/sections/CareerPageClient";
+import { getRequestCountryCode } from "@/lib/requestCountry";
 
 export const metadata = createPageMetadata({
   title: "Careers at Fonder Digital | Join Our Team",
@@ -16,6 +17,7 @@ type PageProps = {
 export default async function CareerPage({ searchParams }: PageProps) {
   const { job } = await searchParams;
   const jobSlug = typeof job === "string" ? job : undefined;
+  const defaultCountryCode = await getRequestCountryCode();
 
   return (
     <>
@@ -25,7 +27,10 @@ export default async function CareerPage({ searchParams }: PageProps) {
           { name: "Careers", path: "/career" },
         ]}
       />
-      <CareerPageClient jobSlug={jobSlug} />
+      <CareerPageClient
+        jobSlug={jobSlug}
+        defaultCountryCode={defaultCountryCode}
+      />
     </>
   );
 }

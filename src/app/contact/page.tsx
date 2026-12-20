@@ -6,6 +6,7 @@ import Reveal from "@/components/motion/Reveal";
 import { ConsultationCTA } from "@/components/booking/ConsultationCTA";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { getRequestCountryCode } from "@/lib/requestCountry";
 
 export const metadata = createPageMetadata({
   title: "Contact Fonder Digital | Discuss your project",
@@ -17,7 +18,9 @@ export const metadata = createPageMetadata({
 const whatsappDigits = "91" + siteConfig.whatsappNumber.replace(/\D/g, "");
 const whatsappHref = `https://wa.me/${whatsappDigits}`;
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const defaultCountryCode = await getRequestCountryCode();
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -38,7 +41,7 @@ export default function ContactPage() {
           <div className="lg:rounded-4xl lg:bg-surface lg:p-10 lg:shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]">
             <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">
               <Reveal className="min-w-0 lg:col-span-7">
-                <ContactForm />
+                <ContactForm defaultCountryCode={defaultCountryCode} />
               </Reveal>
 
               <Reveal delay={0.1} className="min-w-0 lg:col-span-5">

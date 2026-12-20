@@ -4,6 +4,7 @@ import { useState, useMemo, Fragment } from "react";
 import { CalendarDays, Loader2, X, Clock, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Modal from "@/components/ui/Modal";
+import { Toast, useToast } from "@/components/ui/Toast";
 
 const DURATION_OPTIONS = [
   { value: "30", label: "30 min" },
@@ -56,6 +57,7 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
   const [step, setStep] = useState(1);
+  const { toast, showToast, dismissToast } = useToast();
 
   const formattedDate = useMemo(() => {
     if (!bookingData.date) return null;
@@ -88,7 +90,7 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
     setIsSubmitting(true);
     try {
       const dateStr = `${bookingData.date}T${bookingData.time}:00`;
-      await fetch("/api/book-call", {
+      const response = await fetch("/api/book-call", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -100,9 +102,21 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
           duration: parseInt(bookingData.duration),
         }),
       });
+      const data = (await response.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to schedule your call");
+      }
       setView("confirmed");
+      showToast("Your call has been scheduled", "success");
     } catch (error) {
       console.error("Scheduling failed:", error);
+      showToast(
+        error instanceof Error
+          ? error.message
+          : "Couldn't schedule your call. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -151,7 +165,9 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
   });
 
   return (
-    <Modal
+    <>
+      <Toast toast={toast} onClose={dismissToast} />
+      <Modal
       isOpen={isOpen}
       onClose={onClose}
       labelledBy="modal-title"
@@ -574,7 +590,8 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
             </form>
           )}
         </div>
-      </Modal>
+        </Modal>
+      </>
   );
 }
 

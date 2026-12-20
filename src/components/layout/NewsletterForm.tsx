@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, Check, Loader2, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
+import { Toast, useToast } from "@/components/ui/Toast";
 
 type NewsletterFormProps = { className?: string };
 
@@ -12,6 +13,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 export default function NewsletterForm({ className }: NewsletterFormProps) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const { toast, showToast, dismissToast } = useToast();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -23,16 +25,29 @@ export default function NewsletterForm({ className }: NewsletterFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), subscribed: true }),
       });
-      if (!response.ok) throw new Error("Failed to subscribe");
+      const data = (await response.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to subscribe");
+      }
       setStatus("success");
-    } catch {
+      showToast("You're on the list!", "success");
+    } catch (error) {
       setStatus("error");
+      showToast(
+        error instanceof Error
+          ? error.message
+          : "Couldn't confirm your subscription.",
+      );
     }
   };
 
   if (status === "success") {
     return (
-      <div
+      <>
+        <Toast toast={toast} onClose={dismissToast} />
+        <div
         className={cn(
           "flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-5 py-4",
           className,
@@ -46,13 +61,16 @@ export default function NewsletterForm({ className }: NewsletterFormProps) {
           You&apos;re on the list — a welcome email is on its way to{" "}
           <span className="font-semibold">{email}</span>.
         </p>
-      </div>
+        </div>
+      </>
     );
   }
 
   if (status === "error") {
     return (
-      <div
+      <>
+        <Toast toast={toast} onClose={dismissToast} />
+        <div
         className={cn(
           "flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/5 px-5 py-4",
           className,
@@ -72,12 +90,15 @@ export default function NewsletterForm({ className }: NewsletterFormProps) {
           </a>
           .
         </p>
-      </div>
+        </div>
+      </>
     );
   }
 
   return (
-    <form
+    <>
+      <Toast toast={toast} onClose={dismissToast} />
+      <form
       onSubmit={handleSubmit}
       className={cn(
         "flex items-center gap-2 rounded-2xl border border-border-subtle bg-surface-2/60 p-2 transition-colors duration-300 focus-within:border-primary/50",
@@ -109,6 +130,7 @@ export default function NewsletterForm({ className }: NewsletterFormProps) {
           </>
         )}
       </button>
-    </form>
+      </form>
+    </>
   );
 }

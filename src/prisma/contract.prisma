@@ -30,8 +30,8 @@ model ContactInquiry {
 model CareerApplication {
   id        String   @id @onCreate(uuid())
   fullName  String
-  email     String
-  phone     String?
+  email     String  @unique
+  phone     String? @unique
   jobSlug   String?
 
   totalExperience String?
@@ -40,12 +40,15 @@ model CareerApplication {
   companyName     String?
   location        String?
   skills          String?
+  gender          String?
   linkedin        String?
+  links           String?
   coverNote       String?
 
   resumeName       String
   resumeContentType String
   resumeData       String
+  resumeStorageKey String?
 
   createdAt DateTime @default(now())
 }

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'4baa623137679b50c4056a7a17f76d21e5249d59563865f0cbb57e2da11b39c4'>;
+  StorageHashBase<'e1387001655f059a4ad7115bbe5124a00e9eaf83d8274fadf8e6e3b5b1c3d2ca'>;
 export type ExecutionHash =
   ExecutionHashBase<'9c8728284c694c8793105386ed87fd5175353abced693f2af297a040e37611f7'>;
 export type ProfileHash =
@@ -325,15 +325,18 @@ export namespace Models {
     ctc: FieldOutputTypes['public']['CareerApplication']['ctc'];
     email: FieldOutputTypes['public']['CareerApplication']['email'];
     fullName: FieldOutputTypes['public']['CareerApplication']['fullName'];
+    gender: FieldOutputTypes['public']['CareerApplication']['gender'];
     id: FieldOutputTypes['public']['CareerApplication']['id'];
     jobSlug: FieldOutputTypes['public']['CareerApplication']['jobSlug'];
     linkedin: FieldOutputTypes['public']['CareerApplication']['linkedin'];
+    links: FieldOutputTypes['public']['CareerApplication']['links'];
     location: FieldOutputTypes['public']['CareerApplication']['location'];
     noticePeriod: FieldOutputTypes['public']['CareerApplication']['noticePeriod'];
     phone: FieldOutputTypes['public']['CareerApplication']['phone'];
     resumeContentType: FieldOutputTypes['public']['CareerApplication']['resumeContentType'];
     resumeData: FieldOutputTypes['public']['CareerApplication']['resumeData'];
     resumeName: FieldOutputTypes['public']['CareerApplication']['resumeName'];
+    resumeStorageKey: FieldOutputTypes['public']['CareerApplication']['resumeStorageKey'];
     skills: FieldOutputTypes['public']['CareerApplication']['skills'];
     totalExperience: FieldOutputTypes['public']['CareerApplication']['totalExperience'];
     readonly [RelationKeys]?: never;
@@ -498,6 +501,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly gender: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -511,6 +520,12 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly linkedin: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly links: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
@@ -552,6 +567,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly resumeStorageKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly skills: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -566,7 +587,10 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
+              uniques: readonly [
+                { readonly columns: readonly ['email'] },
+                { readonly columns: readonly ['phone'] },
+              ];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
@@ -757,6 +781,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly gender: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -766,6 +794,10 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly linkedin: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly links: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -793,6 +825,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly resumeStorageKey: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly skills: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -813,15 +849,18 @@ type ContractBase = Omit<
                 readonly ctc: { readonly column: 'ctc' };
                 readonly email: { readonly column: 'email' };
                 readonly fullName: { readonly column: 'fullName' };
+                readonly gender: { readonly column: 'gender' };
                 readonly id: { readonly column: 'id' };
                 readonly jobSlug: { readonly column: 'jobSlug' };
                 readonly linkedin: { readonly column: 'linkedin' };
+                readonly links: { readonly column: 'links' };
                 readonly location: { readonly column: 'location' };
                 readonly noticePeriod: { readonly column: 'noticePeriod' };
                 readonly phone: { readonly column: 'phone' };
                 readonly resumeContentType: { readonly column: 'resumeContentType' };
                 readonly resumeData: { readonly column: 'resumeData' };
                 readonly resumeName: { readonly column: 'resumeName' };
+                readonly resumeStorageKey: { readonly column: 'resumeStorageKey' };
                 readonly skills: { readonly column: 'skills' };
                 readonly totalExperience: { readonly column: 'totalExperience' };
               };

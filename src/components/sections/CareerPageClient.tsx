@@ -154,7 +154,13 @@ function HowItWorks() {
   );
 }
 
-export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
+export default function CareerPageClient({
+  jobSlug,
+  defaultCountryCode,
+}: {
+  jobSlug?: string;
+  defaultCountryCode: string;
+}) {
   const router = useRouter();
   const [applyJob, setApplyJob] = useState<JobPost | null>(() => {
     return jobSlug ? getJob(jobSlug) || null : null;
@@ -625,6 +631,7 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
             <CareerForm
               key={applyJob?.slug}
               initialJobSlug={applyJob?.slug}
+              defaultCountryCode={defaultCountryCode}
               className="rounded-none border-0 shadow-none lg:grid-cols-[minmax(280px,340px)_1fr]"
             />
           </div>
