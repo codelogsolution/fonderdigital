@@ -11,11 +11,12 @@ import {
   Send,
   Loader2,
 } from "lucide-react";
+import { PhoneInput } from "@/components/forms/PhoneInput";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 
 const inputBaseClasses =
-  "h-12 w-full rounded-2xl bg-background/70 px-4 text-sm text-foreground placeholder:text-muted/60 transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/10";
+  "h-12 w-full rounded-2xl bg-background/70 px-2 text-sm text-foreground placeholder:text-muted/60 transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/10";
 
 const inputIdleClasses =
   "border border-border-subtle focus:border-primary/60 focus:shadow-[0_0_20px_var(--primary-line)]";
@@ -37,12 +38,18 @@ const errorTextClasses =
 
 const serviceOptions = [
   { value: "ai-development", label: "AI Development" },
+  { value: "agentic-ai", label: "Agentic AI" },
+  { value: "rag-implementation", label: "RAG Implementation" },
+  { value: "ai-automation", label: "AI Automation" },
   { value: "web-dev", label: "Website Development" },
   { value: "app-dev", label: "Mobile App Development" },
-  { value: "seo", label: "SEO" },
+  { value: "custom-software", label: "Custom Software" },
+  { value: "backend-dev", label: "Backend Development" },
+  { value: "seo", label: "SEO & Growth" },
   { value: "marketing", label: "Digital Marketing" },
   { value: "content", label: "Content Writing" },
-  { value: "branding", label: "Branding & UI/UX Design" },
+  { value: "branding", label: "Branding & Design" },
+  { value: "ui-ux", label: "UI/UX Design" },
   { value: "other", label: "Other" },
 ];
 
@@ -445,21 +452,22 @@ export default function ContactForm({ className }: { className?: string }) {
                   Phone number{" "}
                   <span className="font-normal text-muted">(optional)</span>
                 </label>
-                <input
+                <PhoneInput
                   id="contact-phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
                   value={formData.phone}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  placeholder="Enter your phone number"
-                  className={fieldClassName("phone")}
-                  aria-invalid={!!(errors.phone && touched.phone)}
-                  aria-describedby={
-                    errors.phone && touched.phone ? errorId("phone") : undefined
-                  }
+                  onChange={(val) => {
+                    setFormData((prev) => ({ ...prev, phone: val }));
+                    if (errors.phone)
+                      setErrors((prev) => ({ ...prev, phone: undefined }));
+                  }}
+                  buttonClassName="flex h-12 items-center gap-1.5 rounded-l-2xl border border-r-0 border-border-subtle bg-background/70 pl-3 text-sm font-semibold transition-colors focus:outline-none"
+                  inputClassName={cn(
+                    inputBaseClasses,
+                    "rounded-l-none border-l-0",
+                    errors.phone && touched.phone
+                      ? inputErrorClasses
+                      : inputIdleClasses,
+                  )}
                 />
                 {renderError("phone")}
               </div>

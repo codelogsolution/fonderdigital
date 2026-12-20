@@ -53,7 +53,7 @@ export const jobs: JobPost[] = [
     title: "Agentic AI Developer",
     department: "AI & Data",
     type: "Full-time · Remote (IST)",
-    experience: "2+ years or strong portfolio",
+    experience: "3+ years",
     location: "Remote — India / UK",
     blurb:
       "Build autonomous AI agents and workflow automations that handle real client work with human oversight.",
@@ -81,7 +81,7 @@ export const jobs: JobPost[] = [
     title: "UX/UI Designer",
     department: "Design",
     type: "Full-time · Remote (IST)",
-    experience: "2+ years",
+    experience: "3+ years",
     location: "Remote — India",
     blurb:
       "Design interfaces, brand systems and product flows that feel considered, not templated.",
@@ -136,7 +136,7 @@ export const jobs: JobPost[] = [
     title: "Social Media Manager",
     department: "Marketing",
     type: "Full-time · Remote (IST)",
-    experience: "2+ years",
+    experience: "3+ years",
     location: "Remote — India",
     blurb:
       "Plan and run social programs that turn audiences into customers across LinkedIn, Instagram and YouTube.",
@@ -185,9 +185,27 @@ export const jobs: JobPost[] = [
     ],
     status: "hiring",
   },
+  {
+    slug: "general-application",
+    title: "Open Application",
+    department: "Any department",
+    type: "Full-time · Remote (IST)",
+    experience: "Varies",
+    location: "Remote — India / UK / US",
+    blurb:
+      "Don't see your exact role? Tell us who you are and what you build — we review every application personally.",
+    overview:
+      "We are a small, senior team and we hire for fit as much as for title. If you are a strong writer, marketer, QA engineer, DevOps engineer or something else — send your CV and a short note about the work you are proudest of.",
+    responsibilities: [
+      "Share your CV and a short note on the work you are proudest of",
+      "Mention the role or function you are aiming for",
+      "Include links to anything public: portfolio, GitHub, LinkedIn",
+    ],
+    skills: ["CV", "Portfolio / links", "Short cover note"],
+    status: "general",
+  },
 ];
 
 export function getJob(slug: string | null | undefined): JobPost | undefined {
   return jobs.find((job) => job.slug === slug);
 }
-

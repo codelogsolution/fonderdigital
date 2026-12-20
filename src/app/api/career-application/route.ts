@@ -8,7 +8,7 @@ const resendApiKey = process.env.RESEND_API_KEY;
 const infoEmail = process.env.INFO_EMAIL || siteConfig.infoEmail;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
-const DB_TIMEOUT_MS = 8000;
+const DB_TIMEOUT_MS = 30000;
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB, like PwC/Appinventiv
 const ALLOWED_RESUME_TYPES = new Set([
   "application/pdf",

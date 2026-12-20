@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PhoneInput, countryCodes } from "@/components/forms/PhoneInput";
 import {
   ArrowRight,
   CheckCircle2,
@@ -72,6 +73,7 @@ type FormState = {
   gender: string;
   skills: string;
   coverNote: string;
+  linkedin: string;
   consent: boolean;
 };
 
@@ -87,15 +89,16 @@ function emptyForm(): FormState {
     gender: "",
     skills: "",
     coverNote: "",
+    linkedin: "",
     consent: false,
   };
 }
 
 const labelCls = "block text-[13px] font-semibold text-foreground mb-1.5";
 const fieldCls =
-  "h-11 w-full rounded-xl border border-border-subtle bg-white/70 px-3.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50";
+  "h-11 w-full rounded-xl border border-border-subtle bg-white/70 px-3.5 text-sm has-[option:disabled:checked]:text-muted not-has-[option:disabled:checked]:text-foreground placeholder:text-muted/60 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50";
 const selectArrowCls =
-  "appearance-none bg-no-repeat bg-right-2.5 right-2.5 block py-2";
+  "appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:1.25em_1.25em] bg-[center_right_0.5rem] bg-no-repeat";
 
 type ValidationErrors = Partial<
   Record<keyof FormState | "resumeFile" | "math", string>
@@ -105,18 +108,20 @@ function Field({
   label,
   required,
   error,
+  htmlFor,
   children,
   className,
 }: {
   label: string;
   required?: boolean;
   error?: string;
+  htmlFor?: string;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className={className}>
-      <label className={labelCls}>
+      <label htmlFor={htmlFor} className={labelCls}>
         {label}
         {required && <span className="ml-0.5 text-rose-600">*</span>}
       </label>
@@ -175,15 +180,52 @@ export default function CareerForm({
       },
       {
         field: "phone",
-        test: () =>
-          !form.phone.trim() ||
-          /^[+\d\s()-]{8,}$/.test(form.phone.replace(/\s/g, "")),
-        msg: "Enter a valid phone number",
+        test: () => {
+          const cleaned = form.phone.trim();
+          const match = countryCodes.find((c) =>
+            cleaned.startsWith(c.code + " "),
+          );
+          if (!match) return false;
+
+          const nationalNumber = cleaned
+            .slice(match.code.length)
+            .replace(/\s/g, "");
+          const expectedLen = match.nationalNumberLength || 10;
+          return (
+            nationalNumber.length === expectedLen && nationalNumber.length > 0
+          );
+        },
+        msg: "Enter a valid mobile number with correct country code",
       },
       {
         field: "totalExperience",
         test: () => !!form.totalExperience,
         msg: "Select total experience",
+      },
+      {
+        field: "noticePeriod",
+        test: () => !!form.noticePeriod,
+        msg: "Select notice period",
+      },
+      {
+        field: "company",
+        test: () => form.company.trim().length >= 2,
+        msg: "Enter current/last company",
+      },
+      {
+        field: "location",
+        test: () => form.location.trim().length >= 2,
+        msg: "Enter current location",
+      },
+      {
+        field: "gender",
+        test: () => !!form.gender,
+        msg: "Select gender",
+      },
+      {
+        field: "skills",
+        test: () => form.skills.trim().length >= 2,
+        msg: "Enter your key skills",
       },
       {
         field: "resumeFile",
@@ -429,8 +471,14 @@ export default function CareerForm({
             </header>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Full Name" required error={errors.fullName}>
+              <Field
+                label="Full Name"
+                required
+                error={errors.fullName}
+                htmlFor="fullName"
+              >
                 <input
+                  id="fullName"
                   className={fieldCls}
                   value={form.fullName}
                   onChange={(e) => set("fullName", e.target.value)}
@@ -438,8 +486,14 @@ export default function CareerForm({
                   autoComplete="name"
                 />
               </Field>
-              <Field label="Email Address" required error={errors.email}>
+              <Field
+                label="Email Address"
+                required
+                error={errors.email}
+                htmlFor="email"
+              >
                 <input
+                  id="email"
                   type="email"
                   className={fieldCls}
                   value={form.email}
@@ -448,27 +502,34 @@ export default function CareerForm({
                   autoComplete="email"
                 />
               </Field>
-              <Field label="Mobile Number" required error={errors.phone}>
-                <input
-                  type="tel"
-                  className={fieldCls}
+              <Field
+                label="Mobile Number"
+                required
+                error={errors.phone}
+                htmlFor="phone"
+              >
+                <PhoneInput
+                  id="phone"
                   value={form.phone}
-                  onChange={(e) => set("phone", e.target.value)}
-                  placeholder="+91 98765 43210"
-                  autoComplete="tel"
+                  onChange={(val) => set("phone", val)}
+                  placeholder="98765 43210"
                 />
               </Field>
               <Field
+                htmlFor="totalExperience"
                 label="Total Experience"
                 required
                 error={errors.totalExperience}
               >
                 <select
+                  id="totalExperience"
                   className={cn(fieldCls, selectArrowCls)}
                   value={form.totalExperience}
                   onChange={(e) => set("totalExperience", e.target.value)}
                 >
-                  <option value="">Select…</option>
+                  <option disabled value="">
+                    Select Experience
+                  </option>
                   {experienceOptions.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -476,13 +537,21 @@ export default function CareerForm({
                   ))}
                 </select>
               </Field>
-              <Field label="Notice Period">
+              <Field
+                label="Notice Period"
+                required
+                htmlFor="noticePeriod"
+                error={errors.noticePeriod}
+              >
                 <select
+                  id="noticePeriod"
                   className={cn(fieldCls, selectArrowCls)}
                   value={form.noticePeriod}
                   onChange={(e) => set("noticePeriod", e.target.value)}
                 >
-                  <option value="">Select…</option>
+                  <option disabled value="">
+                    Select Notice Period
+                  </option>
                   {noticeOptions.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -490,30 +559,49 @@ export default function CareerForm({
                   ))}
                 </select>
               </Field>
-              <Field label="Current / Last Company">
+              <Field
+                label="Current / Last Company"
+                required
+                htmlFor="company_name"
+                error={errors.company}
+              >
                 <input
+                  id="company_name"
                   className={fieldCls}
                   value={form.company}
                   onChange={(e) => set("company", e.target.value)}
                   placeholder="Company name"
                 />
               </Field>
-              <Field label="Current Location">
+              <Field
+                label="Current Location"
+                required
+                htmlFor="location"
+                error={errors.location}
+              >
                 <input
+                  id="location"
                   className={fieldCls}
                   value={form.location}
                   onChange={(e) => set("location", e.target.value)}
                   placeholder="City, Country"
                 />
               </Field>
-              <Field label="Gender">
+              <Field
+                label="Gender"
+                required
+                htmlFor="gender"
+                error={errors.gender}
+              >
                 <select
                   id="gender"
-                  className={fieldCls}
+                  className={cn(fieldCls, selectArrowCls)}
                   value={form.gender}
                   onChange={(e) => set("gender", e.target.value)}
                 >
-                  <option value="">Prefer not to say</option>
+                  <option disabled value="">
+                    Select Gender
+                  </option>
                   {genderOptions.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -524,8 +612,14 @@ export default function CareerForm({
             </div>
 
             <div className="mt-4">
-              <Field label="Key Skills">
+              <Field
+                label="Key Skills"
+                required
+                htmlFor="skills"
+                error={errors.skills}
+              >
                 <input
+                  id="skills"
                   className={fieldCls}
                   value={form.skills}
                   onChange={(e) => set("skills", e.target.value)}
@@ -535,8 +629,13 @@ export default function CareerForm({
             </div>
 
             <div className="mt-4">
-              <Field label="Cover Note (optional)">
+              <Field
+                label="Cover Note (optional)"
+                htmlFor="coverNote"
+                error={errors.coverNote}
+              >
                 <textarea
+                  id="coverNote"
                   rows={3}
                   className={cn(fieldCls, "h-24 resize-y py-2.5")}
                   value={form.coverNote}
@@ -669,6 +768,7 @@ export default function CareerForm({
                     {math.a} {math.op} {math.b} =
                   </span>
                   <input
+                    id="mathAnswer"
                     type="text"
                     inputMode="numeric"
                     value={mathAnswer}

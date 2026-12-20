@@ -364,6 +364,7 @@ export default function CareerPageClient({ jobSlug }: { jobSlug?: string }) {
               <div className="relative flex-1">
                 <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <input
+                  id="career-search"
                   type="text"
                   placeholder="Search roles, skills, or departments..."
                   value={searchQuery}
