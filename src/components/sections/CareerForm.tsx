@@ -12,12 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
-import {
-  getJob,
-  type JobPost,
-  designationOptions,
-  relevantExperienceOptions,
-} from "@/config/jobs";
+import { getJob, type JobPost } from "@/config/jobs";
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const RESUME_ACCEPT =
@@ -70,9 +65,7 @@ type FormState = {
   fullName: string;
   email: string;
   phone: string;
-  designation: string;
   totalExperience: string;
-  relevantExperience: string;
   noticePeriod: string;
   company: string;
   location: string;
@@ -82,14 +75,12 @@ type FormState = {
   consent: boolean;
 };
 
-function emptyForm(designation = ""): FormState {
+function emptyForm(): FormState {
   return {
     fullName: "",
     email: "",
     phone: "",
-    designation,
     totalExperience: "",
-    relevantExperience: "",
     noticePeriod: "",
     company: "",
     location: "",
@@ -143,10 +134,7 @@ export default function CareerForm({
   className?: string;
 }) {
   const initialJob: JobPost | undefined = getJob(initialJobSlug);
-  const [form, setForm] = useState<FormState>(() => {
-    const matched = initialJob?.title || "";
-    return emptyForm(matched);
-  });
+  const [form, setForm] = useState<FormState>(() => emptyForm());
 
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [resumeFile, setResumeFile] = useState<File | null>(null);
@@ -193,19 +181,9 @@ export default function CareerForm({
         msg: "Enter a valid phone number",
       },
       {
-        field: "designation",
-        test: () => !!form.designation,
-        msg: "Select a role",
-      },
-      {
         field: "totalExperience",
         test: () => !!form.totalExperience,
         msg: "Select total experience",
-      },
-      {
-        field: "relevantExperience",
-        test: () => !!form.relevantExperience,
-        msg: "Select relevant experience",
       },
       {
         field: "resumeFile",
@@ -262,13 +240,8 @@ export default function CareerForm({
         fullName: form.fullName.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        jobSlug:
-          initialJob?.slug ??
-          (form.designation === "Other / Open application"
-            ? "general-application"
-            : undefined),
+        jobSlug: initialJob?.slug,
         totalExperience: form.totalExperience,
-        relevantExperience: form.relevantExperience,
         noticePeriod: form.noticePeriod,
         companyName: form.company.trim(),
         location: form.location.trim(),
@@ -485,20 +458,6 @@ export default function CareerForm({
                   autoComplete="tel"
                 />
               </Field>
-              <Field label="Designation" required error={errors.designation}>
-                <select
-                  className={cn(fieldCls, selectArrowCls)}
-                  value={form.designation}
-                  onChange={(e) => set("designation", e.target.value)}
-                >
-                  <option value="">Select role…</option>
-                  {designationOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </Field>
               <Field
                 label="Total Experience"
                 required
@@ -511,24 +470,6 @@ export default function CareerForm({
                 >
                   <option value="">Select…</option>
                   {experienceOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field
-                label="Relevant Experience"
-                required
-                error={errors.relevantExperience}
-              >
-                <select
-                  className={cn(fieldCls, selectArrowCls)}
-                  value={form.relevantExperience}
-                  onChange={(e) => set("relevantExperience", e.target.value)}
-                >
-                  <option value="">How many years?</option>
-                  {relevantExperienceOptions.map((o) => (
                     <option key={o} value={o}>
                       {o}
                     </option>
@@ -648,8 +589,10 @@ export default function CareerForm({
                       </button>
                     </div>
                     <p className="text-xs text-muted">
-                      {(resumeFile.size / 1024 / 1024).toFixed(1)} MB · click to
-                      replace
+                      {resumeFile.size < 1024 * 1024
+                        ? `${Math.max(1, Math.round(resumeFile.size / 1024))} KB`
+                        : `${(resumeFile.size / 1024 / 1024).toFixed(1)} MB`}{" "}
+                      · click to replace
                     </p>
                   </>
                 ) : (
@@ -707,7 +650,7 @@ export default function CareerForm({
                   href={`mailto:${
                     siteConfig.infoEmail
                   }?subject=Career application — ${
-                    form.fullName || form.designation || "Fonder Digital"
+                    form.fullName || initialJob?.title || "Fonder Digital"
                   }`}
                   className="font-semibold text-primary"
                 >

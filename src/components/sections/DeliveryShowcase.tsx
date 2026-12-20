@@ -213,22 +213,17 @@ function DeviceFrame({ progress }: { progress: MotionValue<number> }) {
 const stages = [
   {
     label: "Discover",
-    detail: "Research, audience & scope alignment",
+    detail: "We align on your goals, audience & success measures",
     icon: Search,
   },
   {
-    label: "Plan",
-    detail: "Architecture, timeline & milestones",
-    icon: Target,
-  },
-  {
-    label: "Create",
-    detail: "Design, development & iteration",
+    label: "Build",
+    detail: "Design, develop & test in reviewed increments",
     icon: Sparkles,
   },
   {
-    label: "Launch",
-    detail: "Quality checks, deployment & support",
+    label: "Grow",
+    detail: "Launch, monitor & iterate on real results",
     icon: TrendingUp,
   },
 ];
@@ -311,45 +306,42 @@ export default function DeliveryShowcase() {
               ))}
             </div>
 
-            <Reveal delay={0.1}>
-              <ol className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="relative mt-8 sm:mt-12">
+              <div
+                aria-hidden
+                className="absolute inset-x-9 top-1/2 hidden h-px bg-linear-to-r from-primary/0 via-primary/50 to-primary/0 lg:block"
+              />
+              <div
+                aria-hidden
+                className="absolute bottom-0 left-9 top-0 w-px bg-linear-to-b from-primary/0 via-primary/40 to-primary/0 lg:hidden"
+              />
+              <div className="relative grid gap-5 lg:grid-cols-3 lg:gap-8">
                 {stages.map((stage, i) => {
                   const StageIcon = stage.icon;
                   return (
-                    <li
-                      key={stage.label}
-                      className="group relative flex flex-col justify-between rounded-2xl border border-border-subtle bg-white/80 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-25px_var(--primary-glow)] sm:p-5"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary transition-transform group-hover:scale-110">
-                            <StageIcon className="h-5 w-5" aria-hidden />
-                          </span>
-                          <span className="text-xs font-extrabold uppercase tracking-widest text-muted/60">
-                            Phase 0{i + 1}
-                          </span>
-                        </div>
-                        <h3 className="mt-4 text-lg font-extrabold tracking-tight text-[#17130f]">
-                          {stage.label}
-                        </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#6b6055]">
-                          {stage.detail}
-                        </p>
-                      </div>
-                      <div className="mt-5 flex items-center gap-1.5 text-[11px] font-bold text-primary">
-                        <span>Explore milestone</span>
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform group-hover:translate-x-1"
-                        >
-                          →
+                    <Reveal key={stage.label} delay={0.08 + i * 0.1}>
+                      <div className="group relative z-10 flex items-center gap-4 rounded-2xl border border-border-subtle bg-white/80 px-4 py-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-25px_var(--primary-glow)] lg:pr-6">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground shadow-[0_8px_20px_-8px_var(--primary-glow)]">
+                          {i + 1}
                         </span>
+                        <div className="min-w-0">
+                          <h3 className="text-base font-extrabold tracking-tight text-foreground sm:text-lg">
+                            {stage.label}
+                          </h3>
+                          <p className="mt-0.5 text-xs leading-relaxed text-muted sm:text-sm">
+                            {stage.detail}
+                          </p>
+                        </div>
+                        <StageIcon
+                          aria-hidden
+                          className="ml-auto h-4 w-4 shrink-0 text-muted/50 transition-colors group-hover:text-primary"
+                        />
                       </div>
-                    </li>
+                    </Reveal>
                   );
                 })}
-              </ol>
-            </Reveal>
+              </div>
+            </div>
           </div>
         </div>
       </div>

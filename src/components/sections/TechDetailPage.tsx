@@ -73,7 +73,7 @@ export default function TechDetailPage({ slug }: { slug: string }) {
   return (
     <main>
       {/* Hero */}
-      <section className="relative py-9 sm:py-9 lg:py-12.5">
+      <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-grid opacity-35 mask-[linear-gradient(to_bottom,black,transparent_85%)]" />
           <div className="absolute -right-40 top-8 h-112 w-md rounded-full bg-primary/10 blur-[120px]" />

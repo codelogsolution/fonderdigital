@@ -92,15 +92,15 @@ function JobCard({ job, onApply }: { job: JobPost; onApply: () => void }) {
 
       <p className="mt-4 text-sm leading-relaxed text-muted">{job.blurb}</p>
 
-      <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-        <span className="text-xs font-semibold text-muted">
+      <div className="mt-4 lg:flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+        <span className="text-xs font-semibold text-muted block lg:min-w-0">
           {job.skills.slice(0, 3).join(" · ")}
           {job.skills.length > 3 ? " +" : ""}
         </span>
         <button
           type="button"
           onClick={onApply}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_8px_24px_-8px_var(--primary-glow)]"
+          className="mt-2.5 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_8px_24px_-8px_var(--primary-glow)] lg:mt-0 lg:ml-auto"
         >
           Apply now
           <ArrowRight className="h-4 w-4" />

@@ -224,7 +224,7 @@ export default function AboutPage() {
       <AboutByTheNumbers />
 
       {/* Section 5: Leadership — The Core Team */}
-      <section className="relative py-9 sm:py-9 lg:py-12.5 overflow-hidden">
+      <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-[120px]" />
           <div className="absolute -right-32 bottom-1/4 h-80 w-80 rounded-full bg-accent-2/10 blur-[120px]" />

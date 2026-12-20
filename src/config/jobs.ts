@@ -22,78 +22,49 @@ export type JobPost = {
  */
 export const jobs: JobPost[] = [
   {
-    slug: "frontend-developer",
-    title: "Frontend Developer",
+    slug: "full-stack-developer",
+    title: "Full Stack Developer",
     department: "Engineering",
     type: "Full-time · Remote (IST)",
     experience: "2+ years",
     location: "Remote — India",
     blurb:
-      "Build fast, polished interfaces for AI products, websites and apps our clients ship to real markets.",
+      "Own web platforms end to end — React/Next.js frontends and Node.js APIs that clients rely on daily.",
     overview:
-      "You will own interfaces end to end — from component architecture and state to performance budgets and accessibility. We ship Next.js and React products weekly, so you will see your work in front of real users within days, not months.",
+      "You will ship complete products: React + Next.js interfaces on the front, Node.js and Postgres on the back, wired together with clean architecture. We deploy weekly, so you will see your work in front of real users fast and own it through to production.",
     responsibilities: [
-      "Build and maintain React / Next.js interfaces for client products",
-      "Own performance, accessibility and responsive quality on every release",
-      "Turn Figma designs into reusable, well-tested components",
-      "Pair with backend and AI engineers on integrations and data flows",
-      "Contribute to code review, tooling and team best practices",
+      "Build and ship React / Next.js interfaces from Figma to production",
+      "Design and maintain Node.js / TypeScript APIs and data models in Postgres",
+      "Integrate payments, auth, email, analytics and AI providers",
+      "Own CI/CD, monitoring and incident response for every release",
+      "Review code and raise the bar on performance and accessibility",
     ],
     skills: [
       "React & Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Framer Motion",
-      "REST / GraphQL APIs",
-      "Performance tuning",
-    ],
-    status: "hiring",
-  },
-  {
-    slug: "backend-developer",
-    title: "Backend Developer",
-    department: "Engineering",
-    type: "Full-time · Remote (IST)",
-    experience: "2+ years",
-    location: "Remote — India",
-    blurb:
-      "Design the APIs, data models and automation that power the products our clients depend on.",
-    overview:
-      "You will build the backend of web platforms and AI products: Node.js services, Postgres data models, integrations and the automation that keeps client products reliable. You will make architecture decisions with real ownership, backed by our senior team.",
-    responsibilities: [
-      "Design and build REST APIs with Node.js / TypeScript",
-      "Model data in Postgres with Prisma and keep schemas clean",
-      "Build integrations: payments, email, auth, analytics and AI providers",
-      "Own deploys: CI/CD, monitoring and incident response",
-      "Set up billing, onboarding and other product back-office flows",
-    ],
-    skills: [
       "Node.js & TypeScript",
       "PostgreSQL & Prisma",
-      "REST API design",
+      "REST / GraphQL APIs",
       "Docker & CI/CD",
-      "Auth & payments",
-      "AI / LLM APIs",
     ],
     status: "hiring",
   },
   {
-    slug: "ai-engineer",
-    title: "AI Engineer",
+    slug: "agentic-ai-developer",
+    title: "Agentic AI Developer",
     department: "AI & Data",
     type: "Full-time · Remote (IST)",
-    experience: "3+ years or strong portfolio",
+    experience: "2+ years or strong portfolio",
     location: "Remote — India / UK",
     blurb:
-      "Ship real AI features: grounded assistants, RAG pipelines and workflow automations clients actually use.",
+      "Build autonomous AI agents and workflow automations that handle real client work with human oversight.",
     overview:
-      "We build production AI — retrieval-augmented assistants, agentic workflows and automations wired into business data. You will work from evaluation design to deployment, with human review paths, not demos.",
+      "We build production agentic systems: assistants and agents that plan, retrieve and act across business data, with evaluation sets and guardrails, not demos. You will own the full loop — from tool design and stateful workflows to evaluation and deployment.",
     responsibilities: [
-      "Build RAG assistants over client knowledge with citations and guardrails",
-      "Design evaluation sets and monitor answer quality after launch",
-      "Integrate LLMs (OpenAI / Anthropic) into product workflows",
-      "Chunk, embed and index documents with Postgres + pgvector",
-      "Document what works, what fails and why — every release",
+      "Design agentic workflows with tool use, planning and state (LangGraph / LangChain)",
+      "Build RAG backends: chunking, embeddings, Postgres + pgvector retrieval",
+      "Define evaluation sets and monitor agent quality after launch",
+      "Add human review paths, guardrails and cost/latency controls",
+      "Ship integrations that connect agents to clients' real systems",
     ],
     skills: [
       "Python / TypeScript",
@@ -107,7 +78,7 @@ export const jobs: JobPost[] = [
   },
   {
     slug: "ui-ux-designer",
-    title: "UI/UX Designer",
+    title: "UX/UI Designer",
     department: "Design",
     type: "Full-time · Remote (IST)",
     experience: "2+ years",
@@ -134,23 +105,85 @@ export const jobs: JobPost[] = [
     status: "hiring",
   },
   {
-    slug: "general-application",
-    title: "Open Application",
-    department: "Any department",
+    slug: "marketing-manager",
+    title: "Marketing Manager",
+    department: "Marketing",
     type: "Full-time · Remote (IST)",
-    experience: "Varies",
-    location: "Remote — India / UK / US",
+    experience: "3+ years",
+    location: "Remote — India",
     blurb:
-      "Don't see your exact role? Tell us who you are and what you build — we review every application personally.",
+      "Own growth campaigns end to end — strategy, paid and organic channels, and the reports clients act on.",
     overview:
-      "We are a small, senior team and we hire for fit as much as for title. If you are a strong writer, marketer, QA engineer, DevOps engineer or something else — send your CV and a short note about the work you are proudest of.",
+      "You will plan and run multi-channel growth for AI and software clients: paid performance, funnels, analytics and creative. Small team, direct client exposure, and real ownership of pipeline — from strategy workshops to the final dashboard.",
     responsibilities: [
-      "Share your CV and a short note on the work you are proudest of",
-      "Mention the role or function you are aiming for",
-      "Include links to anything public: portfolio, GitHub, LinkedIn",
+      "Plan and execute multi-channel campaigns (Meta, Google, LinkedIn)",
+      "Build and optimize funnels, landing pages and tracking",
+      "Own CRO experiments and conversion reporting for every account",
+      "Set budgets, forecast spend and report results with honest limitations",
+      "Collaborate with content, design and engineering teams on launches",
     ],
-    skills: ["CV", "Portfolio / links", "Short cover note"],
-    status: "general",
+    skills: [
+      "Performance Marketing",
+      "Meta & Google Ads",
+      "GA4 & Looker Studio",
+      "CRO & A/B testing",
+      "Funnel strategy",
+    ],
+    status: "hiring",
+  },
+  {
+    slug: "social-media-manager",
+    title: "Social Media Manager",
+    department: "Marketing",
+    type: "Full-time · Remote (IST)",
+    experience: "2+ years",
+    location: "Remote — India",
+    blurb:
+      "Plan and run social programs that turn audiences into customers across LinkedIn, Instagram and YouTube.",
+    overview:
+      "You will own the full social lifecycle for client brands: content systems, short-form video, community and reporting. Everything is measured — reach is the input, pipeline is the result.",
+    responsibilities: [
+      "Build content systems and calendars for multi-brand accounts",
+      "Produce and schedule short-form video and native posts",
+      "Grow communities with engagement, DMs and influencer collabs",
+      "Report on follower quality and social-attributed conversions",
+      "Stay ahead of platform shifts and test new formats fast",
+    ],
+    skills: [
+      "LinkedIn & Instagram",
+      "Short-form video (Reels / Shorts)",
+      "Content strategy",
+      "Community management",
+      "Canva / CapCut",
+    ],
+    status: "hiring",
+  },
+  {
+    slug: "seo-manager",
+    title: "SEO Manager",
+    department: "Marketing",
+    type: "Full-time · Remote (IST)",
+    experience: "3+ years",
+    location: "Remote — India",
+    blurb:
+      "Drive compounding organic growth — technical SEO, content and authority that keeps clients on page one.",
+    overview:
+      "You will own organic growth for web and app products: technical health, search intent mapping, content programs and digital PR. We pair data with judgment — every recommendation is tied to a measurable outcome.",
+    responsibilities: [
+      "Run technical SEO: crawlability, Core Web Vitals, schema and indexing",
+      "Map search intent into content roadmaps with measurable targets",
+      "Build authority through digital PR and link systems",
+      "Track rankings, traffic and conversions in Search Console + GA4",
+      "Coach clients on sustainable SEO, not shortcuts",
+    ],
+    skills: [
+      "Technical SEO",
+      "Search intent & content strategy",
+      "Ahrefs / SEMrush",
+      "Google Search Console",
+      "Digital PR",
+    ],
+    status: "hiring",
   },
 ];
 
@@ -158,38 +191,3 @@ export function getJob(slug: string | null | undefined): JobPost | undefined {
   return jobs.find((job) => job.slug === slug);
 }
 
-/** Curated roles offered in the application form's Designation dropdown. */
-const curatedRoles = [
-  "Software Developer (Frontend)",
-  "Software Developer (Backend)",
-  "GenAI Engineer",
-  "Full Stack Developer",
-  "GenAI / RAG Engineer",
-  "Agentic AI Developer",
-  "Node.js (Express) Developer",
-  "React Developer",
-  "React Native Developer",
-  "Mobile App Developer (React Native / Flutter)",
-  "Android Developer",
-  "iOS Developer",
-  "Python Developer",
-  "Angular Developer",
-  "Web Designing",
-  "Web Development",
-  "Laravel Framework Developer",
-];
-
-/** Designation choices: curated roles + active postings, deduped. */
-export const designationOptions: string[] = [
-  ...new Set([
-    ...curatedRoles,
-    ...jobs.map((job) => job.title),
-    "Other / Open application",
-  ]),
-];
-
-/** Relevant-experience screening options (years, 1–10). */
-export const relevantExperienceOptions: string[] = Array.from(
-  { length: 10 },
-  (_, i) => `${i + 1} year${i === 0 ? "" : "s"}`,
-);

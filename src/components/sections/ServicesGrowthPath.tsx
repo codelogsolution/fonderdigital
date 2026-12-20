@@ -182,7 +182,7 @@ export function ServicesStartingPoints() {
   return (
     <section
       aria-labelledby="starting-point-title"
-      className="relative py-9 sm:py-9 lg:py-12.5"
+      className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
