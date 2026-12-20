@@ -24,7 +24,7 @@ export default function AppDevPage() {
       <ServiceJsonLd slug="app-dev" />
       <ServiceDetail slug="app-dev">
         <AppShowcase />
-        <ServiceFramework slug="app-dev" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

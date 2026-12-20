@@ -1232,7 +1232,6 @@ export default function PrivacyPage() {
       <section className="sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[280px_1fr] gap-12 lg:gap-16">
-            {/* Table of Contents - Sticky Sidebar */}
             <aside className="lg:sticky lg:top-28 hidden lg:block">
               <nav aria-label="Privacy Policy table of contents">
                 <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-4">
@@ -1259,7 +1258,6 @@ export default function PrivacyPage() {
               </nav>
             </aside>
 
-            {/* Main Content */}
             <div className="prose prose-slate max-w-none">
               <div className="space-y-12 lg:space-y-16">
                 {sections.map((section) => (
@@ -1282,7 +1280,6 @@ export default function PrivacyPage() {
                 ))}
               </div>
 
-              {/* Footer notice */}
               <div className="mt-16 pt-8 border-t border-border-subtle text-center">
                 <p className="text-sm text-muted/60">
                   © {new Date().getFullYear()} Fonder Digital. All rights

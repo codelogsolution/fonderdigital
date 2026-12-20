@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   motion,
@@ -13,6 +13,22 @@ import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/sections/SectionHeader";
 import { ScheduleMeetingModal } from "@/components/booking/ScheduleMeetingModal";
+
+const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
+
+function subscribeToDesktop(onChange: () => void) {
+  const media = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+}
+
+function getServerDesktopSnapshot() {
+  return false;
+}
 
 export default function CallToAction({
   secondaryLabel = "Get a free Quote",
@@ -50,14 +66,11 @@ export default function CallToAction({
 
   const isBoxed = variant === "boxed";
 
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    setIsDesktop(media.matches);
-    const onChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches);
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
+  const isDesktop = useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot,
+  );
 
   return (
     <>

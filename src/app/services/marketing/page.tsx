@@ -26,7 +26,7 @@ export default function MarketingPage() {
       <ServiceDetail slug="marketing">
         <ServicePreview slug="marketing" />
         <SocialMediaSection />
-        <ServiceFramework slug="marketing" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

@@ -94,7 +94,6 @@ export default function MarqueeStrip() {
     c > 0.5 ? 0 : y,
   );
 
-  // Mouse-tracking spotlight for atmospheric feel
   const [spotlightX, setSpotlightX] = useState(50);
   const [spotlightY, setSpotlightY] = useState(50);
   const [isHovered, setIsHovered] = useState(false);
@@ -115,12 +114,9 @@ export default function MarqueeStrip() {
       aria-label="Services marquee"
       className="band-dark relative isolate overflow-x-clip border-y border-border-subtle select-none py-5 sm:py-9"
     >
-      {/* Atmospheric background — mouse-tracking glow + ambient orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/* Central radial wash (always present) */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--primary-soft),transparent_72%)]" />
 
-        {/* Mouse-tracking spotlight */}
         {!reduced && (
           <div
             className="absolute inset-0"
@@ -132,7 +128,6 @@ export default function MarqueeStrip() {
           />
         )}
 
-        {/* Floating warm orbs */}
         {!reduced && (
           <>
             <div

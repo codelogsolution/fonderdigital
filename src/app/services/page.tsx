@@ -1,15 +1,27 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { servicePages } from "@/config/site";
 import Reveal from "@/components/motion/Reveal";
-import CallToAction from "@/components/sections/CallToAction";
-import {
-  ServicesGrowthPath,
-  ServicesStartingPoints,
-} from "@/components/sections/ServicesGrowthPath";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
+
+const ServicesGrowthPath = dynamic(
+  () =>
+    import("@/components/sections/ServicesGrowthPath").then(
+      (module) => module.ServicesGrowthPath,
+    ),
+);
+const ServicesStartingPoints = dynamic(
+  () =>
+    import("@/components/sections/ServicesGrowthPath").then(
+      (module) => module.ServicesStartingPoints,
+    ),
+);
+const CallToAction = dynamic(
+  () => import("@/components/sections/CallToAction"),
+);
 
 export const metadata = createPageMetadata({
   title: "Fonder Digital | AI, Software & Digital Marketing Services",

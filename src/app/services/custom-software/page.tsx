@@ -23,7 +23,7 @@ export default function CustomSoftwarePage() {
       />
       <ServiceJsonLd slug="custom-software" />
       <ServiceDetail slug="custom-software">
-        <ServiceFramework slug="custom-software" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

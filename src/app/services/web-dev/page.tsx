@@ -24,7 +24,7 @@ export default function WebDevPage() {
       <ServiceJsonLd slug="web-dev" />
       <ServiceDetail slug="web-dev">
         <WebShowcase />
-        <ServiceFramework slug="web-dev" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

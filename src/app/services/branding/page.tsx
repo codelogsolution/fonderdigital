@@ -24,7 +24,7 @@ export default function BrandingPage() {
       <ServiceJsonLd slug="branding" />
       <ServiceDetail slug="branding">
         <ServicePreview slug="branding" />
-        <ServiceFramework slug="branding" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

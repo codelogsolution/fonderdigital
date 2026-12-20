@@ -179,7 +179,6 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
         </div>
 
         <div className="relative">
-          {/* Connector line: base track + an animated fill that grows step by step */}
           <div className="absolute left-0 top-7 hidden h-0.5 w-full overflow-hidden rounded bg-border-subtle lg:block">
             <motion.div
               className="h-full w-full bg-linear-to-r from-primary to-accent-2"
@@ -207,7 +206,6 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
                   className="h-full"
                 >
                   <div className="group relative flex flex-col items-center text-center">
-                    {/* Node marker that sits on the connector line */}
                     <motion.div
                       initial={false}
                       animate={{
@@ -255,7 +253,6 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
                       </AnimatePresence>
                     </motion.div>
 
-                    {/* Card body */}
                     <div className="mt-6 w-full">
                       <div
                         className={`mx-auto max-w-60 rounded-2xl border p-5 transition-all duration-500 ${
@@ -292,7 +289,6 @@ function DeliveryFlow({ framework }: { framework: ServiceFramework }) {
             })}
           </div>
 
-          {/* Live status readout */}
           <div className="mt-14 flex justify-center">
             <div className="inline-flex items-center gap-3 rounded-full border border-border-subtle bg-surface/80 px-5 py-2.5 text-sm backdrop-blur-sm">
               <span className="relative flex h-2.5 w-2.5">
@@ -376,8 +372,8 @@ function StrategyNotes({ framework }: { framework: ServiceFramework }) {
   );
 }
 
-export default function ServiceFramework({ slug }: { slug: string }) {
-  const framework = getServiceFramework(slug);
+export default function ServiceFramework() {
+  const framework = getServiceFramework();
   if (!framework) return null;
 
   return (

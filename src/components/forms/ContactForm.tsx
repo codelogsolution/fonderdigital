@@ -567,7 +567,6 @@ export default function ContactForm({
               )}
             </button>
 
-            {/* What Happens Next */}
             <div className="rounded-2xl border border-border-subtle bg-surface/50 p-4">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary-accessible">
                 What happens after you hit send

@@ -304,6 +304,7 @@ function ValueCard({
               fill
               sizes="(min-width:1024px) 33vw, 100vw"
               loading="eager"
+              quality={70}
               className="object-cover scale-105 opacity-10 group-hover:opacity-30 group-hover:scale-100 transition-all duration-700 ease-[0.16,1,0.3,1]"
             />
             <div className="absolute inset-0 bg-(--card-visual-bg)/80 group-hover:opacity-60 transition-opacity duration-500" />

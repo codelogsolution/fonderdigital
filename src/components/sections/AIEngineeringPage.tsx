@@ -404,7 +404,6 @@ function ChatbotWalkthrough() {
               );
             }}
           >
-            {/* Mouse-tracking spotlight */}
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/spark:opacity-100"
@@ -765,7 +764,6 @@ export default function AIEngineeringPage() {
       <PipelineSection />
       <AISubSections />
       <ChatbotWalkthrough />
-      {/* <AICapabilities /> */}
 
       <section className="relative isolate overflow-hidden border-y border-border-subtle py-20 sm:py-24 lg:py-28">
         <div

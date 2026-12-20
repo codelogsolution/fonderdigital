@@ -72,7 +72,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
 
   return (
     <main>
-      {/* Hero */}
       <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-grid opacity-35 mask-[linear-gradient(to_bottom,black,transparent_85%)]" />
@@ -149,7 +148,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* What it is */}
       <section className="border-y border-border-subtle bg-surface/40 py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal direction="left">
@@ -175,7 +173,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* How we use it — personal explanation */}
       <section className="py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -195,7 +192,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Implementation flow */}
       <section className="border-y border-border-subtle bg-surface/40 py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -233,7 +229,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
           <Reveal direction="left">
@@ -258,7 +253,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Related tech */}
       {related.length > 0 && (
         <section className="border-t border-border-subtle py-9 sm:py-9 lg:py-12.5">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -289,7 +283,6 @@ export default function TechDetailPage({ slug }: { slug: string }) {
         </section>
       )}
 
-      {/* Prev / next */}
       <nav
         aria-label="Technology navigation"
         className="border-t border-border-subtle bg-surface/40"

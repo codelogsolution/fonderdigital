@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { getJob, type JobPost } from "@/config/jobs";
 import { Toast, useToast } from "@/components/ui/Toast";
+import { isValidLinkedInUrl, normalizeLinkedInUrl } from "@/lib/linkedin";
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const RESUME_ACCEPT =
@@ -117,22 +118,6 @@ function isValidHttpUrl(value: string): boolean {
   }
 }
 
-function isValidLinkedInUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    const host = url.hostname.toLowerCase();
-    const isLinkedIn =
-      host === "linkedin.com" || host.endsWith(".linkedin.com");
-    return (
-      (url.protocol === "http:" || url.protocol === "https:") &&
-      isLinkedIn &&
-      /^\/in\/[^/]+\/?$/.test(url.pathname)
-    );
-  } catch {
-    return false;
-  }
-}
-
 function Field({
   label,
   required,
@@ -221,7 +206,6 @@ export default function CareerForm({
     setLinkErrors((prev) => prev.filter((_, i) => i !== index));
   }
 
-  /** Declarative validation runner */
   function validate(): boolean {
     const e: ValidationErrors = {};
 
@@ -356,7 +340,6 @@ export default function CareerForm({
         });
       }
 
-      // reCAPTCHA disabled temporarily - submit without token
       const payload = {
         fullName: form.fullName.trim(),
         email: form.email.trim(),
@@ -368,7 +351,7 @@ export default function CareerForm({
         location: form.location.trim(),
         skills: form.skills.trim(),
         gender: form.gender,
-        linkedin: form.linkedin.trim(),
+        linkedin: normalizeLinkedInUrl(form.linkedin),
         links: form.additionalLinks.map((link) => link.trim()).filter(Boolean),
         coverNote: form.coverNote.trim(),
         resumeName: resumeFile?.name ?? "",
@@ -435,552 +418,540 @@ export default function CareerForm({
           className,
         )}
       >
-      {/* Left panel — company / trust */}
-      <aside className="relative flex flex-col gap-10 bg-(--card-visual-bg) p-8 text-(--card-visual-ink) lg:p-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/25 blur-[90px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,var(--primary-glow),transparent_60%)]" />
-        </div>
-
-        <div className="relative">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary-on-dark">
-            Fonder Digital · Careers
-          </p>
-          <h3 className="mt-4 text-2xl font-extrabold leading-tight">
-            Join a small team
-            <br />
-            that ships real products.
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-(--card-visual-ink)/70">
-            Founded in 2024 and serving clients across 7 countries, we build AI
-            and web products end to end. Every application is read by a senior
-            engineer — no automated screens.
-          </p>
-        </div>
-
-        <div className="relative">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-(--primary-on-dark)/80">
-            Why Fonder Digital?
-          </p>
-          <ul className="mt-4 space-y-4 text-sm">
-            {[
-              {
-                t: "High-Impact Roles",
-                d: "Own features end-to-end, shipped weekly.",
-              },
-              {
-                t: "Senior-Only Culture",
-                d: "Zero bureaucracy. Work directly with founders.",
-              },
-              {
-                t: "Global Remote",
-                d: "Flexible across India, UK & US time zones.",
-              },
-            ].map((item) => (
-              <li key={item.t} className="group">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-on-dark" />
-                  <div>
-                    <p className="font-bold leading-none">{item.t}</p>
-                    <p className="mt-1 text-[13px] text-(--card-visual-ink)/65">
-                      {item.d}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="relative mt-auto">
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { v: "50+", l: "Projects delivered" },
-              { v: "17", l: "Senior people" },
-            ].map((s) => (
-              <div
-                key={s.l}
-                className="rounded-2xl border border-(--card-visual-chip) bg-(--card-visual-chip) p-3.5"
-              >
-                <p className="text-2xl font-extrabold text-primary-on-dark">
-                  {s.v}
-                </p>
-                <p className="mt-0.5 text-xs text-(--card-visual-ink)/65">
-                  {s.l}
-                </p>
-              </div>
-            ))}
+        <aside className="hidden relative lg:flex flex-col gap-10 bg-(--card-visual-bg) p-8 text-(--card-visual-ink) lg:p-10">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/25 blur-[90px]" />
+            <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,var(--primary-glow),transparent_60%)]" />
           </div>
-          <p className="mt-6 text-xs text-(--card-visual-ink)/55">
-            Questions? Email{" "}
-            <a
-              href={`mailto:${siteConfig.infoEmail}`}
-              className="font-semibold text-primary-on-dark underline-offset-2 hover:underline"
-            >
-              {siteConfig.infoEmail}
-            </a>
-          </p>
-        </div>
-      </aside>
 
-      {/* Right panel — form / success */}
-      <div className="bg-white p-6 sm:p-8 lg:p-10">
-        {status === "success" ? (
-          <SuccessPanel
-            appId={appId}
-            onReset={() => {
-              setStatus("idle");
-              setAppId(null);
-            }}
-          />
-        ) : (
-          <form onSubmit={handleSubmit} noValidate>
-            <header className="mb-6">
-              <h2 className="text-xl font-extrabold tracking-tight text-foreground">
-                Apply for this role
-              </h2>
-              <p className="mt-1 text-sm text-muted">
-                {initialJob ? (
-                  <>
-                    Applying to{" "}
-                    <span className="font-semibold text-foreground">
-                      {initialJob.title}
-                    </span>{" "}
-                    · {initialJob.location}
-                  </>
-                ) : (
-                  "Fill in your details and attach your CV. Takes about 2 minutes."
-                )}
-              </p>
-            </header>
+          <div className="relative">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary-on-dark">
+              Fonder Digital · Careers
+            </p>
+            <h3 className="mt-4 text-2xl font-extrabold leading-tight">
+              Join a small team
+              <br />
+              that ships real products.
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-(--card-visual-ink)/70">
+              Founded in 2024 and serving clients across 7 countries, we build
+              AI and web products end to end. Every application is read by a
+              senior engineer — no automated screens.
+            </p>
+          </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field
-                label="Full Name"
-                required
-                error={errors.fullName}
-                htmlFor="fullName"
-              >
-                <input
-                  id="fullName"
-                  className={fieldCls}
-                  value={form.fullName}
-                  onChange={(e) => set("fullName", e.target.value)}
-                  placeholder="Your full name"
-                  autoComplete="name"
-                />
-              </Field>
-              <Field
-                label="Email Address"
-                required
-                error={errors.email}
-                htmlFor="email"
-              >
-                <input
-                  id="email"
-                  type="email"
-                  className={fieldCls}
-                  value={form.email}
-                  onChange={(e) => set("email", e.target.value)}
-                  placeholder="name@email.com"
-                  autoComplete="email"
-                />
-              </Field>
-              <Field
-                label="Mobile Number"
-                required
-                error={errors.phone}
-                htmlFor="phone"
-              >
-                <PhoneInput
-                  id="phone"
-                  value={form.phone}
-                  onChange={(val) => set("phone", val)}
-                  placeholder="98765 43210"
-                  defaultCountryCode={defaultCountryCode}
-                />
-              </Field>
-              <Field
-                htmlFor="totalExperience"
-                label="Total Experience"
-                required
-                error={errors.totalExperience}
-              >
-                <select
-                  id="totalExperience"
-                  className={cn(fieldCls, selectArrowCls)}
-                  value={form.totalExperience}
-                  onChange={(e) => set("totalExperience", e.target.value)}
-                >
-                  <option disabled value="">
-                    Select Experience
-                  </option>
-                  {experienceOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field
-                label="Notice Period"
-                required
-                htmlFor="noticePeriod"
-                error={errors.noticePeriod}
-              >
-                <select
-                  id="noticePeriod"
-                  className={cn(fieldCls, selectArrowCls)}
-                  value={form.noticePeriod}
-                  onChange={(e) => set("noticePeriod", e.target.value)}
-                >
-                  <option disabled value="">
-                    Select Notice Period
-                  </option>
-                  {noticeOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field
-                label="Current / Last Company"
-                required
-                htmlFor="company_name"
-                error={errors.company}
-              >
-                <input
-                  id="company_name"
-                  className={fieldCls}
-                  value={form.company}
-                  onChange={(e) => set("company", e.target.value)}
-                  placeholder="Company name"
-                />
-              </Field>
-              <Field
-                label="Current Location"
-                required
-                htmlFor="location"
-                error={errors.location}
-              >
-                <input
-                  id="location"
-                  className={fieldCls}
-                  value={form.location}
-                  onChange={(e) => set("location", e.target.value)}
-                  placeholder="City, Country"
-                />
-              </Field>
-              <Field
-                label="Gender"
-                required
-                htmlFor="gender"
-                error={errors.gender}
-              >
-                <select
-                  id="gender"
-                  className={cn(fieldCls, selectArrowCls)}
-                  value={form.gender}
-                  onChange={(e) => set("gender", e.target.value)}
-                >
-                  <option disabled value="">
-                    Select Gender
-                  </option>
-                  {genderOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-            </div>
-
-            <div className="mt-4">
-              <Field
-                label="Key Skills"
-                required
-                htmlFor="skills"
-                error={errors.skills}
-              >
-                <input
-                  id="skills"
-                  className={fieldCls}
-                  value={form.skills}
-                  onChange={(e) => set("skills", e.target.value)}
-                  placeholder="e.g. React, Next.js, TypeScript, RAG"
-                />
-              </Field>
-            </div>
-
-            <div className="mt-4">
-              <Field
-                label="LinkedIn URL"
-                required
-                htmlFor="linkedin"
-                error={errors.linkedin}
-              >
-                <input
-                  id="linkedin"
-                  type="url"
-                  className={fieldCls}
-                  value={form.linkedin}
-                  onChange={(e) => set("linkedin", e.target.value)}
-                  placeholder="Add URL: e.g. https://linkedin.com/in/username"
-                  autoComplete="url"
-                />
-              </Field>
-
-              {form.additionalLinks.map((link, index) => (
-                <div key={index} className="mt-3 flex items-start gap-2">
-                  <div className="min-w-0 flex-1">
-                    <label
-                      htmlFor={`additional-link-${index}`}
-                      className={labelCls}
-                    >
-                      Additional Link {index + 1}
-                    </label>
-                    <input
-                      id={`additional-link-${index}`}
-                      type="url"
-                      className={fieldCls}
-                      value={link}
-                      onChange={(e) => setAdditionalLink(index, e.target.value)}
-                      placeholder="e.g. https://github.com/username, https://portfolio.com, etc."
-                    />
-                    {linkErrors[index] ? (
-                      <p className="mt-1 text-xs text-rose-600">
-                        {linkErrors[index]}
+          <div className="relative">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-(--primary-on-dark)/80">
+              Why Fonder Digital?
+            </p>
+            <ul className="mt-4 space-y-4 text-sm">
+              {[
+                {
+                  t: "High-Impact Roles",
+                  d: "Own features end-to-end, shipped weekly.",
+                },
+                {
+                  t: "Senior-Only Culture",
+                  d: "Zero bureaucracy. Work directly with founders.",
+                },
+                {
+                  t: "Global Remote",
+                  d: "Flexible across India, UK & US time zones.",
+                },
+              ].map((item) => (
+                <li key={item.t} className="group">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-on-dark" />
+                    <div>
+                      <p className="font-bold leading-none">{item.t}</p>
+                      <p className="mt-1 text-[13px] text-(--card-visual-ink)/65">
+                        {item.d}
                       </p>
-                    ) : null}
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => removeAdditionalLink(index)}
-                    className="mt-6.5 rounded-xl border border-border-subtle p-3 text-muted transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
-                    aria-label={`Remove additional link ${index + 1}`}
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative mt-auto">
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { v: "50+", l: "Projects delivered" },
+                { v: "17", l: "Senior people" },
+              ].map((s) => (
+                <div
+                  key={s.l}
+                  className="rounded-2xl border border-(--card-visual-chip) bg-(--card-visual-chip) p-3.5"
+                >
+                  <p className="text-2xl font-extrabold text-primary-on-dark">
+                    {s.v}
+                  </p>
+                  <p className="mt-0.5 text-xs text-(--card-visual-ink)/65">
+                    {s.l}
+                  </p>
                 </div>
               ))}
-
-              <button
-                type="button"
-                onClick={addAdditionalLink}
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80"
-              >
-                <Plus className="h-4 w-4" />
-                Add another link
-              </button>
-              {errors.additionalLinks ? (
-                <p className="mt-1 text-xs text-rose-600">
-                  {errors.additionalLinks}
-                </p>
-              ) : null}
             </div>
-
-            <div className="mt-4">
-              <Field
-                label="Cover Note (optional)"
-                htmlFor="coverNote"
-                error={errors.coverNote}
+            <p className="mt-6 text-xs text-(--card-visual-ink)/55">
+              Questions? Email{" "}
+              <a
+                href={`mailto:${siteConfig.infoEmail}`}
+                className="font-semibold text-primary-on-dark underline-offset-2 hover:underline"
               >
-                <textarea
-                  id="coverNote"
-                  rows={3}
-                  className={cn(fieldCls, "h-24 resize-y py-2.5")}
-                  value={form.coverNote}
-                  onChange={(e) => set("coverNote", e.target.value)}
-                  placeholder="Tell us briefly why you'd be a great fit…"
-                />
-              </Field>
-            </div>
-
-            {/* Resume upload */}
-            <div className="mt-4">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept={RESUME_ACCEPT}
-                className="hidden"
-                id="resume"
-                onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
-              />
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => fileInputRef.current?.click()}
-                onKeyDown={(e) =>
-                  (e.key === "Enter" || e.key === " ") &&
-                  fileInputRef.current?.click()
-                }
-                className={cn(
-                  "flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors",
-                  errors.resumeFile
-                    ? "border-rose-400 bg-rose-50/50"
-                    : "border-primary/40 bg-primary-soft hover:bg-primary-soft/70",
-                )}
-              >
-                {resumeFile ? (
-                  <>
-                    <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-primary" />
-                      <span className="truncate">{resumeFile.name}</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setResumeFile(null);
-                        }}
-                        className="rounded-full p-1 text-muted hover:bg-surface-2"
-                        aria-label="Remove file"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                    <p className="text-xs text-muted">
-                      {resumeFile.size < 1024 * 1024
-                        ? `${Math.max(1, Math.round(resumeFile.size / 1024))} KB`
-                        : `${(resumeFile.size / 1024 / 1024).toFixed(1)} MB`}{" "}
-                      · click to replace
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <Upload className="h-5 w-5 text-primary" />
-                    <p className="text-sm font-medium text-foreground">
-                      Please upload your CV / Resume{" "}
-                      <span className="text-rose-600">*</span>
-                    </p>
-                    <p className="text-xs text-muted">
-                      PDF, DOC or DOCX · up to 5 MB
-                    </p>
-                  </>
-                )}
-              </div>
-              {errors.resumeFile && (
-                <p className="mt-1 text-xs text-rose-600">
-                  {errors.resumeFile}
-                </p>
-              )}
-            </div>
-
-            {/* Consent */}
-            <label className="mt-5 flex items-start gap-3 text-sm text-muted">
-              <input
-                type="checkbox"
-                checked={form.consent}
-                onChange={(e) => set("consent", e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-primary"
-              />
-              <span>
-                I agree to be contacted by Fonder Digital about this application
-                and confirm the details above are accurate.
-                {errors.consent && (
-                  <span className="block text-xs text-rose-600">
-                    {errors.consent}
-                  </span>
-                )}
-              </span>
-            </label>
-
-            {serverError ? (
-              <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-                {serverError}
-              </p>
-            ) : null}
-
-            {/* Fallback trust line */}
-            <p className="mt-5 flex items-start gap-2 rounded-xl bg-surface px-4 py-3 text-xs leading-relaxed text-muted">
-              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-              <span>
-                If you are unable to submit your details, please share your
-                recently updated resume at{" "}
-                <a
-                  href={`mailto:${
-                    siteConfig.infoEmail
-                  }?subject=Career application — ${
-                    form.fullName || initialJob?.title || "Fonder Digital"
-                  }`}
-                  className="font-semibold text-primary"
-                >
-                  {siteConfig.infoEmail}
-                </a>
-                .
-              </span>
+                {siteConfig.infoEmail}
+              </a>
             </p>
+          </div>
+        </aside>
 
-            {/* Actions */}
-            <div className="mt-6">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                {/* Quick check — visible anti-bot box beside Submit */}
-                <div className="flex items-center gap-3 rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5">
-                  <span className="text-[13px] font-bold text-foreground tabular-nums">
-                    {math.a} {math.op} {math.b} =
-                  </span>
+        <div className="bg-white p-6 sm:p-8 lg:p-10">
+          {status === "success" ? (
+            <SuccessPanel
+              appId={appId}
+              onReset={() => {
+                setStatus("idle");
+                setAppId(null);
+              }}
+            />
+          ) : (
+            <form onSubmit={handleSubmit} noValidate>
+              <header className="mb-6 hidden lg:block">
+                <h2 className="text-xl font-extrabold tracking-tight text-foreground">
+                  Apply for this role
+                </h2>
+                <p className="mt-1 text-sm text-muted">
+                  {initialJob ? (
+                    <>
+                      Applying to{" "}
+                      <span className="font-semibold text-foreground">
+                        {initialJob.title}
+                      </span>{" "}
+                      · {initialJob.location}
+                    </>
+                  ) : (
+                    "Fill in your details and attach your CV. Takes about 2 minutes."
+                  )}
+                </p>
+              </header>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field
+                  label="Full Name"
+                  required
+                  error={errors.fullName}
+                  htmlFor="fullName"
+                >
                   <input
-                    id="mathAnswer"
-                    type="text"
-                    inputMode="numeric"
-                    value={mathAnswer}
-                    onChange={(e) => {
-                      setMathAnswer(e.target.value.replace(/[^0-9]/g, ""));
-                      setErrors((p) => ({ ...p, math: undefined }));
-                    }}
-                    placeholder="?"
-                    aria-label="Quick check answer"
-                    className="h-8 w-12 rounded-lg border border-border-subtle bg-white px-2 text-center text-sm font-bold text-foreground placeholder:text-muted/50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50"
+                    id="fullName"
+                    className={fieldCls}
+                    value={form.fullName}
+                    onChange={(e) => set("fullName", e.target.value)}
+                    placeholder="Your full name"
+                    autoComplete="name"
                   />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMath(newProblem());
-                      setMathAnswer("");
-                    }}
-                    aria-label="New quick check"
-                    className="rounded-full p-1 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+                </Field>
+                <Field
+                  label="Email Address"
+                  required
+                  error={errors.email}
+                  htmlFor="email"
+                >
+                  <input
+                    id="email"
+                    type="email"
+                    className={fieldCls}
+                    value={form.email}
+                    onChange={(e) => set("email", e.target.value)}
+                    placeholder="name@email.com"
+                    autoComplete="email"
+                  />
+                </Field>
+                <Field
+                  label="Mobile Number"
+                  required
+                  error={errors.phone}
+                  htmlFor="phone"
+                >
+                  <PhoneInput
+                    id="phone"
+                    value={form.phone}
+                    onChange={(val) => set("phone", val)}
+                    placeholder="98765 43210"
+                    defaultCountryCode={defaultCountryCode}
+                  />
+                </Field>
+                <Field
+                  htmlFor="totalExperience"
+                  label="Total Experience"
+                  required
+                  error={errors.totalExperience}
+                >
+                  <select
+                    id="totalExperience"
+                    className={cn(fieldCls, selectArrowCls)}
+                    value={form.totalExperience}
+                    onChange={(e) => set("totalExperience", e.target.value)}
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                    <option disabled value="">
+                      Select Experience
+                    </option>
+                    {experienceOptions.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field
+                  label="Notice Period"
+                  required
+                  htmlFor="noticePeriod"
+                  error={errors.noticePeriod}
+                >
+                  <select
+                    id="noticePeriod"
+                    className={cn(fieldCls, selectArrowCls)}
+                    value={form.noticePeriod}
+                    onChange={(e) => set("noticePeriod", e.target.value)}
+                  >
+                    <option disabled value="">
+                      Select Notice Period
+                    </option>
+                    {noticeOptions.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field
+                  label="Current / Last Company"
+                  required
+                  htmlFor="company_name"
+                  error={errors.company}
+                >
+                  <input
+                    id="company_name"
+                    className={fieldCls}
+                    value={form.company}
+                    onChange={(e) => set("company", e.target.value)}
+                    placeholder="Company name"
+                  />
+                </Field>
+                <Field
+                  label="Current Location"
+                  required
+                  htmlFor="location"
+                  error={errors.location}
+                >
+                  <input
+                    id="location"
+                    className={fieldCls}
+                    value={form.location}
+                    onChange={(e) => set("location", e.target.value)}
+                    placeholder="City, Country"
+                  />
+                </Field>
+                <Field
+                  label="Gender"
+                  required
+                  htmlFor="gender"
+                  error={errors.gender}
+                >
+                  <select
+                    id="gender"
+                    className={cn(fieldCls, selectArrowCls)}
+                    value={form.gender}
+                    onChange={(e) => set("gender", e.target.value)}
+                  >
+                    <option disabled value="">
+                      Select Gender
+                    </option>
+                    {genderOptions.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
+
+              <div className="mt-4">
+                <Field
+                  label="Key Skills"
+                  required
+                  htmlFor="skills"
+                  error={errors.skills}
+                >
+                  <input
+                    id="skills"
+                    className={fieldCls}
+                    value={form.skills}
+                    onChange={(e) => set("skills", e.target.value)}
+                    placeholder="e.g. React, Next.js, TypeScript, RAG"
+                  />
+                </Field>
+              </div>
+
+              <div className="mt-4">
+                <Field
+                  label="LinkedIn URL"
+                  required
+                  htmlFor="linkedin"
+                  error={errors.linkedin}
+                >
+                  <input
+                    id="linkedin"
+                    type="url"
+                    className={fieldCls}
+                    value={form.linkedin}
+                    onChange={(e) => set("linkedin", e.target.value)}
+                    placeholder="Add URL: e.g. https://linkedin.com/in/username"
+                    autoComplete="url"
+                  />
+                </Field>
+
+                {form.additionalLinks.map((link, index) => (
+                  <div key={index} className="mt-3 flex items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                      <label
+                        htmlFor={`additional-link-${index}`}
+                        className={labelCls}
+                      >
+                        Additional Link {index + 1}
+                      </label>
+                      <input
+                        id={`additional-link-${index}`}
+                        type="url"
+                        className={fieldCls}
+                        value={link}
+                        onChange={(e) =>
+                          setAdditionalLink(index, e.target.value)
+                        }
+                        placeholder="e.g. https://github.com/username, https://portfolio.com, etc."
+                      />
+                      {linkErrors[index] ? (
+                        <p className="mt-1 text-xs text-rose-600">
+                          {linkErrors[index]}
+                        </p>
+                      ) : null}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeAdditionalLink(index)}
+                      className="mt-6.5 rounded-xl border border-border-subtle p-3 text-muted transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                      aria-label={`Remove additional link ${index + 1}`}
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
 
                 <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_10px_30px_-10px_var(--primary-glow-strong)] disabled:cursor-not-allowed disabled:opacity-60"
+                  type="button"
+                  onClick={addAdditionalLink}
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80"
                 >
-                  {status === "submitting" ? (
+                  <Plus className="h-4 w-4" />
+                  Add another link
+                </button>
+                {errors.additionalLinks ? (
+                  <p className="mt-1 text-xs text-rose-600">
+                    {errors.additionalLinks}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="mt-4">
+                <Field
+                  label="Cover Note (optional)"
+                  htmlFor="coverNote"
+                  error={errors.coverNote}
+                >
+                  <textarea
+                    id="coverNote"
+                    rows={3}
+                    className={cn(fieldCls, "h-24 resize-y py-2.5")}
+                    value={form.coverNote}
+                    onChange={(e) => set("coverNote", e.target.value)}
+                    placeholder="Tell us briefly why you'd be a great fit…"
+                  />
+                </Field>
+              </div>
+
+              <div className="mt-4">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept={RESUME_ACCEPT}
+                  className="hidden"
+                  id="resume"
+                  onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+                />
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => fileInputRef.current?.click()}
+                  onKeyDown={(e) =>
+                    (e.key === "Enter" || e.key === " ") &&
+                    fileInputRef.current?.click()
+                  }
+                  className={cn(
+                    "flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors",
+                    errors.resumeFile
+                      ? "border-rose-400 bg-rose-50/50"
+                      : "border-primary/40 bg-primary-soft hover:bg-primary-soft/70",
+                  )}
+                >
+                  {resumeFile ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Submitting…
+                      <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <CheckCircle2 className="h-4 w-4 text-primary" />
+                        <span className="truncate">{resumeFile.name}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setResumeFile(null);
+                          }}
+                          className="rounded-full p-1 text-muted hover:bg-surface-2"
+                          aria-label="Remove file"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <p className="text-xs text-muted">
+                        {resumeFile.size < 1024 * 1024
+                          ? `${Math.max(1, Math.round(resumeFile.size / 1024))} KB`
+                          : `${(resumeFile.size / 1024 / 1024).toFixed(1)} MB`}{" "}
+                        · click to replace
+                      </p>
                     </>
                   ) : (
                     <>
-                      Submit Application
-                      <ArrowRight className="h-4 w-4" />
+                      <Upload className="h-5 w-5 text-primary" />
+                      <p className="text-sm font-medium text-foreground">
+                        Please upload your CV / Resume{" "}
+                        <span className="text-rose-600">*</span>
+                      </p>
+                      <p className="text-xs text-muted">
+                        PDF, DOC or DOCX · up to 5 MB
+                      </p>
                     </>
                   )}
-                </button>
+                </div>
+                {errors.resumeFile && (
+                  <p className="mt-1 text-xs text-rose-600">
+                    {errors.resumeFile}
+                  </p>
+                )}
               </div>
-            </div>
 
-            {errors.math ? (
-              <p className="mt-1.5 text-xs text-rose-600">{errors.math}</p>
-            ) : null}
+              <label className="mt-5 flex items-start gap-3 text-sm text-muted">
+                <input
+                  type="checkbox"
+                  checked={form.consent}
+                  onChange={(e) => set("consent", e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-primary"
+                />
+                <span>
+                  I agree to be contacted by Fonder Digital about this
+                  application and confirm the details above are accurate.
+                  {errors.consent && (
+                    <span className="block text-xs text-rose-600">
+                      {errors.consent}
+                    </span>
+                  )}
+                </span>
+              </label>
 
-            {/* reCAPTCHA disabled temporarily */}
-            {/*
-            <div className="mt-4">
-              <RecaptchaBadge />
-            </div>
-            */}
-          </form>
-        )}
-      </div>
+              {serverError ? (
+                <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                  {serverError}
+                </p>
+              ) : null}
+
+              <p className="mt-5 flex items-start gap-2 rounded-xl bg-surface px-4 py-3 text-xs leading-relaxed text-muted">
+                <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                <span>
+                  If you are unable to submit your details, please share your
+                  recently updated resume at{" "}
+                  <a
+                    href={`mailto:${
+                      siteConfig.infoEmail
+                    }?subject=Career application — ${
+                      form.fullName || initialJob?.title || "Fonder Digital"
+                    }`}
+                    className="font-semibold text-primary"
+                  >
+                    {siteConfig.infoEmail}
+                  </a>
+                  .
+                </span>
+              </p>
+
+              <div className="mt-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3 rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5">
+                    <span className="text-[13px] font-bold text-foreground tabular-nums">
+                      {math.a} {math.op} {math.b} =
+                    </span>
+                    <input
+                      id="mathAnswer"
+                      type="text"
+                      inputMode="numeric"
+                      value={mathAnswer}
+                      onChange={(e) => {
+                        setMathAnswer(e.target.value.replace(/[^0-9]/g, ""));
+                        setErrors((p) => ({ ...p, math: undefined }));
+                      }}
+                      placeholder="?"
+                      aria-label="Quick check answer"
+                      className="h-8 w-12 rounded-lg border border-border-subtle bg-white px-2 text-center text-sm font-bold text-foreground placeholder:text-muted/50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMath(newProblem());
+                        setMathAnswer("");
+                      }}
+                      aria-label="New quick check"
+                      className="rounded-full p-1 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-primary-accessible hover:shadow-[0_10px_30px_-10px_var(--primary-glow-strong)] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Submitting…
+                      </>
+                    ) : (
+                      <>
+                        Submit Application
+                        <ArrowRight className="h-4 w-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {errors.math ? (
+                <p className="mt-1.5 text-xs text-rose-600">{errors.math}</p>
+              ) : null}
+            </form>
+          )}
+        </div>
       </div>
     </>
   );

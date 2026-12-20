@@ -1,11 +1,10 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/sections/SectionHeader";
-import CallToAction from "@/components/sections/CallToAction";
 import TechIcon from "@/components/ui/TechIcon";
-import TechnologyDeepDive from "@/components/sections/TechnologyDeepDive";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import {
@@ -13,6 +12,13 @@ import {
   techCategoryIcons,
   type TechCategory,
 } from "@/config/technologies";
+
+const TechnologyDeepDive = dynamic(
+  () => import("@/components/sections/TechnologyDeepDive"),
+);
+const CallToAction = dynamic(
+  () => import("@/components/sections/CallToAction"),
+);
 
 export const metadata = createPageMetadata({
   title: "Fonder Digital | Technology & Engineering Stack",
@@ -46,7 +52,6 @@ export default function TechnologyPage() {
         ]}
       />
 
-      {/* Hero */}
       <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-grid opacity-35 mask-[linear-gradient(to_bottom,black,transparent_90%)]" />
@@ -85,7 +90,6 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      {/* Technology groups — 5 cards, real brand icons, linked chips */}
       <section className="relative border-t border-border-subtle py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -159,7 +163,6 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      {/* How we choose — image + principles */}
       <section className="relative isolate overflow-hidden bg-surface/30 py-9 sm:py-9 lg:py-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-48 top-1/3 h-96 w-96 rounded-full bg-primary/8 blur-[120px]" />
@@ -222,7 +225,6 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      {/* How we use it — deep dives */}
       <TechnologyDeepDive />
 
       <CallToAction

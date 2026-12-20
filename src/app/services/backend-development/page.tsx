@@ -23,7 +23,7 @@ export default function BackendDevelopmentPage() {
       />
       <ServiceJsonLd slug="backend-development" />
       <ServiceDetail slug="backend-development">
-        <ServiceFramework slug="backend-development" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

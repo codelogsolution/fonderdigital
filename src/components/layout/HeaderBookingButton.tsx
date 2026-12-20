@@ -19,7 +19,6 @@ export default function HeaderBookingButton() {
           transition={{ duration: 0.2 }}
           className="group relative inline-flex h-10 items-center gap-0 overflow-hidden rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none"
         >
-          {/* Subtle bottom highlight */}
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-3 right-3 h-px bg-white/20"
@@ -38,7 +37,6 @@ export default function HeaderBookingButton() {
             <span className="font-bold">Book a Call</span>
           </span>
 
-          {/* Living arrow — perpetual gentle pulse; snaps to neutral on modal open */}
           <motion.span
             className="relative z-10 ml-1.5 flex shrink-0"
             key={isModalOpen ? "closed" : "open"}
@@ -52,7 +50,6 @@ export default function HeaderBookingButton() {
             }}
           >
             <ArrowUpRight className="h-3.5 w-3.5" />
-            {/* Tiny sparkle dot */}
             <span
               aria-hidden="true"
               className={`absolute -right-0.5 -top-0.5 h-1 w-1 rounded-full bg-white transition-opacity duration-200 ${

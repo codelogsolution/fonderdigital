@@ -152,7 +152,6 @@ function StatCardDesktop({
       </span>
 
       <div className="relative z-10 flex flex-col items-start gap-6 h-full">
-        {/* Icon + Number - horizontal layout */}
         <div className="flex items-baseline gap-4">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-accent-2 text-primary-foreground shadow-[0_12px_32px_-12px_var(--primary-glow-strong)] transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3">
             <Icon className="h-7 w-7" />
@@ -164,12 +163,10 @@ function StatCardDesktop({
           </div>
         </div>
 
-        {/* Label */}
         <p className="text-sm font-medium leading-snug text-muted/80 max-w-85">
           {stat.label}
         </p>
 
-        {/* Bottom accent bar - animates on hover */}
         <motion.div
           className="absolute bottom-0 left-7 right-7 h-0.5 bg-border-subtle overflow-hidden"
           initial={reduced ? { scaleX: 1 } : { scaleX: 0 }}
@@ -244,7 +241,6 @@ export default function AboutByTheNumbers() {
           }
         />
 
-        {/* MOBILE: Vertical sticky stacking deck */}
         <div ref={mobileViewportRef} className="md:hidden">
           <div className="mx-auto mt-12 max-w-2xl">
             <div className="space-y-0">
@@ -255,7 +251,6 @@ export default function AboutByTheNumbers() {
           </div>
         </div>
 
-        {/* DESKTOP: Staggered masonry grid (2-col lg, 1-col md) */}
         <div className="hidden lg:block">
           <div className="mx-auto mt-12 max-w-4xl">
             <div className="grid grid-cols-2 gap-8">
@@ -271,7 +266,6 @@ export default function AboutByTheNumbers() {
           </div>
         </div>
 
-        {/* TABLET (md-lg): Single column centered - uses masonry cards */}
         <div className="hidden md:block lg:hidden">
           <div className="mx-auto mt-12 max-w-sm space-y-6">
             {stats.map((stat, i) => (

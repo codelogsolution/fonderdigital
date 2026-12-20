@@ -69,7 +69,6 @@ function HighlightCard({
           <div
             className={`grid gap-9 lg:gap-16 items-start ${reverse ? "lg:grid-cols-[1fr_1.1fr]" : "lg:grid-cols-[1.1fr_1fr]"} lg:items-center`}
           >
-            {/* Image Column - Always first in DOM for mobile */}
             <div
               className={`relative aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 overflow-hidden rounded-2xl border border-border-subtle bg-surface/50 ${reverse ? "lg:order-2" : "lg:order-1"}`}
               aria-hidden="true"
@@ -101,7 +100,6 @@ function HighlightCard({
               </span>
             </div>
 
-            {/* Content Column */}
             <div
               className={`relative ${reverse ? "lg:order-1" : "lg:order-2"}`}
             >
@@ -178,7 +176,6 @@ function HighlightCard({
           </div>
         </div>
 
-        {/* Divider between sections (except last) */}
         {index < highlights.length - 1 && (
           <div aria-hidden className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />

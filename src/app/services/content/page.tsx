@@ -24,7 +24,7 @@ export default function ContentPage() {
       <ServiceJsonLd slug="content" />
       <ServiceDetail slug="content">
         <ServicePreview slug="content" />
-        <ServiceFramework slug="content" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

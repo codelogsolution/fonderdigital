@@ -1514,7 +1514,7 @@ export const serviceFramework: ServiceFramework = {
   ],
 };
 
-export function getServiceFramework(slug: string): ServiceFramework | undefined {
+export function getServiceFramework(): ServiceFramework | undefined {
   return serviceFramework;
 }
 

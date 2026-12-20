@@ -51,7 +51,6 @@ export default function TechnologyDeepDive() {
                       : ""
                   }`}
                 >
-                  {/* Top section — TechIcon badge */}
                   <div className="relative aspect-16/7 overflow-hidden sm:aspect-16/7">
                     <div
                       aria-hidden
@@ -74,7 +73,6 @@ export default function TechnologyDeepDive() {
                     </div>
                   </div>
 
-                  {/* Bottom ~70% — content */}
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h3 className="text-lg font-bold tracking-tight sm:text-xl">
                       {tech.name}

@@ -353,7 +353,6 @@ export default function Testimonials() {
 
             {canMove && (
               <>
-                {/* Desktop & Mobile arrows */}
                 <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between">
                   <button
                     type="button"

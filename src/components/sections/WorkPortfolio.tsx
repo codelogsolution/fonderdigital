@@ -65,7 +65,6 @@ function ReelCard({ study }: { study: CaseStudy }) {
       className="group relative w-full overflow-hidden rounded-3xl border border-border-subtle bg-surface shadow-[0_20px_50px_-25px_var(--primary-glow)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_30px_60px_-20px_var(--primary-glow)]"
       aria-label={study.title}
     >
-      {/* Top ~20% — image band with domain watermark + real tech icons */}
       <div className="relative h-40 overflow-hidden sm:h-44">
         {study.thumbnail ? (
           <Image
@@ -102,7 +101,6 @@ function ReelCard({ study }: { study: CaseStudy }) {
         </div>
       </div>
 
-      {/* Bottom ~80% — client, brief, metrics, tags & actions */}
       <div className="flex flex-col p-6 sm:p-7">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
           {study.client}

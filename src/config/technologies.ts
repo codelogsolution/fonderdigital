@@ -115,9 +115,6 @@ export const techCategoryIcons: Record<TechCategory, LucideIcon> = {
   "Cloud & DevOps": Cloud,
 };
 
-/* ------------------------------------------------------------------ */
-/*  Detail-page data — the "personal explanation" for each technology */
-/* ------------------------------------------------------------------ */
 
 export type TechFlowStep = {
   step: string;

@@ -4,6 +4,10 @@ import { Resend } from "resend";
 import { siteConfig } from "@/config/site";
 import { getJob } from "@/config/jobs";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import {
+  isValidLinkedInUrl,
+  normalizeLinkedInUrl,
+} from "@/lib/linkedin";
 
 const resendApiKey = process.env.RESEND_API_KEY;
 const infoEmail = process.env.INFO_EMAIL || siteConfig.infoEmail;
@@ -82,20 +86,6 @@ function isValidHttpUrl(value: string): boolean {
   }
 }
 
-function isValidLinkedInUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    const host = url.hostname.toLowerCase();
-    return (
-      (url.protocol === "http:" || url.protocol === "https:") &&
-      (host === "linkedin.com" || host.endsWith(".linkedin.com")) &&
-      /^\/in\/[^/]+\/?$/.test(url.pathname)
-    );
-  } catch {
-    return false;
-  }
-}
-
 function isValidPhone(value: string): boolean {
   const match = value.match(/^\+\d{1,3} ([0-9 ]{6,15})$/);
   return Boolean(match && match[1].replace(/\s/g, "").length >= 6);
@@ -131,7 +121,6 @@ async function verifyRecaptcha(token: string | undefined): Promise<boolean> {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
   if (!secret) return true; // reCAPTCHA not configured — allow (dev fallback)
   if (!token) {
-    // reCAPTCHA disabled on frontend — allow submission
     console.warn("reCAPTCHA token missing — frontend has reCAPTCHA disabled");
     return true;
   }
@@ -185,7 +174,7 @@ export async function POST(request: NextRequest) {
     const location = readString(body, "location").trim();
     const skills = readString(body, "skills").trim();
     const gender = readString(body, "gender").trim();
-    const linkedin = readString(body, "linkedin").trim();
+    const linkedin = normalizeLinkedInUrl(readString(body, "linkedin"));
     const links = readStringArray(body, "links");
     const coverNote = readString(body, "coverNote").trim();
     const resumeName = readString(body, "resumeName").trim();
@@ -404,7 +393,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Persist
     let application;
     try {
       application = await withTimeout(

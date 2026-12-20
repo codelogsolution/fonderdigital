@@ -299,7 +299,6 @@ export default function CareerPageClient({
     <>
       {hero}
 
-      {/* Trust / stats band */}
       <section className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border-subtle bg-border-subtle sm:grid-cols-4">
@@ -320,7 +319,6 @@ export default function CareerPageClient({
         </Reveal>
       </section>
 
-      {/* How it works */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-6 flex items-end justify-between gap-4">
@@ -340,7 +338,6 @@ export default function CareerPageClient({
         <HowItWorks />
       </section>
 
-      {/* Open roles */}
       <section
         id="roles"
         className="mx-auto mt-20 max-w-7xl scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8"
@@ -362,11 +359,9 @@ export default function CareerPageClient({
           </div>
         </Reveal>
 
-        {/* Search & Filter Toolbar */}
         <Reveal delay={0.1}>
           <div className="mb-8">
             <div className="flex gap-3 sm:flex-row">
-              {/* Search input */}
               <div className="relative flex-1">
                 <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <input
@@ -379,7 +374,6 @@ export default function CareerPageClient({
                 />
               </div>
 
-              {/* Filter toggle button */}
               <button
                 type="button"
                 onClick={() => setFiltersOpen(!filtersOpen)}
@@ -412,7 +406,6 @@ export default function CareerPageClient({
               </button>
             </div>
 
-            {/* Filter panel */}
             <AnimatePresence>
               {filtersOpen && (
                 <motion.div
@@ -423,7 +416,6 @@ export default function CareerPageClient({
                   className="mt-3 overflow-hidden"
                 >
                   <div className="rounded-2xl border border-border-subtle bg-white/60 p-5 sm:p-6">
-                    {/* Skills - dedicated wrapper */}
                     <div className="mb-6">
                       <label className="mb-2.5 block text-xs font-bold uppercase tracking-[0.18em] text-muted">
                         Skills
@@ -455,7 +447,6 @@ export default function CareerPageClient({
                       />
                     </div>
 
-                    {/* Location & Experience checkboxes */}
                     <div className="mt-5 grid gap-5 sm:grid-cols-2">
                       <div>
                         <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.18em] text-muted">
@@ -516,31 +507,9 @@ export default function CareerPageClient({
               )}
             </AnimatePresence>
 
-            {/* Active skill tags (always visible outside panel too) */}
-            {/* {selectedSkills.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {selectedSkills.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary"
-                  >
-                    {tag}
-                    <button
-                      type="button"
-                      onClick={() => removeSkillTag(tag)}
-                      aria-label={`Remove ${tag}`}
-                      className="rounded-full p-0.5 transition-colors hover:bg-primary/20"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )} */}
           </div>
         </Reveal>
 
-        {/* No results state */}
         {filteredJobs.length === 0 ? (
           <Reveal>
             <div className="rounded-3xl border border-dashed border-border-subtle bg-surface/40 py-16 text-center">
@@ -595,7 +564,6 @@ export default function CareerPageClient({
         </Reveal>
       </section>
 
-      {/* Apply popup — Appinventiv-style */}
       <AnimatePresence>
         <Modal
           isOpen={!!applyJob}
@@ -627,7 +595,7 @@ export default function CareerPageClient({
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="overflow-y-auto overscroll-contain">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <CareerForm
               key={applyJob?.slug}
               initialJobSlug={applyJob?.slug}

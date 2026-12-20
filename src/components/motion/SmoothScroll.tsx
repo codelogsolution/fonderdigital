@@ -56,14 +56,33 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       }
     };
 
+    const idleWindow = window as typeof window & {
+      requestIdleCallback?: (callback: () => void) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    let idleHandle: number | null = null;
+    const scheduleInit = () => {
+      idleHandle = idleWindow.requestIdleCallback
+        ? idleWindow.requestIdleCallback(init)
+        : window.setTimeout(init, 1);
+    };
+
     if (document.readyState === "complete") {
-      init();
+      scheduleInit();
     } else {
-      window.addEventListener("load", init, { once: true });
+      window.addEventListener("load", scheduleInit, { once: true });
     }
 
     return () => {
       disposed = true;
+      window.removeEventListener("load", scheduleInit);
+      if (idleHandle !== null) {
+        if (idleWindow.cancelIdleCallback) {
+          idleWindow.cancelIdleCallback(idleHandle);
+        } else {
+          window.clearTimeout(idleHandle);
+        }
+      }
       lenisRef.current?.destroy();
       lenisRef.current = null;
     };

@@ -102,7 +102,6 @@ export function ServicesGrowthPath() {
       aria-labelledby="growth-path-title"
       className="band-dark relative isolate overflow-hidden py-14 sm:py-9 group/spark"
     >
-      {/* Section-wide mouse-tracking spotlight */}
       <span
         aria-hidden
         className="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-500 group-hover/spark:opacity-100"

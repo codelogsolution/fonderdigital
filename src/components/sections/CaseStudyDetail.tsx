@@ -45,7 +45,6 @@ export default function CaseStudyDetail({
 
   return (
     <>
-      {/* Case header */}
       <section className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
@@ -122,7 +121,6 @@ export default function CaseStudyDetail({
             </Reveal>
           </div>
 
-          {/* Gallery */}
           {images.length > 0 && (
             <Reveal delay={0.12}>
               <div
@@ -162,7 +160,6 @@ export default function CaseStudyDetail({
         </div>
       </section>
 
-      {/* Metrics */}
       {study.metrics.length > 0 && (
         <section className="relative border-y border-border-subtle bg-surface/40 py-9 sm:py-9 lg:py-12.5">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -189,7 +186,6 @@ export default function CaseStudyDetail({
         </section>
       )}
 
-      {/* What was built + stack */}
       <section className="relative isolate overflow-hidden py-9 sm:py-9 lg:py-12.5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-48 top-1/3 h-96 w-96 rounded-full bg-primary/8 blur-[120px]" />
@@ -269,7 +265,6 @@ export default function CaseStudyDetail({
         </div>
       </section>
 
-      {/* Prev / next */}
       {(prev || next) && (
         <section className="border-t border-border-subtle py-9 sm:py-9 lg:py-12.5">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">

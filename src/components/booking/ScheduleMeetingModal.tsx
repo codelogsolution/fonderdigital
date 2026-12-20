@@ -173,7 +173,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
       labelledBy="modal-title"
       panelClassName="max-w-xl"
     >
-      {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-border-subtle shrink-0 bg-background/80 backdrop-blur-md z-10">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-accessible">
@@ -195,7 +194,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
         </button>
       </div>
 
-        {/* Content - Fixed Scrollable Container */}
         <div
           className="flex-1 overflow-y-auto overscroll-contain"
           style={{ minHeight: 0 }}
@@ -255,7 +253,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col">
-              {/* Progress Steps */}
               <div className="px-6 pt-5 pb-4">
                 <div className="flex items-center gap-2">
                   {[1, 2].map((s) => (
@@ -290,10 +287,8 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
                 </p>
               </div>
 
-              {/* STEP 1 — Calendar + Times */}
               {step === 1 && (
                 <div className="px-6 space-y-5">
-                  {/* Mini Calendar */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <button
@@ -383,7 +378,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
                     </div>
                   </div>
 
-                  {/* Time Slots */}
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted mb-3 flex items-center gap-2">
                       <Clock className="h-3.5 w-3.5 text-primary" /> Available
@@ -428,7 +422,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
                     </div>
                   </div>
 
-                  {/* Duration */}
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted mb-3">
                       Session duration
@@ -457,7 +450,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
                     </div>
                   </div>
 
-                  {/* Confirm button */}
                   <button
                     type="button"
                     disabled={!canProceedToStep2}
@@ -469,10 +461,8 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
                 </div>
               )}
 
-              {/* STEP 2 — Name / Email / Phone */}
               {step === 2 && (
                 <div className="px-6 space-y-4">
-                  {/* Summary pill */}
                   {formattedDate && selectedTimeObj && (
                     <div className="flex items-center gap-3 rounded-2xl border border-primary-line bg-primary/5 px-4 py-3">
                       <CalendarDays className="h-5 w-5 text-primary shrink-0" />
@@ -585,7 +575,6 @@ function ModalContent({ isOpen, onClose, serviceName }: ModalContentProps) {
                 </div>
               )}
 
-              {/* Bottom padding for mobile */}
               <div className="h-4 sm:h-6" />
             </form>
           )}

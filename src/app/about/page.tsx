@@ -1,12 +1,18 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Target, Zap, Shield, BarChart3 } from "lucide-react";
 import { createPageMetadata } from "@/config/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeader from "@/components/sections/SectionHeader";
-import AboutByTheNumbers from "@/components/sections/AboutByTheNumbers";
-import AboutFaq from "@/components/sections/AboutFaq";
-import AboutCTAButtons from "@/components/sections/AboutCTAButtons";
+
+const AboutByTheNumbers = dynamic(
+  () => import("@/components/sections/AboutByTheNumbers"),
+);
+const AboutFaq = dynamic(() => import("@/components/sections/AboutFaq"));
+const AboutCTAButtons = dynamic(
+  () => import("@/components/sections/AboutCTAButtons"),
+);
 
 export const metadata = createPageMetadata({
   title: "About Fonder Digital | Technology & AI Agency",
@@ -25,7 +31,6 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Hero / Opening Statement — with image (replaces PageHeader + Section 1) */}
       <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
@@ -89,7 +94,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 2: Why We Exist — with image */}
       <section className="py-9 sm:py-9 lg:py-12.5 bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -128,7 +132,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 3: Our Principles — equal height cards with professional hover images */}
       <section className="py-9 sm:py-9 lg:py-12.5 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-radial from-primary/5 via-transparent to-transparent" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -220,10 +223,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 4: By the Numbers — scroll cascade */}
       <AboutByTheNumbers />
 
-      {/* Section 5: Leadership — The Core Team */}
       <section className="relative pt-28 pb-9 sm:pt-28 sm:pb-12 lg:pt-38 lg:pb-12.5 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-[120px]" />
@@ -264,8 +265,6 @@ export default function AboutPage() {
                 },
               ].map((member, idx) => {
                 const isCEO = member.name === "VISHAL MEHTA";
-                // Mobile/tablet: CEO first (idx 0), then Rishabh (idx 1), then Shaurya (idx 2)
-                // Desktop (lg, 3 cols): CEO centered, Rishabh left, Shaurya right
                 const orderClasses = isCEO
                   ? "order-1 lg:order-2"
                   : member.side === "left"
@@ -285,13 +284,11 @@ export default function AboutPage() {
                           : "lg:z-10 bg-surface/50 border-border-subtle hover:border-primary/30 hover:shadow-[0_24px_60px_-20px_var(--primary-glow)]"
                       }`}
                     >
-                      {/* Top accent bar - thicker for CEO */}
                       <span
                         aria-hidden="true"
                         className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r from-primary via-accent-2 to-transparent ${isCEO ? "h-2" : ""}`}
                       />
 
-                      {/* Subtle background glow for CEO */}
                       {isCEO && (
                         <div
                           aria-hidden="true"
@@ -300,7 +297,6 @@ export default function AboutPage() {
                       )}
 
                       <div className="relative flex flex-col h-full p-6 lg:p-8">
-                        {/* Monogram */}
                         <div className="flex items-center gap-4 mb-6">
                           <span
                             className={`flex shrink-0 items-center justify-center rounded-2xl font-display font-bold text-primary-foreground shadow-[0_12px_32px_-12px_var(--primary-glow-strong)] transition-all duration-500 group-hover:scale-110 group-hover:-rotate-2 ${
@@ -328,12 +324,10 @@ export default function AboutPage() {
                           </div>
                         </div>
 
-                        {/* Description */}
                         <p className="text-sm leading-relaxed text-muted flex-1">
                           {member.desc}
                         </p>
 
-                        {/* Footer - always at bottom */}
                         <div className="mt-8 flex items-center gap-3 border-t border-border-subtle pt-6">
                           <span
                             aria-hidden="true"
@@ -355,7 +349,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Section separator before Team */}
           <div className="mt-16 hidden lg:block">
             <div className="relative">
               <div className="absolute left-0 right-0 top-1/2 h-px bg-linear-to-r from-transparent via-border-subtle to-transparent" />
@@ -369,7 +362,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 6: The Team — with image */}
       <section className="py-9 sm:py-9 lg:py-12.5 bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -431,7 +423,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 7: Who We Work With — with image */}
       <section className="py-9 sm:py-9 lg:py-12.5 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-radial from-primary/3 via-transparent to-transparent" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -495,10 +486,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 8: FAQ — accordion */}
       <AboutFaq />
 
-      {/* Section 9: Closing CTA — Original Boxed Layout Restored */}
       <section className="py-9 sm:py-9 lg:py-12.5 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image

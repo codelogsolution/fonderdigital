@@ -8,7 +8,7 @@ import ScrollProgress from "@/components/layout/ScrollProgress";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
-import CustomCursor from "@/components/motion/CustomCursor";
+import CustomCursorLoader from "@/components/motion/CustomCursorLoader";
 import ThemeProvider from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
@@ -146,7 +146,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
-            <CustomCursor />
+            <CustomCursorLoader />
           </SmoothScroll>
         </ThemeProvider>
       </body>

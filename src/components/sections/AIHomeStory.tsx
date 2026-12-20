@@ -101,7 +101,6 @@ function WorkflowVisual() {
       ref={visualRef}
       aria-label="How the AI workflow turns approved source material into a reviewed response"
     >
-      {/* Mobile — clean vertical stack, no decorative rings */}
       <div className="md:hidden">
         <div className="flex justify-center pt-1">{coreCard}</div>
         <div className="mx-auto mt-5 grid max-w-sm grid-cols-2 gap-2.5">
@@ -129,7 +128,6 @@ function WorkflowVisual() {
         </div>
       </div>
 
-      {/* Desktop — orbital layout */}
       <div className="relative mx-auto hidden aspect-[1.16] w-full max-w-152 md:block">
         <div
           aria-hidden="true"

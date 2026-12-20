@@ -24,7 +24,7 @@ export default function SeoPage() {
       <ServiceJsonLd slug="seo" />
       <ServiceDetail slug="seo">
         <ServicePreview slug="seo" />
-        <ServiceFramework slug="seo" />
+        <ServiceFramework />
       </ServiceDetail>
     </>
   );

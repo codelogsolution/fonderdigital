@@ -316,7 +316,6 @@ export function ScrollJourney() {
             onPointerEnter={() => setPanelHovered(true)}
             onPointerLeave={() => setPanelHovered(false)}
           >
-            {/* Mouse-tracking spotlight — driven by React state */}
             {!reduced && (
               <span
                 aria-hidden
@@ -407,7 +406,6 @@ export default function StickyProcess() {
               return (
                 <Reveal key={phase.name} delay={index * 0.04} direction="up">
                   <article className="relative">
-                    {/* Connecting Line */}
                     {index !== phases.length - 1 && (
                       <div
                         className="absolute left-6 top-12 -z-10 h-full w-px bg-linear-to-b from-primary/30 via-primary/10 to-transparent"
@@ -443,7 +441,6 @@ export default function StickyProcess() {
                         {phase.description}
                       </p>
 
-                      {/* Checkpoints in mobile */}
                       <ul className="mt-5 grid gap-2">
                         {phase.checkpoints.map((checkpoint) => (
                           <li
@@ -456,7 +453,6 @@ export default function StickyProcess() {
                         ))}
                       </ul>
 
-                      {/* Deliverable in mobile */}
                       <div className="mt-6 inline-flex flex-col rounded-xl border border-primary/15 bg-primary/5 p-4">
                         <span className="text-[9px] font-bold uppercase tracking-widest text-primary/80">
                           Deliverable
