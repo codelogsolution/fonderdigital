@@ -5,6 +5,10 @@ import { siteConfig } from "@/config/site";
 import { getJob } from "@/config/jobs";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import {
+  removeLocalResume,
+  saveResumeToLocalStorage,
+} from "@/lib/localResumeStorage";
+import {
   isValidLinkedInUrl,
   normalizeLinkedInUrl,
 } from "@/lib/linkedin";
@@ -364,6 +368,7 @@ export async function POST(request: NextRequest) {
 
     let supabase: ReturnType<typeof getSupabaseAdmin> | null = null;
     let storedResumeKey: string | null = null;
+    let localResumePath: string | null = null;
     try {
       supabase = getSupabaseAdmin();
       const { error: uploadError } = await supabase.storage
@@ -374,7 +379,10 @@ export async function POST(request: NextRequest) {
         });
 
       if (uploadError) {
-        console.warn("Resume storage upload failed; using database fallback:", uploadError);
+        console.warn(
+          "Resume storage upload failed; using local storage fallback:",
+          uploadError,
+        );
       } else {
         storedResumeKey = resumeStorageKey;
       }
@@ -384,6 +392,21 @@ export async function POST(request: NextRequest) {
         storageError,
       );
       supabase = null;
+    }
+
+    if (!storedResumeKey) {
+      try {
+        localResumePath = await saveResumeToLocalStorage(
+          resumeStorageKey,
+          resumeBuffer,
+        );
+        storedResumeKey = resumeStorageKey;
+      } catch (localStorageError) {
+        console.warn(
+          "Local resume storage unavailable; using database fallback:",
+          localStorageError,
+        );
+      }
     }
 
     let application;
@@ -421,7 +444,11 @@ export async function POST(request: NextRequest) {
         dbError instanceof Error ? dbError.message : String(dbError);
       console.warn("DB save failed:", errMsg);
       if (storedResumeKey) {
-        await removeStoredResume(supabase, storedResumeKey);
+        if (localResumePath) {
+          await removeLocalResume(localResumePath);
+        } else {
+          await removeStoredResume(supabase, storedResumeKey);
+        }
       }
       if (
         /CareerApplication_phone_key|unique constraint failed.*phone|phone.*unique constraint/i.test(
