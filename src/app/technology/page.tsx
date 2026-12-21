@@ -93,7 +93,7 @@ export default function TechnologyPage() {
       <section className="relative border-t border-border-subtle py-9 sm:py-9 lg:py-12.5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {techGroups.map((group, index) => {
+            {techGroups?.map((group, index) => {
               const CatIcon = techCategoryIcons[group.category as TechCategory];
               return (
                 <Reveal
@@ -117,7 +117,7 @@ export default function TechnologyPage() {
                     </div>
 
                     <div className="relative mt-5 flex flex-col gap-2">
-                      {group.items.map((item) => {
+                      {group?.items?.map((item) => {
                         const href = item.page
                           ? `/technologies/${item.page}`
                           : undefined;

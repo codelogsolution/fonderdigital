@@ -1,25 +1,17 @@
 export type JobPost = {
-  /** Slug used in the deep link: /career?job=<slug> */
   slug: string;
   title: string;
   department: string;
   type: string;
   experience: string;
   location: string;
-  /** Short one-liner shown on the role card. */
   blurb: string;
-  /** Full job description, rendered on the deep-linked page. */
   overview: string;
   responsibilities: string[];
   skills: string[];
-  /** "hiring" = actively open; "general" = rolling / open application. */
   status: "hiring" | "general";
 };
 
-/**
- * Open roles. The client edits this file to add/remove postings.
- * Share a direct apply link from LinkedIn: https://www.fonderdigital.com/career?job=<slug>
- */
 export const jobs: JobPost[] = [
   {
     slug: "full-stack-developer",

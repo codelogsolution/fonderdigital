@@ -41,6 +41,15 @@ const noticeOptions = [
 
 const genderOptions = ["Prefer not to say", "Female", "Male", "Other"];
 
+const roleOptions = [
+  "Backend Developer",
+  "Website Designer",
+  "Web Developer",
+  "Laravel(Php) Developer",
+  "Full Stack Developer",
+  "Frontend Developer",
+];
+
 type MathProblem = {
   a: number;
   b: number;
@@ -79,6 +88,7 @@ type FormState = {
   linkedin: string;
   additionalLinks: string[];
   consent: boolean;
+  role: string;
 };
 
 function emptyForm(): FormState {
@@ -96,6 +106,7 @@ function emptyForm(): FormState {
     linkedin: "",
     additionalLinks: [],
     consent: false,
+    role: "",
   };
 }
 
@@ -149,10 +160,12 @@ export default function CareerForm({
   initialJobSlug,
   className,
   defaultCountryCode,
+  showRoleDropdown,
 }: {
   initialJobSlug?: string;
   className?: string;
   defaultCountryCode?: string;
+  showRoleDropdown?: boolean;
 }) {
   const initialJob: JobPost | undefined = getJob(initialJobSlug);
   const [form, setForm] = useState<FormState>(() => emptyForm());
@@ -169,6 +182,8 @@ export default function CareerForm({
   const [linkErrors, setLinkErrors] = useState<string[]>([]);
   const { toast, showToast, dismissToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const keySkillsClass = showRoleDropdown ? "sm:col-span-8" : "sm:col-span-12";
 
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -538,7 +553,7 @@ export default function CareerForm({
                 </p>
               </header>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2 mb-3">
                 <Field
                   label="Full Name"
                   required
@@ -680,21 +695,49 @@ export default function CareerForm({
                 </Field>
               </div>
 
-              <div className="mt-4">
-                <Field
-                  label="Key Skills"
-                  required
-                  htmlFor="skills"
-                  error={errors.skills}
-                >
-                  <input
-                    id="skills"
-                    className={fieldCls}
-                    value={form.skills}
-                    onChange={(e) => set("skills", e.target.value)}
-                    placeholder="e.g. React, Next.js, TypeScript, RAG"
-                  />
-                </Field>
+              <div className="grid gap-4 sm:grid-cols-12 mb-3">
+                {showRoleDropdown && (
+                  <Field
+                    className="sm:col-span-4"
+                    label="Role/Designation"
+                    required
+                    htmlFor="role"
+                    error={errors.role}
+                  >
+                    <select
+                      id="role"
+                      className={cn(fieldCls, selectArrowCls)}
+                      value={form.role}
+                      onChange={(e) => set("role", e.target.value)}
+                    >
+                      <option disabled value="">
+                        Select Role/Designation
+                      </option>
+                      {roleOptions.map((o) => (
+                        <option key={o} value={o}>
+                          {o}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                )}
+
+                <div className={keySkillsClass}>
+                  <Field
+                    label="Key Skills"
+                    required
+                    htmlFor="skills"
+                    error={errors.skills}
+                  >
+                    <input
+                      id="skills"
+                      className={fieldCls}
+                      value={form.skills}
+                      onChange={(e) => set("skills", e.target.value)}
+                      placeholder="e.g. React, Next.js, TypeScript, RAG"
+                    />
+                  </Field>
+                </div>
               </div>
 
               <div className="mt-4">
@@ -715,7 +758,7 @@ export default function CareerForm({
                   />
                 </Field>
 
-                {form.additionalLinks.map((link, index) => (
+                {form?.additionalLinks?.map((link, index) => (
                   <div key={index} className="mt-3 flex items-start gap-2">
                     <div className="min-w-0 flex-1">
                       <label
@@ -759,7 +802,7 @@ export default function CareerForm({
                   <Plus className="h-4 w-4" />
                   Add another link
                 </button>
-                {errors.additionalLinks ? (
+                {errors?.additionalLinks ? (
                   <p className="mt-1 text-xs text-rose-600">
                     {errors.additionalLinks}
                   </p>
@@ -802,7 +845,7 @@ export default function CareerForm({
                   }
                   className={cn(
                     "flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors",
-                    errors.resumeFile
+                    errors?.resumeFile
                       ? "border-rose-400 bg-rose-50/50"
                       : "border-primary/40 bg-primary-soft hover:bg-primary-soft/70",
                   )}

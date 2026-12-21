@@ -506,7 +506,6 @@ export default function CareerPageClient({
                 </motion.div>
               )}
             </AnimatePresence>
-
           </div>
         </Reveal>
 
@@ -601,6 +600,7 @@ export default function CareerPageClient({
               initialJobSlug={applyJob?.slug}
               defaultCountryCode={defaultCountryCode}
               className="rounded-none border-0 shadow-none lg:grid-cols-[minmax(280px,340px)_1fr]"
+              showRoleDropdown={!applyJob || applyJob.status === "general"}
             />
           </div>
         </Modal>
