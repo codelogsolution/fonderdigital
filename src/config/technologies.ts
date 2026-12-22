@@ -1,18 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  LayoutGrid,
-  Server,
-  Smartphone,
-  Database,
-  Cloud,
-} from "lucide-react";
+import { LayoutGrid, Server, Smartphone, Database, Cloud } from "lucide-react";
 
 export type TechCategory =
-  | "Frontend"
-  | "Backend"
-  | "Mobile"
-  | "Data & CMS"
-  | "Cloud & DevOps";
+  "Frontend" | "Backend" | "Mobile" | "Data & CMS" | "Cloud & DevOps";
 
 export type TechGroup = {
   category: TechCategory;
@@ -36,6 +26,7 @@ export const techGroups: TechGroup[] = [
       { name: "Tailwind CSS" },
       { name: "Redux" },
       { name: "Framer Motion" },
+      // { name: "Angular", page: "angular" },
     ],
   },
   {
@@ -115,7 +106,6 @@ export const techCategoryIcons: Record<TechCategory, LucideIcon> = {
   "Cloud & DevOps": Cloud,
 };
 
-
 export type TechFlowStep = {
   step: string;
   label: string;
@@ -155,11 +145,36 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "In our delivered work React is the default interface layer: plain React for focused web apps, React + Next.js when the product needs SEO and rendering performance, and React Native when the same component thinking should reach mobile. We keep components small and prop-driven so screens stay testable and swappable.",
     flow: [
-      { step: "01", label: "Decompose", detail: "Break the product UX into a component tree before writing code." },
-      { step: "02", label: "Build", detail: "Assemble reusable, typed components with clear props and state." },
-      { step: "03", label: "State", detail: "Wire data flows — fetch, cache, validate, sync — to the APIs that own them." },
-      { step: "04", label: "Polish", detail: "Tune motion, empty states, and performance until it feels effortless." },
-      { step: "05", label: "Maintain", detail: "Document patterns and keep the system extensible for the next feature." },
+      {
+        step: "01",
+        label: "Decompose",
+        detail:
+          "Break the product UX into a component tree before writing code.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail:
+          "Assemble reusable, typed components with clear props and state.",
+      },
+      {
+        step: "03",
+        label: "State",
+        detail:
+          "Wire data flows — fetch, cache, validate, sync — to the APIs that own them.",
+      },
+      {
+        step: "04",
+        label: "Polish",
+        detail:
+          "Tune motion, empty states, and performance until it feels effortless.",
+      },
+      {
+        step: "05",
+        label: "Maintain",
+        detail:
+          "Document patterns and keep the system extensible for the next feature.",
+      },
     ],
     faqs: [
       {
@@ -178,7 +193,8 @@ export const techDetails: TechDetail[] = [
     name: "Next.js",
     icon: "next.js",
     category: "Frontend",
-    tagline: "Full-stack React for products that need performance from day one.",
+    tagline:
+      "Full-stack React for products that need performance from day one.",
     whatItIs:
       "Next.js is a React framework that adds routing, server-side rendering, and API routes on top of the component model we already know. It is the default choice when a project needs to be fast, searchable, and maintainable without assembling that plumbing by hand.",
     usedFor: [
@@ -190,11 +206,34 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "This site itself is built on Next.js — static-first pages for content, server components where data lives, and client components only where interactivity demands it. On client projects we use the same split: render on the server for speed and SEO, hydrate for interaction, and keep API boundaries explicit.",
     flow: [
-      { step: "01", label: "Scaffold", detail: "Choose the app structure, environments, and data boundaries." },
-      { step: "02", label: "Data layer", detail: "Define fetch patterns, caching, and API routes per page group." },
-      { step: "03", label: "UI", detail: "Build component screens with TypeScript and a shared design layer." },
-      { step: "04", label: "Ship", detail: "Deploy to Vercel or a container pipeline with preview environments." },
-      { step: "05", label: "Observe", detail: "Watch Core Web Vitals and error rates, then tune hot paths." },
+      {
+        step: "01",
+        label: "Scaffold",
+        detail: "Choose the app structure, environments, and data boundaries.",
+      },
+      {
+        step: "02",
+        label: "Data layer",
+        detail:
+          "Define fetch patterns, caching, and API routes per page group.",
+      },
+      {
+        step: "03",
+        label: "UI",
+        detail:
+          "Build component screens with TypeScript and a shared design layer.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail:
+          "Deploy to Vercel or a container pipeline with preview environments.",
+      },
+      {
+        step: "05",
+        label: "Observe",
+        detail: "Watch Core Web Vitals and error rates, then tune hot paths.",
+      },
     ],
     faqs: [
       {
@@ -221,10 +260,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Every new build starts strict-mode TypeScript. We model domain data as types at the edges — API responses, form data, feature flags — so invalid states are caught at compile time instead of at 2 a.m. in production. The language is a tool for the team after the first month, not a ritual.",
     flow: [
-      { step: "01", label: "Adopt", detail: "Enable strict mode from day one; no legacy any-holes." },
-      { step: "02", label: "Model", detail: "Write types for domain objects and API boundaries." },
-      { step: "03", label: "Check", detail: "Run the type checker in CI so merges stay green." },
-      { step: "04", label: "Refactor", detail: "Use the compiler as a safety net during restructuring." },
+      {
+        step: "01",
+        label: "Adopt",
+        detail: "Enable strict mode from day one; no legacy any-holes.",
+      },
+      {
+        step: "02",
+        label: "Model",
+        detail: "Write types for domain objects and API boundaries.",
+      },
+      {
+        step: "03",
+        label: "Check",
+        detail: "Run the type checker in CI so merges stay green.",
+      },
+      {
+        step: "04",
+        label: "Refactor",
+        detail: "Use the compiler as a safety net during restructuring.",
+      },
     ],
     faqs: [
       {
@@ -239,7 +294,8 @@ export const techDetails: TechDetail[] = [
     name: "JavaScript",
     icon: "javascript",
     category: "Frontend",
-    tagline: "The language of the web — the foundation underneath everything else.",
+    tagline:
+      "The language of the web — the foundation underneath everything else.",
     whatItIs:
       "JavaScript runs in every browser and, through Node.js, on the server. It is the common ground of our whole stack: frontend, backend, tooling, and build pipelines are all one language, which keeps hiring, sharing code, and moving features between layers cheap.",
     usedFor: [
@@ -251,10 +307,27 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Modern, idiomatic JavaScript is our baseline — modules, async/await, and the standard library over unnecessary dependencies. For anything longer-lived we move it to TypeScript quickly, but quick scripts, integrations, and prototypes stay in plain JS where that is the honest tool.",
     flow: [
-      { step: "01", label: "Scope", detail: "Pick the runtime — browser, Node, edge — and the module shape." },
-      { step: "02", label: "Build", detail: "Write small, testable units with explicit async boundaries." },
-      { step: "03", label: "Harden", detail: "Add types, linting, and CI checks as the code grows." },
-      { step: "04", label: "Ship", detail: "Bundle, minify, and verify performance budgets." },
+      {
+        step: "01",
+        label: "Scope",
+        detail:
+          "Pick the runtime — browser, Node, edge — and the module shape.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail: "Write small, testable units with explicit async boundaries.",
+      },
+      {
+        step: "03",
+        label: "Harden",
+        detail: "Add types, linting, and CI checks as the code grows.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail: "Bundle, minify, and verify performance budgets.",
+      },
     ],
     faqs: [
       {
@@ -281,11 +354,35 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "For new backends we start with a structured Node.js service — Express or NestJS depending on how much structure the team needs — and keep the runtime boring and observable: structured logs, health endpoints, and a containerized deploy. When a service is CPU-bound we say so honestly and reach for something else.",
     flow: [
-      { step: "01", label: "Architect", detail: "Define service boundaries, data ownership, and API contracts." },
-      { step: "02", label: "Implement", detail: "Build handlers, validation, and domain logic with clear layers." },
-      { step: "03", label: "Test", detail: "Unit and integration tests around the paths that pay for themselves." },
-      { step: "04", label: "Deploy", detail: "Containerize, wire observability, and ship behind a load balancer." },
-      { step: "05", label: "Scale", detail: "Add caching, queues, and horizontal scale where the load demands it." },
+      {
+        step: "01",
+        label: "Architect",
+        detail: "Define service boundaries, data ownership, and API contracts.",
+      },
+      {
+        step: "02",
+        label: "Implement",
+        detail:
+          "Build handlers, validation, and domain logic with clear layers.",
+      },
+      {
+        step: "03",
+        label: "Test",
+        detail:
+          "Unit and integration tests around the paths that pay for themselves.",
+      },
+      {
+        step: "04",
+        label: "Deploy",
+        detail:
+          "Containerize, wire observability, and ship behind a load balancer.",
+      },
+      {
+        step: "05",
+        label: "Scale",
+        detail:
+          "Add caching, queues, and horizontal scale where the load demands it.",
+      },
     ],
     faqs: [
       {
@@ -300,7 +397,8 @@ export const techDetails: TechDetail[] = [
     name: "Nest.js",
     icon: "nest.js",
     category: "Backend",
-    tagline: "Opinionated Node.js structure for backends that outlive their first sprint.",
+    tagline:
+      "Opinionated Node.js structure for backends that outlive their first sprint.",
     whatItIs:
       "NestJS is a Node.js framework that organizes services with modules, controllers, and dependency injection. It gives a growing backend a skeleton it can stand on for years, which matters when more than two people will touch the code.",
     usedFor: [
@@ -312,11 +410,33 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "When a client's backend will be maintained by their own team, NestJS is our first recommendation. The explicit module layout means a new engineer can find the code that owns a feature in minutes. We keep controllers thin, put domain logic in services, and let the framework's testing seams do their job.",
     flow: [
-      { step: "01", label: "Model", detail: "Slice the domain into modules with clear ownership." },
-      { step: "02", label: "Scaffold", detail: "Generate controllers, services, and DTOs; wire dependency injection." },
-      { step: "03", label: "Secure", detail: "Add guards, roles, and request validation at the module edge." },
-      { step: "04", label: "Integrate", detail: "Connect databases, queues, and third-party APIs through clean interfaces." },
-      { step: "05", label: "Document", detail: "Publish the OpenAPI spec so consumers never guess." },
+      {
+        step: "01",
+        label: "Model",
+        detail: "Slice the domain into modules with clear ownership.",
+      },
+      {
+        step: "02",
+        label: "Scaffold",
+        detail:
+          "Generate controllers, services, and DTOs; wire dependency injection.",
+      },
+      {
+        step: "03",
+        label: "Secure",
+        detail: "Add guards, roles, and request validation at the module edge.",
+      },
+      {
+        step: "04",
+        label: "Integrate",
+        detail:
+          "Connect databases, queues, and third-party APIs through clean interfaces.",
+      },
+      {
+        step: "05",
+        label: "Document",
+        detail: "Publish the OpenAPI spec so consumers never guess.",
+      },
     ],
     faqs: [
       {
@@ -343,10 +463,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "We use Express when the backend is genuinely simple — one domain, a handful of routes, clear ownership. The trick is discipline: structured middleware, one error boundary, and a typed layer on top, so a small service doesn't quietly turn into a pile of handlers.",
     flow: [
-      { step: "01", label: "Outline", detail: "List routes, payloads, and error cases before coding." },
-      { step: "02", label: "Scaffold", detail: "Set up app structure, config, and request logging." },
-      { step: "03", label: "Implement", detail: "Add controllers, services, and validation in thin layers." },
-      { step: "04", label: "Ship", detail: "Containerize and deploy with health checks and metrics." },
+      {
+        step: "01",
+        label: "Outline",
+        detail: "List routes, payloads, and error cases before coding.",
+      },
+      {
+        step: "02",
+        label: "Scaffold",
+        detail: "Set up app structure, config, and request logging.",
+      },
+      {
+        step: "03",
+        label: "Implement",
+        detail: "Add controllers, services, and validation in thin layers.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail: "Containerize and deploy with health checks and metrics.",
+      },
     ],
     faqs: [
       {
@@ -373,11 +509,31 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "We adopt GraphQL when two or more clients genuinely need different views of the same data. The schema becomes the contract: resolvers stay small, permissions live in one place, and every consumer benefits from the same typed API. One client and a stable shape? A plain REST API is cheaper.",
     flow: [
-      { step: "01", label: "Schema", detail: "Design the type system around the domain, not the screens." },
-      { step: "02", label: "Resolvers", detail: "Implement data access with clear ownership and caching rules." },
-      { step: "03", label: "Guard", detail: "Add authentication, authorization, and depth limits." },
-      { step: "04", label: "Document", detail: "Publish the schema so clients build against it directly." },
-      { step: "05", label: "Observe", detail: "Track query performance and n+1 hot spots as usage grows." },
+      {
+        step: "01",
+        label: "Schema",
+        detail: "Design the type system around the domain, not the screens.",
+      },
+      {
+        step: "02",
+        label: "Resolvers",
+        detail: "Implement data access with clear ownership and caching rules.",
+      },
+      {
+        step: "03",
+        label: "Guard",
+        detail: "Add authentication, authorization, and depth limits.",
+      },
+      {
+        step: "04",
+        label: "Document",
+        detail: "Publish the schema so clients build against it directly.",
+      },
+      {
+        step: "05",
+        label: "Observe",
+        detail: "Track query performance and n+1 hot spots as usage grows.",
+      },
     ],
     faqs: [
       {
@@ -392,7 +548,8 @@ export const techDetails: TechDetail[] = [
     name: "PHP / Laravel",
     icon: "laravel",
     category: "Backend",
-    tagline: "Mature PHP tooling for the backends many of our clients already trust.",
+    tagline:
+      "Mature PHP tooling for the backends many of our clients already trust.",
     whatItIs:
       "Laravel is the leading PHP framework, and PHP remains one of the most deployed server languages in the world. Between its ORM, queues, and ecosystem, a competent team ships a complete business backend with remarkably few moving parts.",
     usedFor: [
@@ -404,10 +561,27 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "A lot of our clients arrive with Laravel codebases we did not write. We treat them as first-class: typed where it helps, tested where it matters, and modernized incrementally rather than rewritten for the sake of it. New Laravel builds follow the same discipline — feature-folder structure, strict validation, and queues for anything slow.",
     flow: [
-      { step: "01", label: "Audit", detail: "Map the existing system: what to keep, what to retire, what to fix." },
-      { step: "02", label: "Structure", detail: "Organize by feature; keep controllers thin and models honest." },
-      { step: "03", label: "Automate", detail: "Move slow work into queues and scheduled jobs." },
-      { step: "04", label: "Harden", detail: "Add tests and CI so changes stop being scary." },
+      {
+        step: "01",
+        label: "Audit",
+        detail:
+          "Map the existing system: what to keep, what to retire, what to fix.",
+      },
+      {
+        step: "02",
+        label: "Structure",
+        detail: "Organize by feature; keep controllers thin and models honest.",
+      },
+      {
+        step: "03",
+        label: "Automate",
+        detail: "Move slow work into queues and scheduled jobs.",
+      },
+      {
+        step: "04",
+        label: "Harden",
+        detail: "Add tests and CI so changes stop being scary.",
+      },
     ],
     faqs: [
       {
@@ -433,11 +607,32 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "When a client already has React on the web and wants mobile, React Native is the honest default — shared design system, shared business logic, one language. We use Expo for the delivery pipeline so store submission stays boring. When a screen needs real platform depth, we drop to native modules instead of fighting the framework.",
     flow: [
-      { step: "01", label: "Plan", detail: "Split shared logic from platform code up front." },
-      { step: "02", label: "Build", detail: "Develop screens with shared components and native where needed." },
-      { step: "03", label: "Integrate", detail: "Push notifications, auth, payments, and device APIs." },
-      { step: "04", label: "Ship", detail: "Publish via Expo store submission with staged rollouts." },
-      { step: "05", label: "Monitor", detail: "Crash and performance tracking from day one." },
+      {
+        step: "01",
+        label: "Plan",
+        detail: "Split shared logic from platform code up front.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail:
+          "Develop screens with shared components and native where needed.",
+      },
+      {
+        step: "03",
+        label: "Integrate",
+        detail: "Push notifications, auth, payments, and device APIs.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail: "Publish via Expo store submission with staged rollouts.",
+      },
+      {
+        step: "05",
+        label: "Monitor",
+        detail: "Crash and performance tracking from day one.",
+      },
     ],
     faqs: [
       {
@@ -452,7 +647,8 @@ export const techDetails: TechDetail[] = [
     name: "Flutter",
     icon: "flutter",
     category: "Mobile",
-    tagline: "Pixel-consistent cross-platform apps from a single Dart codebase.",
+    tagline:
+      "Pixel-consistent cross-platform apps from a single Dart codebase.",
     whatItIs:
       "Flutter is Google's UI framework: it draws every pixel itself, so the app looks identical on Android, iOS, and the web. The cost is a separate language (Dart); the payoff is design fidelity that native teams often struggle to match across platforms.",
     usedFor: [
@@ -463,10 +659,27 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "We reach for Flutter when the visual identity of the product is non-negotiable across both stores and the design system is rich enough to justify it. State management is decided early — usually the simplest one that survives — and platform channels are reserved for genuinely native work.",
     flow: [
-      { step: "01", label: "Design tokens", detail: "Translate the design system into theme and layout primitives." },
-      { step: "02", label: "Screens", detail: "Build feature screens against shared components." },
-      { step: "03", label: "Platform", detail: "Bridge payments, push, and sensors through platform channels." },
-      { step: "04", label: "Ship", detail: "Release to both stores with staged rollout and crash reporting." },
+      {
+        step: "01",
+        label: "Design tokens",
+        detail: "Translate the design system into theme and layout primitives.",
+      },
+      {
+        step: "02",
+        label: "Screens",
+        detail: "Build feature screens against shared components.",
+      },
+      {
+        step: "03",
+        label: "Platform",
+        detail: "Bridge payments, push, and sensors through platform channels.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail:
+          "Release to both stores with staged rollout and crash reporting.",
+      },
     ],
     faqs: [
       {
@@ -481,7 +694,8 @@ export const techDetails: TechDetail[] = [
     name: "Kotlin",
     icon: "kotlin",
     category: "Mobile",
-    tagline: "The modern native language for Android — our first choice for single-platform apps.",
+    tagline:
+      "The modern native language for Android — our first choice for single-platform apps.",
     whatItIs:
       "Kotlin is Google's recommended language for Android, with first-class tooling in Android Studio. It is concise, null-safe, and now the default for Jetpack Compose — the current way to build Android UI.",
     usedFor: [
@@ -492,10 +706,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "When a product is Android-first or Android-only, we build natively in Kotlin with Jetpack Compose: modern UI code, less boilerplate, and a smaller maintenance surface than XML layouts. The discipline is the same as any of our stacks — small composable units, explicit state, and automated tests around the tricky paths.",
     flow: [
-      { step: "01", label: "Architect", detail: "Decide Compose vs. legacy screens, and the module boundaries." },
-      { step: "02", label: "Build", detail: "Develop feature modules with clean, testable state." },
-      { step: "03", label: "Integrate", detail: "Payments, auth, notifications, and device features." },
-      { step: "04", label: "Ship", detail: "Play Store rollout with staged release and crash monitoring." },
+      {
+        step: "01",
+        label: "Architect",
+        detail: "Decide Compose vs. legacy screens, and the module boundaries.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail: "Develop feature modules with clean, testable state.",
+      },
+      {
+        step: "03",
+        label: "Integrate",
+        detail: "Payments, auth, notifications, and device features.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail: "Play Store rollout with staged release and crash monitoring.",
+      },
     ],
     faqs: [
       {
@@ -521,10 +751,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "For iOS-only or iOS-first products we build natively: Swift for logic, SwiftUI where it keeps the codebase lean, and UIKit where we need finer control. Xcode previews plus a real-device test matrix keep the UI honest, and we ship through TestFlight so feedback lands before the App Store does.",
     flow: [
-      { step: "01", label: "Design", detail: "Lock the iOS information architecture and HIG fit." },
-      { step: "02", label: "Build", detail: "Compose features with SwiftUI; drop to UIKit where needed." },
-      { step: "03", label: "Test", detail: "Unit tests plus a real-device pass on each OS major." },
-      { step: "04", label: "Ship", detail: "App Store submission with staged rollout." },
+      {
+        step: "01",
+        label: "Design",
+        detail: "Lock the iOS information architecture and HIG fit.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail: "Compose features with SwiftUI; drop to UIKit where needed.",
+      },
+      {
+        step: "03",
+        label: "Test",
+        detail: "Unit tests plus a real-device pass on each OS major.",
+      },
+      {
+        step: "04",
+        label: "Ship",
+        detail: "App Store submission with staged rollout.",
+      },
     ],
     faqs: [
       {
@@ -550,10 +796,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Our React Native projects run on Expo with configuration plugins for the native bits we need. That keeps local development fast and turns 'ship to both stores' into a CI step instead of a weekend. When a project needs full native control, we eject — but only when it earns it.",
     flow: [
-      { step: "01", label: "Configure", detail: "Set up the app manifest, icons, and store metadata." },
-      { step: "02", label: "Develop", detail: "Hot-reload development with native plugins as required." },
-      { step: "03", label: "Automate", detail: "CI builds, signing, and staged submissions." },
-      { step: "04", label: "Update", detail: "Ship JS updates over the air between store releases." },
+      {
+        step: "01",
+        label: "Configure",
+        detail: "Set up the app manifest, icons, and store metadata.",
+      },
+      {
+        step: "02",
+        label: "Develop",
+        detail: "Hot-reload development with native plugins as required.",
+      },
+      {
+        step: "03",
+        label: "Automate",
+        detail: "CI builds, signing, and staged submissions.",
+      },
+      {
+        step: "04",
+        label: "Update",
+        detail: "Ship JS updates over the air between store releases.",
+      },
     ],
     faqs: [
       {
@@ -579,10 +841,28 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Every Android project — native Kotlin or React Native with native modules — is developed and profiled in Android Studio. That is where we catch the jank, the memory leaks, and the API-level gaps that only show up on real device matrices before the Play Store sees the release.",
     flow: [
-      { step: "01", label: "Profile", detail: "Baseline performance on the target device matrix." },
-      { step: "02", label: "Build", detail: "Develop features against real device feedback, not just emulators." },
-      { step: "03", label: "Verify", detail: "API-level, screen-size, and input-method compatibility passes." },
-      { step: "04", label: "Release", detail: "Play staged rollout with crash and ANR monitoring." },
+      {
+        step: "01",
+        label: "Profile",
+        detail: "Baseline performance on the target device matrix.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail:
+          "Develop features against real device feedback, not just emulators.",
+      },
+      {
+        step: "03",
+        label: "Verify",
+        detail:
+          "API-level, screen-size, and input-method compatibility passes.",
+      },
+      {
+        step: "04",
+        label: "Release",
+        detail: "Play staged rollout with crash and ANR monitoring.",
+      },
     ],
     faqs: [
       {
@@ -608,10 +888,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "We choose MongoDB when the data model is genuinely document-shaped — catalogs, content, user-generated structure — and the team iterates fast enough that rigid migrations would slow the product. The discipline: model aggregates up front, index the hot reads, and keep transactions where correctness demands them.",
     flow: [
-      { step: "01", label: "Model", detail: "Design the document layout around the real read paths." },
-      { step: "02", label: "Index", detail: "Index for the queries that pay rent, not every field." },
-      { step: "03", label: "Evolve", detail: "Let schemas grow in a controlled, versioned way." },
-      { step: "04", label: "Observe", detail: "Watch slow queries and write amplification as data grows." },
+      {
+        step: "01",
+        label: "Model",
+        detail: "Design the document layout around the real read paths.",
+      },
+      {
+        step: "02",
+        label: "Index",
+        detail: "Index for the queries that pay rent, not every field.",
+      },
+      {
+        step: "03",
+        label: "Evolve",
+        detail: "Let schemas grow in a controlled, versioned way.",
+      },
+      {
+        step: "04",
+        label: "Observe",
+        detail: "Watch slow queries and write amplification as data grows.",
+      },
     ],
     faqs: [
       {
@@ -626,7 +922,8 @@ export const techDetails: TechDetail[] = [
     name: "PostgreSQL",
     icon: "postgresql",
     category: "Data & CMS",
-    tagline: "The relational backbone of most of our backends — and of our AI work.",
+    tagline:
+      "The relational backbone of most of our backends — and of our AI work.",
     whatItIs:
       "PostgreSQL is a battle-tested open-source relational database with strong typing, transactions, and a plugin ecosystem. With pgvector it doubles as a vector store, which is why it anchors both our classic backends and our RAG/AI projects.",
     usedFor: [
@@ -637,10 +934,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Where data has integrity requirements, it lives in PostgreSQL. For AI projects the same database holds the documents, the embeddings, and the audit trail — one source of truth with pgvector doing similarity search instead of a separate vector DB. The result: simpler ops, no data drift, and one backup story.",
     flow: [
-      { step: "01", label: "Schema", detail: "Model the domain with proper constraints and indexing." },
-      { step: "02", label: "Migrate", detail: "Versioned migrations so structure changes are reviewable." },
-      { step: "03", label: "Tune", detail: "Explain the hot queries; index and partition where needed." },
-      { step: "04", label: "Protect", detail: "Backups, replication, and failover for production data." },
+      {
+        step: "01",
+        label: "Schema",
+        detail: "Model the domain with proper constraints and indexing.",
+      },
+      {
+        step: "02",
+        label: "Migrate",
+        detail: "Versioned migrations so structure changes are reviewable.",
+      },
+      {
+        step: "03",
+        label: "Tune",
+        detail: "Explain the hot queries; index and partition where needed.",
+      },
+      {
+        step: "04",
+        label: "Protect",
+        detail: "Backups, replication, and failover for production data.",
+      },
     ],
     faqs: [
       {
@@ -667,10 +980,27 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "We use Redis at the edge of slower systems: cache the reads that hurt, queue the writes that can wait, and keep session state where lookups must be instant. The rules are simple — everything in Redis is disposable or time-boxed, and it is never the only copy of truth.",
     flow: [
-      { step: "01", label: "Classify", detail: "Pick cache / queue / state use and size it honestly." },
-      { step: "02", label: "Key design", detail: "Design key names, TTLs, and eviction for the data shape." },
-      { step: "03", label: "Wire", detail: "Add cache-aside reads and queue consumers behind the API." },
-      { step: "04", label: "Observe", detail: "Hit rates, memory pressure, and queue depth in the dashboards." },
+      {
+        step: "01",
+        label: "Classify",
+        detail: "Pick cache / queue / state use and size it honestly.",
+      },
+      {
+        step: "02",
+        label: "Key design",
+        detail: "Design key names, TTLs, and eviction for the data shape.",
+      },
+      {
+        step: "03",
+        label: "Wire",
+        detail: "Add cache-aside reads and queue consumers behind the API.",
+      },
+      {
+        step: "04",
+        label: "Observe",
+        detail:
+          "Hit rates, memory pressure, and queue depth in the dashboards.",
+      },
     ],
     faqs: [
       {
@@ -697,11 +1027,34 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "For new builds we prefer the managed path: containers or serverless over raw servers, infrastructure as code over consoles, and one region we understand deeply before we think about the second. The goal is a cloud bill and an ops load the client can actually read, not a catalog of services for their own sake.",
     flow: [
-      { step: "01", label: "Design", detail: "Pick the service set against load, compliance, and budget." },
-      { step: "02", label: "Define", detail: "Write the infrastructure as code — Terraform or CloudFormation." },
-      { step: "03", label: "Secure", detail: "Identity, least-privilege, and network segmentation before launch." },
-      { step: "04", label: "Operate", detail: "Observability, cost dashboards, and a documented incident path." },
-      { step: "05", label: "Review", detail: "Quarterly cost and architecture reviews as the product grows." },
+      {
+        step: "01",
+        label: "Design",
+        detail: "Pick the service set against load, compliance, and budget.",
+      },
+      {
+        step: "02",
+        label: "Define",
+        detail:
+          "Write the infrastructure as code — Terraform or CloudFormation.",
+      },
+      {
+        step: "03",
+        label: "Secure",
+        detail:
+          "Identity, least-privilege, and network segmentation before launch.",
+      },
+      {
+        step: "04",
+        label: "Operate",
+        detail:
+          "Observability, cost dashboards, and a documented incident path.",
+      },
+      {
+        step: "05",
+        label: "Review",
+        detail: "Quarterly cost and architecture reviews as the product grows.",
+      },
     ],
     faqs: [
       {
@@ -716,7 +1069,8 @@ export const techDetails: TechDetail[] = [
     name: "Azure",
     icon: "azure",
     category: "Cloud & DevOps",
-    tagline: "Enterprise cloud, strongest where Microsoft already owns the room.",
+    tagline:
+      "Enterprise cloud, strongest where Microsoft already owns the room.",
     whatItIs:
       "Microsoft Azure is the enterprise cloud with deep ties to the Microsoft stack — Identity, Microsoft 365, and the AI Foundry. For organizations already standardized on Microsoft, it is the path of least resistance to serious scale.",
     usedFor: [
@@ -728,10 +1082,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Our RAG and AI projects often land on Azure when the client's data and identity already live in the Microsoft ecosystem. Azure AI Foundry gives us model selection, evaluation, and deployment in one managed surface, which is exactly the shape an AI feature should have: observable, replaceable, and cheap to run when idle.",
     flow: [
-      { step: "01", label: "Assess", detail: "Map existing Microsoft assets — identity, data, AI." },
-      { step: "02", label: "Provision", detail: "Stand up resources with Bicep or Terraform, reviewed in PRs." },
-      { step: "03", label: "Integrate", detail: "Wire AI services with guardrails and cost caps." },
-      { step: "04", label: "Govern", detail: "Policy, logging, and cost attribution per team and service." },
+      {
+        step: "01",
+        label: "Assess",
+        detail: "Map existing Microsoft assets — identity, data, AI.",
+      },
+      {
+        step: "02",
+        label: "Provision",
+        detail: "Stand up resources with Bicep or Terraform, reviewed in PRs.",
+      },
+      {
+        step: "03",
+        label: "Integrate",
+        detail: "Wire AI services with guardrails and cost caps.",
+      },
+      {
+        step: "04",
+        label: "Govern",
+        detail: "Policy, logging, and cost attribution per team and service.",
+      },
     ],
     faqs: [
       {
@@ -757,10 +1127,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Every service we ship is containerized. Multi-stage builds keep images small and the toolchain out of the runtime layer, and the image tag is the unit of deployment — what we tested is exactly what runs. That single habit removes a whole class of 'works on my machine' incidents.",
     flow: [
-      { step: "01", label: "Distill", detail: "Define the minimal runtime the service actually needs." },
-      { step: "02", label: "Build", detail: "Multi-stage builds; no build tools in the final layer." },
-      { step: "03", label: "Test", detail: "Container-level tests: health checks, resource limits." },
-      { step: "04", label: "Deploy", detail: "Push to a registry; compose or orchestrate per environment." },
+      {
+        step: "01",
+        label: "Distill",
+        detail: "Define the minimal runtime the service actually needs.",
+      },
+      {
+        step: "02",
+        label: "Build",
+        detail: "Multi-stage builds; no build tools in the final layer.",
+      },
+      {
+        step: "03",
+        label: "Test",
+        detail: "Container-level tests: health checks, resource limits.",
+      },
+      {
+        step: "04",
+        label: "Deploy",
+        detail: "Push to a registry; compose or orchestrate per environment.",
+      },
     ],
     faqs: [
       {
@@ -775,7 +1161,8 @@ export const techDetails: TechDetail[] = [
     name: "Kubernetes",
     icon: "kubernetes",
     category: "Cloud & DevOps",
-    tagline: "For the systems that must be up, scaled, and rolling forward — always.",
+    tagline:
+      "For the systems that must be up, scaled, and rolling forward — always.",
     whatItIs:
       "Kubernetes is the orchestration layer for containerized systems: it places, scales, heals, and rolls out deployments across a cluster. It is the right tool when a product is a fleet of services, not a single app.",
     usedFor: [
@@ -786,10 +1173,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "We recommend Kubernetes when the system has reached that weight: many services, rolling releases, and real scale. Below that threshold we are honest that managed containers or a single orchestrator is cheaper to run. Where K8s is the answer, we use managed control planes and keep the operator surface boring.",
     flow: [
-      { step: "01", label: "Cluster", detail: "Managed control plane, right-sized node pools." },
-      { step: "02", label: "Deploy", detail: "Helm charts and progressive delivery with canaries." },
-      { step: "03", label: "Observe", detail: "Metrics, logs, and tracing wired before the first release." },
-      { step: "04", label: "Operate", detail: "Automated scaling, upgrades, and rollback paths." },
+      {
+        step: "01",
+        label: "Cluster",
+        detail: "Managed control plane, right-sized node pools.",
+      },
+      {
+        step: "02",
+        label: "Deploy",
+        detail: "Helm charts and progressive delivery with canaries.",
+      },
+      {
+        step: "03",
+        label: "Observe",
+        detail: "Metrics, logs, and tracing wired before the first release.",
+      },
+      {
+        step: "04",
+        label: "Operate",
+        detail: "Automated scaling, upgrades, and rollback paths.",
+      },
     ],
     faqs: [
       {
@@ -815,10 +1218,26 @@ export const techDetails: TechDetail[] = [
     howWeUse:
       "Client-facing Next.js projects — including this site — deploy on Vercel. Each branch gets a preview URL in the PR, which changes how reviews happen: people argue with a running build instead of a diff. Where the client's workloads require their own cloud, we keep the app portable and host it elsewhere.",
     flow: [
-      { step: "01", label: "Connect", detail: "Link the repository; map environments to branches." },
-      { step: "02", label: "Preview", detail: "Every PR renders a live preview URL." },
-      { step: "03", label: "Ship", detail: "Production deploy with instant global rollback." },
-      { step: "04", label: "Watch", detail: "Analytics and performance budgets in the same console." },
+      {
+        step: "01",
+        label: "Connect",
+        detail: "Link the repository; map environments to branches.",
+      },
+      {
+        step: "02",
+        label: "Preview",
+        detail: "Every PR renders a live preview URL.",
+      },
+      {
+        step: "03",
+        label: "Ship",
+        detail: "Production deploy with instant global rollback.",
+      },
+      {
+        step: "04",
+        label: "Watch",
+        detail: "Analytics and performance budgets in the same console.",
+      },
     ],
     faqs: [
       {
