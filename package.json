@@ -47,16 +47,16 @@
     "resend": {
       "postal-mime": "4.2.1"
     },
-    "tar": "^8.0.0",
+    "tar": "^8.2.3",
     "ws": "8.23.4",
     "glob": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.31"
     },
     "@eslint/config-array": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.31"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.31"
     }
   }
 }
